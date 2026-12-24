@@ -4425,6 +4425,18 @@ IG.suggest = function (s) {
     }
     return rows;
   }
+  // ---- backup reminder (standalone app only: the save lives on this phone)
+  function backupDue() {
+    if (!window.IG_PWA || !S.stats || S.stats.ticks * 0.6 < 1800) return false;
+    var now = Date.now(), st = S.settings, last = st.lastBackup || 0, sn = st.bkSnooze || 0;
+    return now - last > 7 * 864e5 && now - sn > 864e5;
+  }
+  function backupCard() {
+    if (!backupDue()) return '';
+    var last = S.settings.lastBackup;
+    return '<div class="card gold small"><b>Back up your save</b><div class="dim">' + (last ? 'Last backup ' + IG.fmtTime(Date.now() - last) + ' ago.' : 'You have not made a backup yet.') +
+      ' Your progress lives only on this phone.</div><div class="btns"><button class="btn small go" data-a="share">Share / copy backup</button><button class="btn small" data-a="bksnooze">Later</button></div></div>';
+  }
   // ---- "What now?" card at the top of Skills: the running activity, the best next step, 1-tap buttons
   function whatNowCard() {
     var G = IG.nextGoals(S), h = '<div class="card whatnow"><div class="row"><b class="grow">What now?</b><button class="chip" data-a="whatnow">More ideas</button></div>';
@@ -4463,7 +4475,7 @@ IG.suggest = function (s) {
     return h + '</div><div class="stotal">Total level: <b>' + IG.fmt(totalLevel()) + '</b> / ' + IG.fmt(IG.maxTotal()) + '</div>';
   }
   function skillsView() {
-    var h = guideHtml() + whatNowCard() + '<h2>' + sp('total') + 'Skills <span class="dim">total ' + totalLevel() + ' · combat ' + IG.combatLevel(S) + '</span><span class="grow"></span><button class="btn small now" data-a="whatnow">What now?</button></h2>' + sceneHtml(null) + (S.settings.skillGrid !== 0 ? skillTiles() : '') + '<div class="grid' + (S.settings.skillGrid !== 0 ? ' hide' : '') + '">';
+    var h = backupCard() + guideHtml() + whatNowCard() + '<h2>' + sp('total') + 'Skills <span class="dim">total ' + totalLevel() + ' · combat ' + IG.combatLevel(S) + '</span><span class="grow"></span><button class="btn small now" data-a="whatnow">What now?</button></h2>' + sceneHtml(null) + (S.settings.skillGrid !== 0 ? skillTiles() : '') + '<div class="grid' + (S.settings.skillGrid !== 0 ? ' hide' : '') + '">';
     IG.D.skills.forEach(function (k) {
       var L = IG.level(S, k), xp = S.xp[k] / 10, lo = IG.xpForLevel(L), hi = IG.xpForLevel(L + 1);
       var on = S.action && IG.ACT[S.action.id].skill === k;
@@ -5573,8 +5585,9 @@ IG.suggest = function (s) {
       srow('Rarest find', st.rareId ? ic(st.rareId) + ' ' + esc(IG.itemName(st.rareId)) : '–') + '<div class="dim small">More under Collection → Statistics.</div>');
     h += sec('data', 'Data', 'export, import, reset',
       '<div class="dim small">Saved in the browser every 10 seconds. Export save copies a backup text. To restore, paste it below and press Import save (you are asked first; your current save is kept if the text is invalid).</div>' +
-      '<div class="btns"><button class="btn small" data-a="export">Export save</button><button class="btn small" data-a="import">Import save</button><button class="btn small stop" data-a="reset">Start over</button></div><textarea id="savetxt" placeholder="Save text"></textarea>' +
-      (window.IG_PWA ? '<div class="card small gold">Your save lives only in this browser/app. Export your save now and then and keep the text somewhere safe (notes, mail to yourself). Clearing site data or removing the app deletes it. Import it again on a new phone.</div>' : '') +
+      '<div class="dim small">Last backup: ' + (S.settings.lastBackup ? new Date(S.settings.lastBackup).toLocaleString() : 'never') + '</div>' +
+      '<div class="btns"><button class="btn small" data-a="share">Share backup</button><button class="btn small" data-a="export">Export save</button><button class="btn small" data-a="import">Import save</button><button class="btn small stop" data-a="reset">Start over</button></div><textarea id="savetxt" placeholder="Save text"></textarea>' +
+      (window.IG_PWA ? '<div class="card small gold">Your save lives only in this browser/app. Export your save now and then and keep the text somewhere safe (notes, mail to yourself). Clearing site data or removing the app deletes it. </div>' : '') +
       '<div class="dim small">Statistics are under Collection.</div>');
     h += '<h3>On the home screen</h3><div class="card dim small">iPhone: Share → "Add to Home Screen". Android/Chrome: menu ⋮ → "Add to Home screen". ' +
       'The game does not run in the background; when you open it again the time you were away is worked out at once.</div>';
@@ -5780,9 +5793,16 @@ IG.suggest = function (s) {
       else if (d.a === 'goto') { if (S.combat) { VIEW.tab = 'combat'; VIEW.cs = 'mon'; } else if (S.action) { VIEW.tab = 'skills'; VIEW.skill = IG.ACT[S.action.id].skill; VIEW.q = ''; VIEW.toCur = 1; } else { VIEW.tab = 'skills'; VIEW.skill = null; } closeSheet(); }
       else if (d.a === 'lmiss') { VIEW.lmiss = !VIEW.lmiss; VIEW.lp = 0; }
       else if (d.a === 'export') {
-        var tx = IG.exportSave(S), ta = $('savetxt'); ta.value = tx; ta.focus(); ta.select();
+        var tx = IG.exportSave(S), ta = $('savetxt'); S.settings.lastBackup = Date.now(); ta.value = tx; ta.focus(); ta.select();
         try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(tx).catch(function () {}); else document.execCommand('copy'); msg = 'Copied to clipboard'; } catch (x) {}
         return toast(msg || 'Select the text and copy it');
+      }
+      else if (d.a === 'bksnooze') S.settings.bkSnooze = Date.now();
+      else if (d.a === 'share') {
+        var sx = IG.exportSave(S);
+        S.settings.lastBackup = Date.now(); IG.save(S);
+        if (navigator.share) { navigator.share({ title: 'Idle Mobile backup', text: sx }).catch(function () {}); msg = 'Pick Notes or Mail to keep the backup'; }
+        else { try { navigator.clipboard.writeText(sx); msg = 'Backup copied. Paste it into Notes'; } catch (x) { msg = 'Use Export save and copy the text'; } }
       }
       else if (d.a === 'import') {
         var ns = null;
