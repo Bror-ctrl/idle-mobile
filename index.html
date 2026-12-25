@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="classic">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
@@ -253,214 +253,6 @@ h2 .btn.now{font:bold 12px system-ui,sans-serif}
 .fleeat{align-items:center;margin-top:4px}
 .fleeat .chips{margin:0}
 
-/* ===== round 14 / agent 6: visual theme. Classic = html.classic (default); Modern = the same page without that class ===== */
-.orbs{display:none}
-html.classic{--r:2px;--bg:#17130d;--panel:#3a3125;--panel2:#4b3f2e;--line:#16110b;--txt:#f4ead2;--dim:#cdbf9c;--gold:#ffe03a;--green:#33d433;--red:#ff4136;--blue:#4fa0ff;--bev-l:#6a5c45;--bev-d:#120e08;
-  --bev:inset 1px 1px 0 var(--bev-l),inset -1px -1px 0 var(--bev-d);--bevin:inset 1px 1px 0 var(--bev-d),inset -1px -1px 0 var(--bev-l)}
-.classic .mod{display:none}
-.classic .orbs{display:flex;gap:6px;justify-content:flex-end;margin-bottom:2px}
-.classic .topr{width:80px}
-.classic body,.classic #app{background-color:var(--bg);background-image:linear-gradient(45deg,rgba(255,255,255,.022) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.022) 75%),linear-gradient(45deg,rgba(0,0,0,.12) 25%,transparent 25%,transparent 75%,rgba(0,0,0,.12) 75%);background-size:4px 4px;background-position:0 0,2px 2px}
-.classic .small,.classic .need,.classic .chip small,.classic .tn,.classic .fxp span,.classic .equip .slot .lbl,.classic .unl .uacts,.classic .pslot,.classic .chip.small,.classic .slot b,.classic .cnt2,.classic .stylebar .chip small,.classic .chips.seg .chip small,.classic .log .slot .cnt,.classic .btn.small,.classic .sess .si b,.classic .skill .lv .dim,.classic .stile .xparea,.classic .qreq{font-size:13px}
-.classic .dim{color:var(--dim)}
-.classic h2,.classic h3,.classic .splash-t{color:var(--gold);text-shadow:1px 1px 0 #000;letter-spacing:.2px}
-.classic .gold,.classic .name,.classic .stile .sl{color:var(--gold);text-shadow:1px 1px 0 #000}
-.classic .green,.classic .red{text-shadow:1px 1px 0 #000}
-.classic .cy{color:#0ff;text-shadow:1px 1px 0 #000}.classic .or{color:#ff981f;text-shadow:1px 1px 0 #000}
-/* panels: stone / leather with a dark outline and a 1px light-top bevel */
-.classic #top{background-color:var(--panel);background-image:linear-gradient(180deg,rgba(255,255,255,.05),rgba(0,0,0,.12));border-bottom:2px solid #0c0905;box-shadow:inset 0 -1px 0 var(--bev-l)}
-.classic .card,.classic .skill,.classic .stile,.classic .sess,.classic .pslot,.classic .slot,.classic .chip,.classic .list .it.card{border:1px solid var(--line);border-radius:2px;box-shadow:var(--bev);background-color:var(--panel)}
-.classic .slot,.classic .pslot{background-color:#2d261c;box-shadow:var(--bevin)}
-.classic .slot.got,.classic .equip.doll .slot.worn{box-shadow:var(--bevin);border-color:#6b5a1e}
-.classic .card.guide,.classic .card.whatnow,.classic .bestcard,.classic .card.rare{border-color:#8f7a2a;box-shadow:var(--bev),0 0 0 1px #000}
-.classic .stile{background-color:#3e3426}
-.classic .skill.on,.classic .stile.on,.classic .pslot.on{border-color:var(--gold);box-shadow:var(--bev),0 0 0 1px #000}
-.classic .chip{color:var(--dim);border-radius:2px;background-image:linear-gradient(180deg,rgba(255,255,255,.04),rgba(0,0,0,.1))}
-.classic .chip.on{color:var(--gold);border-color:#000;background-color:#4f4228;box-shadow:var(--bevin),0 0 0 1px #8f7a2a;text-shadow:1px 1px 0 #000}
-.classic .btn{border-radius:2px;border:1px solid #000;background-color:#554733;background-image:linear-gradient(180deg,rgba(255,255,255,.07),rgba(0,0,0,.12));box-shadow:var(--bev);color:#fff;text-shadow:1px 1px 0 #000;font-weight:bold}
-.classic .btn.go{background-color:#2f6a1f}.classic .btn.stop{background-color:#862a1f}.classic .btn.now{background-color:#2c4f7c}
-.classic .btn:active,.classic .chip:active,.classic .skill:active,.classic .stile:active{box-shadow:var(--bevin);filter:none;background-image:none}
-.classic .btn:disabled{opacity:.5}
-/* tabs: stone bar, the selected tab is pressed in with a gold edge */
-.classic #tabs{background-color:#2a2318;border-top:2px solid #0c0905;box-shadow:inset 0 1px 0 var(--bev-l);gap:1px;padding-left:1px}
-.classic #tabs button{color:var(--dim);font-size:13px;font-weight:bold;background-color:#3a3125;background-image:linear-gradient(180deg,rgba(255,255,255,.05),rgba(0,0,0,.14));border:0;border-right:1px solid #120e08;box-shadow:inset 1px 1px 0 var(--bev-l)}
-.classic #tabs button.on{color:var(--gold);background-color:#5a4a2c;background-image:linear-gradient(180deg,rgba(0,0,0,.18),rgba(255,224,58,.08));box-shadow:inset 0 3px 0 var(--gold),inset 0 0 0 1px #000;text-shadow:1px 1px 0 #000}
-.classic #tabs .ti{image-rendering:pixelated}
-/* sprites and icons stay crisp */
-.classic img,.classic canvas,.classic .ic,.classic .sp,.classic .mic{image-rendering:pixelated;image-rendering:crisp-edges}
-/* inputs, sheets, toast */
-.classic input[type=search],.classic input[type=text],.classic input[type=number],.classic textarea,.classic select{background:#1a150f;border:1px solid #000;border-radius:2px;box-shadow:var(--bevin);color:var(--txt)}
-.classic .sheet-box{background-color:var(--panel);border:2px solid #000;border-top:3px solid #8f7a2a;border-radius:0;box-shadow:inset 1px 1px 0 var(--bev-l),inset -1px 0 0 var(--bev-d)}
-.classic #toast{background:#2a2318;border:2px solid #000;border-radius:2px;box-shadow:inset 1px 1px 0 var(--bev-l),inset -1px -1px 0 var(--bev-d),0 0 0 1px #8f7a2a;color:var(--gold);text-shadow:1px 1px 0 #000}
-.classic .scene{border:2px solid #000;border-radius:2px;box-shadow:0 0 0 1px var(--bev-l),inset 0 0 0 1px #000}
-/* bars: dark well, bevelled; hitpoints green over red like the game; xp stays blue, prayer cyan */
-.classic .bar{height:10px;border-radius:0;background:#0d0a06;border:1px solid #000;box-shadow:var(--bevin)}
-.classic .bar.thin{height:4px}
-.classic .bar.hp{background:#a01a12}.classic .bar.hp>i{background:#27b227}
-.classic .bar>i{background-image:linear-gradient(180deg,rgba(255,255,255,.25),rgba(0,0,0,.2))}
-.classic .bar.xp>i{background-color:#3d86e0}.classic .bar.gold>i{background-color:var(--gold)}.classic .topr .bar.pr>i{background-color:#2fd0e0}
-.classic .splash-b{border-radius:0;border:1px solid #000}.classic .splash-b i{background:var(--gold)}
-/* lists: separator lines in dark, current row highlighted */
-.classic .list .it{border-bottom:1px solid #120e08;box-shadow:0 1px 0 rgba(255,255,255,.05)}
-.classic .list .it.cur{background:#4b3f23}
-.classic .stat{border-bottom:1px dotted #5a4d38}
-.classic .ring{background:conic-gradient(var(--gold) var(--p),#0d0a06 0)}
-/* chat box: parchment with a bevelled frame (colours as in the game: blue level-ups, red alerts) */
-.classic #chat{background-color:#cbbd93;background-image:linear-gradient(180deg,rgba(255,255,255,.12),rgba(0,0,0,.06));color:#1e1408;border-top:2px solid #0c0905;box-shadow:inset 0 1px 0 #efe4c0;font-size:13px}
-.classic #chat .chead{background:#4a3c24;color:var(--gold);font-size:13px;text-shadow:1px 1px 0 #000}
-.classic #chat .cbody{height:34px}
-.classic #chat .cl.lvl{color:#0a2ab8}.classic #chat .cl.rare{color:#b01010}.classic #chat .cl.red{color:#a01010}
-.classic #chat.open{bottom:58px}
-/* HP / Prayer orbs: dark ring, liquid fill from the bottom, the number on top */
-.orb{position:relative;width:34px;height:34px;border-radius:50%;overflow:hidden;background:#140f09;border:2px solid #000;box-shadow:0 0 0 1px #6a5c45,inset 0 0 0 1px #3a3125;flex:0 0 auto}
-.orb i{position:absolute;left:0;right:0;bottom:0;height:var(--f,100%)}
-.orb.hp i{background:linear-gradient(180deg,#4fd04f,#1f8a1f)}
-.orb.hp{background:#7a140e}
-.orb.pr i{background:linear-gradient(180deg,#5fe6f0,#1c8da0)}
-.orb b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:bold 13px ui-monospace,Menlo,monospace;color:#fff;text-shadow:1px 1px 0 #000,-1px 0 0 #000,0 -1px 0 #000}
-.orb::after{content:'';position:absolute;left:5px;top:4px;width:9px;height:5px;border-radius:50%;background:rgba(255,255,255,.28)}
-@media (max-width:359px){.classic .topr{width:76px}.orb{width:32px;height:32px}}
-/* ===== round 14 (agent 4): clarity and navigation ===== */
-.btn[aria-disabled="true"],.chip[aria-disabled="true"]{opacity:.45;cursor:help}
-.chip.hlp{flex:0 0 auto;margin-left:auto;min-height:44px;min-width:44px;padding:0 10px;font:600 13px system-ui,sans-serif;color:#9fc6f5;border-color:#4f8fd9;background:#1f3550}
-h2 .chip.hlp,h3 .chip.hlp{margin-top:-8px;margin-bottom:-8px}
-.helpsheet p{margin:0 0 8px}.helpsheet p:last-child{margin:0}
-.howrow{border-color:#4f8fd9}
-.guide5 .card{font-size:15px;line-height:1.4}
-html,body{height:100dvh}
-#app{height:100dvh}
-#toast{bottom:calc(84px + env(safe-area-inset-bottom))}
-#chat.open{bottom:calc(58px + env(safe-area-inset-bottom))}
-#view{padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}
-@media (max-width:339px){
-  #tabs button{font-size:10.5px}
-  .topline .name{font-size:14px}
-  h2{font-size:15px;flex-wrap:wrap}
-  .chip.hlp{padding:0 8px}
-}
-@media (orientation:landscape) and (max-height:500px){
-  #tabs button{min-height:44px;flex-direction:row;justify-content:center;gap:4px;padding:2px 0}
-  #tabs .ti{height:24px;width:auto}#tabs .ti .sp{max-height:24px}
-  #view{padding-bottom:8px}
-  .sheet-box{max-height:92%}
-}
-h3:has(.hlp){display:flex;align-items:center;gap:6px}
-/* less clutter on the main screen: the picture never takes more than ~25% of the height, so the skill tiles show without scrolling */
-.scene{width:min(100%,calc(24dvh * 5 / 3));margin-left:auto;margin-right:auto}
-/* ===== round 14, agent 2: inventory, equipment, bank, item menu ===== */
-.slot b.q{font:bold 12px ui-monospace,monospace;text-shadow:1px 1px 0 #000;left:3px;top:1px}
-.slot b.qy{color:#ffff00}.slot b.qw{color:#fff}.slot b.qg{color:#00ff80}
-b.q.qy{color:#ffff00}b.q.qw{color:#fff}b.q.qg{color:#00ff80}
-.subtabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:8px}
-.subtabs .chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;padding:4px 2px;border-radius:8px;min-width:0}
-.subtabs .chip span{font-size:11px;line-height:1.1;white-space:nowrap}
-.invgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;max-width:300px;margin:8px auto;padding:6px;background:#4a4030;border:2px solid #2a2218;border-radius:6px}
-.invgrid .slot{height:58px;background:#3b3324;border-color:#2a2218}
-.invgrid .slot.empty{background:#352d20;opacity:.7}
-.invgrid .slot.miss{opacity:.45;border-color:var(--red)}
-.invnote{margin-bottom:4px}
-.eqdoll{display:grid;grid-template-columns:repeat(3,64px);gap:5px;justify-content:center;margin:10px auto;padding:8px;background:#4a4030;border:2px solid #2a2218;border-radius:6px;max-width:260px}
-.eqdoll .slot{height:58px;background:#3b3324;border-color:#2a2218}
-.eqdoll .slot.worn{border-color:#8a6a1e}
-.eqdoll .slot .lbl{position:absolute;bottom:2px;left:0;right:0;text-align:center;font-size:11px;color:var(--dim)}
-.eqtab{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.eqtab .card,.card+.card{margin-top:0}
-.imhead{display:flex;align-items:center;gap:10px;margin-bottom:6px}
-.imname{font-size:17px;font-weight:bold;color:#ff9040}
-.imex{font-size:13px;color:var(--txt);font-style:italic;margin:0 0 8px;padding:6px 8px;background:#241c13;border-left:3px solid var(--gold);border-radius:3px}
-.imval{margin-bottom:6px}
-.qtyrow{display:flex;align-items:center;gap:8px;margin:4px 0}
-.qtyrow .chips.seg{flex:1;margin:0;padding:0;overflow:visible}
-.qtyrow .chip{min-height:44px;padding:4px 2px}
-.xrow{display:flex;align-items:center;gap:8px;margin:2px 0 6px}.xrow input{flex:1}
-.imenu{display:flex;flex-direction:column;gap:2px;margin:6px 0;border:1px solid #1a140d;background:#3a3224;border-radius:4px;padding:2px}
-.imrow{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;padding:6px 10px;background:#2a2218;border:0;border-bottom:1px solid #1a140d;color:#fff;font:15px system-ui,sans-serif;text-align:left;cursor:pointer;width:100%}
-.imrow .inm{color:#ff9040}
-.imrow.go .iv{font-weight:bold}
-.imrow.stop .iv{color:#ffb0a0}
-.imrow .ih{font-size:12px;white-space:nowrap}
-.imrow:active{background:#4a3c28}
-/* journal tabs (round 14, agent 5): quest lists, diaries */
-.qgrp{margin:12px 0 2px;padding:4px 2px;font-size:14px;color:var(--gold);border-bottom:1px solid #4a4034}
-.qcount{margin:6px 2px 0}
-.tn.dc-todo,h3.dc-todo,.dc-todo>.dim{color:var(--red)}
-.dc-todo:not(.tn):not(h3){color:var(--red)}
-.tn.dc-prog,h3.dc-prog{color:#e8d02a}.dc-prog:not(.tn):not(h3){color:#e8d02a}
-.tn.dc-done,h3.dc-done{color:var(--green)}.dc-done:not(.tn):not(h3){color:var(--green)}
-.dc-todo .dim,.dc-prog .dim,.dc-done .dim{color:var(--dim)}
-.dtask.ok{color:var(--green)}.dtask.no>span:first-child{color:#e6d9c0}
-.cbsafe .dtask.ok>span:first-child::before{content:''}
-.list.pages .it.pg .grow{color:var(--red)}.list.pages .it.pg.part .grow{color:#e8d02a}.list.pages .it.pg.full .grow{color:var(--green)}.list.pages .it.pg.na .grow{color:var(--dim)}
-.cbsafe .list.pages .it.pg .grow,.cbsafe .list.pages .it.pg.part .grow,.cbsafe .list.pages .it.pg.full .grow{color:inherit}
-/* ===== round 14, agent 1: skills tab as stats tab (56_skillstats.js) ===== */
-.stiles.st3g{grid-template-columns:repeat(3,1fr);gap:4px}
-.stile.st3{position:relative;flex-direction:row;justify-content:flex-start;gap:6px;min-height:52px;padding:4px 6px 7px;background:#3a2f20;border:1px solid #6b5a3d;border-radius:4px;overflow:hidden}
-.stile.st3 .sp{flex:none;max-height:30px}
-.stile.st3 .lvs{flex:1;text-align:right;font:bold 15px ui-monospace,Menlo,monospace;white-space:nowrap}
-.stile.st3 .lvs .c{color:var(--gold)}.stile.st3 .lvs .c.up{color:#6bff6b}.stile.st3 .lvs .c.down{color:#ff7a6b}
-.stile.st3 .lvs .sep{color:var(--dim);font-weight:normal;margin:0 1px}.stile.st3 .lvs .b{color:var(--dim);font-size:13px;font-weight:normal}
-.stile.st3 .tbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:#120e0a}.stile.st3 .tbar i{display:block;height:100%;background:var(--blue)}
-.stile.st3.on{border-color:var(--gold);background:#4a3c1f;box-shadow:0 0 0 1px var(--gold) inset}
-.stile.st3.on .tbar i{background:var(--green)}
-.runb{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green);animation:runpulse 1.4s ease-in-out infinite}
-.stile.st3 .runb{position:absolute;top:3px;right:3px}
-.nomotion .runb{animation:none}
-@keyframes runpulse{0%,100%{opacity:1}50%{opacity:.3}}
-.stotal.st3t{display:flex;justify-content:space-between;gap:8px;margin:2px 2px 4px;font-size:14px}
-.stleg{margin:0 2px 8px}.stleg .runb{vertical-align:middle;margin-right:2px}
-.xptrk .trk{display:flex;align-items:center;gap:8px;margin-top:4px;min-height:30px}.xptrk .trk .sp{flex:none;max-height:22px}
-.xptrk .trk b{font:bold 13px ui-monospace,monospace}.xptrk .trkh{min-width:74px;text-align:right}.xptrk .trk.sum{border-top:1px solid var(--line);padding-top:4px}
-.skhead .row{align-items:baseline}
-#toast.lvl{display:block;padding:6px;background:#241b10f2;border:2px solid var(--gold);border-radius:6px}
-.lvban{display:flex;align-items:center;justify-content:center;gap:10px;padding:6px 8px;text-align:center}
-.lvban+.lvban{border-top:1px solid #6b5a3d}
-.lvban .lvtx{flex:1;min-width:0;font-size:14px}.lvban .unl1{color:var(--dim)}
-.sklist .seclbl{font:bold 12px ui-monospace,monospace;color:var(--dim);text-transform:uppercase;letter-spacing:.05em;margin:8px 0 2px}
-.sklist .it.locked{opacity:.5;filter:grayscale(.7)}.sklist .it.locked .lockw{color:#e0b060}
-.sklist .it.blocked .miss{color:#e0b060}
-.sklist .it.bestrow{border-color:var(--gold);background:#3b3220}
-.sklist .nmrow{font-weight:600}
-.sklist .rate{font-size:13px;margin-top:1px}.sklist .rate b{font-family:ui-monospace,monospace}
-.tag{display:inline-block;font:bold 10px ui-monospace,monospace;padding:1px 5px;border-radius:8px;border:1px solid var(--line);vertical-align:middle;text-transform:uppercase}
-.tag.on{color:var(--green);border-color:var(--green)}.tag.best{color:var(--gold);border-color:var(--gold)}.tag.gp{color:#ffe08a;border-color:#8a6b42}
-#toast.lvl{width:min(92%,380px);box-sizing:border-box}
-/* ===== round 14, agent 3: combat options panel, orbs, special attack bar, monster card ===== */
-.cmbpanel{margin-bottom:8px}
-.orbs{display:flex;gap:14px;justify-content:center;margin:2px 0 10px}
-.orb{--oc:#c0392b;position:relative;width:64px;height:64px;border-radius:50%;border:2px solid #000;padding:0;color:#fff;font-family:inherit;
-  background:linear-gradient(to top,var(--oc) calc(var(--p)*1%),#241a10 calc(var(--p)*1%));box-shadow:inset 0 0 0 3px #4a3a24,0 1px 3px #000;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;text-shadow:1px 1px 0 #000;line-height:1.05;overflow:hidden}
-.orb b{font-size:16px}.orb small{font-size:12px;color:#f1e6cf}.orb .oi{position:absolute;left:9px;top:5px;opacity:.9;transform:scale(.7);transform-origin:0 0}
-.orb.hp{--oc:#b3281c}.orb.pr{--oc:#2aa6b8}.orb.pr.act{box-shadow:inset 0 0 0 3px #7fe7f5,0 0 6px #2aa6b8}.orb.sa{--oc:#c9a227}.orb.sa.act{box-shadow:inset 0 0 0 3px #ffe27a,0 0 6px #ffcf3f}
-.orb.none{opacity:.45}.orb:disabled{cursor:default}
-.sbolt{display:block;width:10px;height:14px;background:#fff3b0;clip-path:polygon(60% 0,0 58%,45% 58%,30% 100%,100% 38%,55% 38%)}
-.cmbhead{display:flex;align-items:baseline;gap:8px;margin:2px 0 6px}
-.stylegrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.stbtn{background:var(--panel2);border:1px solid var(--line);border-radius:6px;color:var(--dim);min-height:56px;padding:5px 8px;text-align:left;display:flex;flex-direction:column;gap:1px;font-family:inherit}
-.stbtn b{color:var(--txt);font-size:15px}.stbtn span{font-size:12px;color:var(--gold)}.stbtn small{font-size:12px}
-.stbtn.on{border-color:var(--gold);background:#4a3a1c;box-shadow:inset 0 0 0 1px var(--gold)}
-.stbtn.wide{width:100%;margin-top:6px}
-.specbar{position:relative;display:block;width:100%;height:44px;margin:8px 0 2px;border:2px solid #000;border-radius:6px;background:#2a1c12;overflow:hidden;padding:0;color:#fff;font-family:inherit;box-shadow:inset 0 0 0 2px #4a3a24}
-.specbar .sbfill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(#e0b22a,#a67c12)}
-.specbar.on .sbfill{background:linear-gradient(#ffe27a,#d9a41c)}
-.specbar.on{border-color:#ffcf3f}
-.specbar .sbmark{position:absolute;top:0;bottom:0;width:2px;background:#000;opacity:.7}
-.specbar .sbt{position:relative;font-size:13px;font-weight:bold;text-shadow:1px 1px 0 #000;padding:0 6px}
-.specbar.none{opacity:.5;display:flex;align-items:center;justify-content:center}
-.safeline{font-size:12px;color:var(--dim);margin:2px 0 6px}
-.deathbar{background:#4a1a14;border:1px solid var(--red);color:#ffd0c8;border-radius:6px;padding:6px 8px;font-size:13px;margin:6px 0}
-.mcard .mcl{font-size:15px;margin-bottom:6px}
-.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0}
-.mgrid div{background:var(--panel2);border-radius:4px;padding:4px;text-align:center}
-.mgrid small{display:block;font-size:12px;color:var(--dim)}.mgrid b{font-size:14px}
-.mstats{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:13px;margin:2px 0 6px}
-.mstats .weak{color:#7fe08a;font-weight:bold}
-.weaktxt{font-size:13px;margin-bottom:6px}
-.tag{display:inline-block;background:var(--panel2);border-radius:10px;padding:2px 8px;font-size:12px;margin:2px 2px 2px 0}
-.dropgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:4px 0}
-.drp{background:var(--panel);border:1px solid var(--line);border-radius:4px;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px 0}
-.drp small{font-size:12px;font-weight:bold}
-.drp.always small{color:#fff}.drp.common small{color:#7fe08a}.drp.uncommon small{color:#6cb4ff}.drp.rare small{color:#ffa94d}.drp.vrare small{color:#ff6c6c}
 /* ---- round 14 agent 8: "Update ready" banner (standalone build only) ---- */
 #updbar { position: fixed; left: 8px; right: 8px; bottom: calc(64px + env(safe-area-inset-bottom, 0px)); z-index: 9999; display: flex; align-items: center; gap: 8px; padding: 6px 8px 6px 12px; background: #3a2e20; color: #f0e2b8; border: 2px solid #6b5a3a; border-radius: 6px; font-size: 14px; box-shadow: 0 2px 8px #0008; }
 #updbar span { flex: 1; }
@@ -469,6 +261,15 @@ b.q.qy{color:#ffff00}b.q.qw{color:#fff}b.q.qg{color:#00ff80}
 .qabar { position: fixed; left: 8px; right: 8px; top: calc(8px + env(safe-area-inset-top, 0px)); z-index: 9999; display: flex; align-items: center; gap: 8px; padding: 6px 4px 6px 12px; background: #4a2a22; color: #ffe3d0; border: 2px solid #8a4a3a; border-radius: 6px; font-size: 13px; line-height: 1.3; box-shadow: 0 2px 8px #0008; }
 .qabar span { flex: 1; }
 .qabar button { min-height: 44px; min-width: 44px; font-size: 20px; background: transparent; color: #ffe3d0; border: 0; }
+
+/* loot strip: stacked drops with a count */
+.lootstrip .slot.stk{position:relative}
+.lootstrip .q{position:absolute;left:1px;top:0;font-size:11px;line-height:1;color:#ff0;text-shadow:1px 1px 0 #000;font-weight:700}
+.lootstrip .q.w{color:#fff}.lootstrip .q.g{color:#0f8}
+
+/* train row and style names in the fight card */
+.goalbar .chip.goal{min-height:44px;font-weight:700}
+.stylebar.small .chip{min-height:34px;font-size:12px;padding:4px 10px}
 
 </style>
 </head>
@@ -1903,8 +1704,6 @@ IG.fightStats = function (s, m) {
   var mdmg = 0, macc0 = 0, mmax = 0;
   rows.forEach(function (r) { r.p = r.w / wsum; mdmg += r.p * r.acc * r.max / 2; macc0 += r.p * r.acc; if (r.p > 0) mmax = Math.max(mmax, r.max); });
   var dpt = acc * IG.avgHit(maxHit) / speed;                // expected damage per tick (uniform 0..max on a hit)
-  var specG = IG.specGain ? IG.specGain(s, type, A, D, maxHit, acc, speed) : null, specF = 1;   // round 14: the special attack, long-run share
-  if (specG && dpt > 0) { specF = (dpt + specG.gain) / dpt; dpt += specG.gain; }
   var mdpt = mdmg / Math.max(1, m.spd);
   // boss mechanics from npcs.json bosses (round 3): damage reduction, enrage (faster attacks below an HP), forms with
   // their own max hit (over the HP each form lasts), bodyguards that fight beside the boss
@@ -1924,7 +1723,7 @@ IG.fightStats = function (s, m) {
   // the first attack lands on the first tick and the monster does not act on the tick it dies
   var red = bm && bm.red ? bm.red : 0, attacks = Infinity, fightTicks = Infinity, dmgKill = 0;
   if (dpt > 0) {
-    attacks = IG.hitsNeeded(m.hp, maxHit, red) / acc / specF;
+    attacks = IG.hitsNeeded(m.hp, maxHit, red) / acc;
     fightTicks = Math.max(1, (attacks - 1) * speed + 1);
     var sp2 = Math.max(1, m.spd), g = IG.gcd(speed, sp2), cnt = Math.max(0, ((fightTicks - 1) - (sp2 - g) / 2) / sp2);
     dmgKill = bm && bm.enr ? mdpt * fightTicks : (mdpt - mnDpt) * sp2 * cnt + mnDpt * fightTicks;
@@ -1932,7 +1731,7 @@ IG.fightStats = function (s, m) {
   if (dpt > 0 && attacks === Infinity) dpt = 0;   // damage reduction swallows every hit (max hit 1 vs 50%): cannot hurt, not an endless fight
   return { ok: !why, why: why, type: type, acc: acc, max: maxHit, speed: speed, macc: macc0, mmax: mmax, mrows: rows, dpt: dpt, mdpt: mdpt,
     attacks: attacks, dmgKill: dmgKill, fightTicks: fightTicks, killTicks: fightTicks + IG.respTicks(s, m), xpSkills: xpSkills, spell: type === 'magic' && !powered ? IG.spellById(s.spell) : null, powered: powered,
-    weapon: w, prayers: pr, pm: pm, task: task, helm: !!hb, mnDpt: mnDpt, A: A, D: D, spec: specG };
+    weapon: w, prayers: pr, pm: pm, task: task, helm: !!hb, mnDpt: mnDpt };
 };
 
 IG.foodList = function (s) {
@@ -2052,7 +1851,7 @@ IG.startFight = function (s, monId) {
   s.action = null;
   if (s.questRun) s.questRun.paused = 1;   // one activity at a time
   s.combat = { mon: m.id, mhp: m.hp, pt: 0, mt: 0, resp: 0 };
-  s.last = { mon: m.id }; IG.lastMiss = null; IG.lastDeath = null;
+  s.last = { mon: m.id }; IG.lastMiss = null;
   // own idle rule: prayer points are topped up before a trip (as at an altar)
   s.pp = IG.maxPP(s); s.pdc = 0;
   return true;
@@ -2186,9 +1985,7 @@ IG.die = function (s, m, ev) {
   s.hp = IG.maxHp(s); s.combat = null; s.stats.deaths = (s.stats.deaths || 0) + 1;
   var lost = s.settings.deathLoss && !keep ? Math.floor(s.gp * 0.05) : 0; // own idle rule: 5% of the coins
   s.gp -= lost; s.stats.lostGp = (s.stats.lostGp || 0) + lost;
-  // clear message: what happened and what was (not) lost; the combat card shows it as a banner until the next fight
-  IG.lastDeath = { mon: m.name, lost: lost, kept: keep ? 1 : 0, t: Date.now() };
-  if (ev) ev.stop = 'You died to ' + m.name + '. Your items are safe' + (keep ? ' (Protect Item: nothing lost)' : lost ? '; you lost ' + IG.fmt(lost) + ' gp (5%)' : ' and nothing was lost') + '. HP restored.';
+  if (ev) ev.stop = 'You died to ' + m.name + (lost ? ' and lost ' + IG.fmt(lost) + ' gp' : '');
 };
 
 // one game tick of the fight (online)
@@ -2206,18 +2003,8 @@ IG.fightTick = function (s, ev) {
   if (c.pt <= 0) {
     c.pt = st.speed;
     IG.useAmmo(s, st);
-    var dmg = 0, hits = null, spx = IG.specReady ? IG.specReady(s, st.type) : null;
-    if (spx) {   // round 14: special attack (31_special.js)
-      s.spec = IG.specEnergy(s) - spx.cost;
-      hits = IG.specRoll(spx, st.A, st.D, st.max, m.bm && m.bm.red);
-      if (spx.hits > 1 && st.type === 'ranged') IG.useAmmo(s, st);
-      if (spx.inst) c.pt = 1;
-      hits.forEach(function (h) { dmg += h; });
-      if (IG.Chat && IG.Chat.live) IG.Chat.add('You use ' + spx.n + '.', 'spec');
-      if (spx.heal && dmg > 0) { s.hp = Math.min(IG.maxHp(s), s.hp + Math.floor(dmg * spx.heal)); if (IG.fx) IG.fx('heal', Math.floor(dmg * spx.heal)); }
-      if (spx.pray && dmg > 0 && s.prayers && s.prayers.length) s.pp = Math.min(IG.maxPP(s), s.pp + Math.floor(dmg * spx.pray));
-      if (IG.fx) IG.fx('spec', spx.n);
-    } else if (IG.rand() < st.acc) {
+    var dmg = 0;
+    if (IG.rand() < st.acc) {
       dmg = IG.randInt(0, st.max); if (dmg === 0 && st.max > 0) dmg = 1;
       if (m.bm && m.bm.red) dmg = Math.floor(dmg * (1 - m.bm.red / 100));   // boss damage reduction (the estimate uses the same rule)
     }
@@ -2225,14 +2012,11 @@ IG.fightTick = function (s, ev) {
     c.mhp -= dmg; c.lastHit = dmg;
     if (dmg > (s.stats.bestHit || 0)) s.stats.bestHit = dmg;
     IG.damageXp(s, st, dmg, ev, true);
-    if (IG.Chat && !spx) IG.Chat.hit(dmg);
-    if (IG.fx) {   // the picture of the fight (52_scene.js); nothing when unset. A special attack shows one hit mark per hit (e[5] = max hit)
-      if (hits) { var left = dmg; hits.forEach(function (h, i) { var sh = Math.min(h, left); left -= sh; IG.fx('patk', sh, st.type, c.mhp <= 0 && i === hits.length - 1, sh >= st.max && sh > 0 ? 'max' : ''); }); }
-      else IG.fx('patk', dmg, st.type, c.mhp <= 0, dmg >= st.max && dmg > 0 && st.max > 3 ? 'max' : '');
-    }
+    if (IG.Chat) IG.Chat.hit(dmg);
+    if (IG.fx) IG.fx('patk', dmg, st.type, c.mhp <= 0);   // the picture of the fight (52_scene.js); nothing when unset
     if (c.mhp <= 0) {
       var extra = IG.onKill(s, m, ev, 1, st);
-      IG.rollDrops(m, function (id, n) { IG.dropGain(s, ev, id, n); if (IG.fx) IG.fx('loot', id, n); if (IG.lootSeen) { IG.lootSeen.push(id); if (IG.lootSeen.length > 6) IG.lootSeen.shift(); } });
+      IG.rollDrops(m, function (id, n) { IG.dropGain(s, ev, id, n); if (IG.fx) IG.fx('loot', id, n); if (IG.lootSeen) { IG.lootSeen.push(id); if (IG.lootSeen.length > 6) IG.lootSeen.shift(); IG.lootTot[id] = (IG.lootTot[id] || 0) + (n || 1); var oi = IG.lootOrder.indexOf(id); if (oi >= 0) IG.lootOrder.splice(oi, 1); IG.lootOrder.push(id); if (IG.lootOrder.length > 24) delete IG.lootTot[IG.lootOrder.shift()]; } });
       c.resp = IG.respTicks(s, m) + Math.round(extra);
       c.n = (c.n || 0) + 1;
       if (IG.foodGuardOn(s) && IG.foodShort(s, st)) { s.combat = null; if (ev) ev.stop = IG.foodStopMsg(c.n); }
@@ -2294,7 +2078,6 @@ IG.fightBulk = function (s, ticks, ev, killsWanted) {
   if (dmgTaken > 0) { healed = IG.eatFor(s, Math.max(0, dmgTaken - Math.max(0, s.hp - IG.maxHp(s) * 0.5)), ev); }
   s.hp = Math.max(1, Math.min(IG.maxHp(s), Math.round(s.hp - dmgTaken + healed)));
   IG.damageXp(s, st, m.hp * n, ev);
-  if (st.spec) s.spec = IG.specEnergy(s) % st.spec.sp.cost;   // round 14: a long fight spends the special energy as it comes
   if (st.spell) {
     var casts = Math.round(attacks * n);
     IG.addXp(s, 'magic', st.spell.xp * casts, ev);
@@ -2522,6 +2305,7 @@ IG.plainStop = function (why) {
 };
 
 // ---- round 9 / agent 1: combat flow and feedback ----
+IG.lootTot = {}; IG.lootOrder = [];   // the same drops stacked per item (view only)
 IG.lootSeen = [];   // last drops of this session (view only, never saved)
 // the neighbouring monster by combat level (dir -1 / +1); bosses stay with bosses; locked Slayer monsters are skipped
 IG.neighbourMon = function (s, dir) {
@@ -2549,118 +2333,6 @@ IG.prayerWarn = function (s) {
 };
 // food below a quarter of one hour of this fight (the bank food covers fewer than 15 minutes)
 IG.foodLow = function (s, st) { var m = IG.foodMinutes(s, st); return m !== null && m < 15; };
-
-/* 31_special.js */
-/* Idlescape Idle: special attacks (round 14). A weapon with a special attack has a special energy bar (0-100, starts full,
-   +10 per 50 ticks = 10% every 30 s). Toggle "Special attack" on and every attack uses the special when the energy covers
-   its cost. Saved fields (both optional, no version bump): s.spec (energy, undefined = 100) and s.specOn (0/1).
-   Numbers from the public wiki (fetched Dec 2026) unless a line says UNSURE. Offline: the long-run rate (regeneration / cost)
-   is folded into the damage per tick, so online and offline agree. */
-
-IG.SPEC_REGEN = 0.2;   // energy per tick: 10 per 50 ticks (30 s)
-// type = the combat type the weapon must be used in; cost = % energy; acc = accuracy multiplier; dm = damage multipliers
-// (each rounded down in turn); hits = number of hits; one = one accuracy roll for all hits; min = least damage per hit;
-// inst = no attack delay (the next attack comes the following tick); heal = share of the damage healed
-IG.SPECS = [
-  { re: /^Dragon dagger$/i, n: 'Puncture', cost: 25, type: 'melee', hits: 2, acc: 1.15, dm: [1.15], note: 'Two hits, +15% accuracy and damage each' },
-  { re: /^Abyssal dagger$/i, n: 'Abyssal Puncture', cost: 25, type: 'melee', hits: 2, one: 1, acc: 1.25, dm: [0.85], note: 'Two hits on one accuracy roll, +25% accuracy, -15% damage each' },
-  { re: /^Dragon scimitar$/i, n: 'Sever', cost: 55, type: 'melee', hits: 1, acc: 1.25, dm: [], note: '+25% accuracy (damage unchanged: UNSURE)' },
-  { re: /^Dragon longsword$/i, n: 'Cleave', cost: 25, type: 'melee', hits: 1, acc: 1, dm: [1.25], note: '+25% damage' },
-  { re: /^Dragon mace$/i, n: 'Shatter', cost: 25, type: 'melee', hits: 1, acc: 1.25, dm: [1.5], note: '+25% accuracy, +50% damage' },
-  { re: /^Dragon warhammer$/i, n: 'Smash', cost: 50, type: 'melee', hits: 1, acc: 1, dm: [1.5], note: '+50% damage (the Defence drain is not modelled)' },
-  { re: /^Granite maul$/i, n: 'Quick Smash', cost: 60, type: 'melee', hits: 1, acc: 1, dm: [], inst: 1, note: 'No attack delay: you attack again next tick' },
-  { re: /^Dragon claws$/i, n: 'Slice and Dice', cost: 50, type: 'melee', claws: 1, hits: 4, acc: 1, dm: [], note: 'Four hits, see the wiki rules (the first hit that lands decides the rest)' },
-  { re: /^Armadyl godsword$/i, n: 'The Judgement', cost: 50, type: 'melee', hits: 1, acc: 2, dm: [1.1, 1.25], note: 'Double accuracy, +37% damage' },
-  { re: /^Bandos godsword$/i, n: 'Warstrike', cost: 50, type: 'melee', hits: 1, acc: 2, dm: [1.1, 1.1], note: 'Double accuracy, +21% damage (the Defence drain is not modelled)' },
-  { re: /^Saradomin godsword$/i, n: 'Healing Blade', cost: 50, type: 'melee', hits: 1, acc: 2, dm: [1.1], heal: 0.5, pray: 0.25, note: 'Double accuracy, +10% damage, heals half the damage and restores a quarter as Prayer (the healing: UNSURE)' },
-  { re: /^Zamorak godsword$/i, n: 'Ice Cleave', cost: 50, type: 'melee', hits: 1, acc: 2, dm: [1.1], note: 'Double accuracy, +10% damage (the freeze is not modelled)' },
-  { re: /^Ancient godsword$/i, n: 'Blood Sacrifice', cost: 50, type: 'melee', hits: 1, acc: 2, dm: [1.1], note: 'Double accuracy, +10% damage (the delayed bonus damage is not modelled)' },
-  { re: /^Armadyl crossbow$/i, n: 'Armadyl Eye', cost: 50, type: 'ranged', hits: 1, acc: 2, dm: [], note: 'Double accuracy' },
-  { re: /^Toxic blowpipe$/i, n: 'Toxic Siphon', cost: 50, type: 'ranged', hits: 1, acc: 2, dm: [1.5], heal: 0.5, note: 'Double accuracy, +50% damage, heals half the damage (the healing: UNSURE)' },
-  { re: /^Dark bow$/i, n: 'Descent of Darkness', cost: 55, type: 'ranged', hits: 2, acc: 1, dm: [1.3], min: 5, dragon: { dm: [1.5], min: 8, cap: 48, n: 'Descent of Dragons' }, note: 'Two arrows, +30% damage, at least 5 each (dragon arrows: +50%, at least 8, at most 48)' }
-];
-// the name without the (p), (or), (cr), (bh) ... parts, for matching
-IG.baseName = function (n) { return String(n || '').replace(/\s*\([^)]*\)/g, '').trim(); };
-IG.specOfName = function (n) {
-  var b = IG.baseName(n);
-  for (var i = 0; i < IG.SPECS.length; i++) if (IG.SPECS[i].re.test(b)) return IG.SPECS[i];
-  return null;
-};
-// the special attack of the weapon in hand (null when there is none), with the variant for the ammunition
-IG.specFor = function (s) {
-  var id = s.equip && s.equip.weapon; if (!id) return null;
-  var it = IG.item(id), sp = it ? IG.specOfName(it.n) : null; if (!sp) return null;
-  if (sp.dragon) {
-    var am = s.equip.ammo ? IG.itemName(s.equip.ammo) : '';
-    if (/dragon arrow/i.test(am)) return Object.assign({}, sp, sp.dragon, { dragon: null, dm: sp.dragon.dm });
-  }
-  return sp;
-};
-// imbued Magic shortbow etc. are not in the table; the energy bar is shown for the weapon only when it has a special
-IG.specEnergy = function (s) { return s.spec === undefined ? 100 : s.spec; };
-IG.specRegen = function (s, ticks) { if (s.spec !== undefined && s.spec < 100) s.spec = Math.min(100, s.spec + ticks * IG.SPEC_REGEN); };
-// usable now: toggled on, the weapon fits the combat type in use, and the energy covers the cost
-IG.specReady = function (s, type) {
-  if (!s.specOn) return null;
-  var sp = IG.specFor(s); if (!sp || sp.type !== type) return null;
-  return IG.specEnergy(s) >= sp.cost ? sp : null;
-};
-IG.specAcc = function (A, D) { return A > D ? 1 - (D + 2) / (2 * (A + 1)) : A / (2 * (D + 1)); };
-IG.specMax = function (sp, max) {
-  var m = max; (sp.dm || []).forEach(function (f) { m = Math.floor(m * f); });
-  if (sp.cap) m = Math.min(sp.cap, m);
-  return m;
-};
-// mean of max(uniform 0..M, min), with the rule "a hit that lands is never 0"
-IG.specMean = function (M, min) {
-  if (M <= 0) return min || 0;
-  if (!min || min <= 1) return IG.avgHit(M);
-  var t = 0; for (var k = 0; k <= M; k++) t += Math.max(k, min); return t / (M + 1);
-};
-// expected damage of one special attack (all hits)
-IG.specExpected = function (sp, A, D, max) {
-  var M = IG.specMax(sp, max), p = IG.specAcc(Math.floor(A * sp.acc), D);
-  if (sp.claws) {   // wiki rules: 4-2-1-1 pattern after the first hit that lands, about twice the first landing hit in total
-    var q = 1 - p, f = Math.floor, e1 = f(max / 2) + max - 1, e2 = f(max * 3 / 8) + f(max * 7 / 8), e3 = f(max / 4) + f(max * 3 / 4), e4 = (f(max / 4) + f(max * 5 / 4)) / 2;
-    return p * e1 + q * p * e2 + q * q * p * e3 + q * q * q * p * e4 + q * q * q * q * 1.33;
-  }
-  var mean = IG.specMean(M, sp.min), miss = sp.min || 0;
-  if (sp.one) return sp.hits * p * mean;
-  return sp.hits * (p * mean + (1 - p) * miss);
-};
-// extra damage per tick from using the special whenever the energy allows (long run), and the factor on the damage per tick.
-// A, D = attack and defence rolls, max = the normal max hit, acc = normal hit chance, speed = ticks per attack
-IG.specGain = function (s, type, A, D, max, acc, speed) {
-  var sp = s.specOn ? IG.specFor(s) : null;
-  if (!sp || sp.type !== type || !(max > 0)) return null;
-  var rate = Math.min(IG.SPEC_REGEN / sp.cost, 1 / speed);   // specials per tick
-  var es = IG.specExpected(sp, A, D, max), en = acc * IG.avgHit(max);
-  var gain = rate * (sp.inst ? es : es - en);
-  return { sp: sp, rate: rate, gain: gain, perSpec: es, perNormal: en };
-};
-// one special attack, rolled: returns the list of hits and the total
-IG.specRoll = function (sp, A, D, max, red) {
-  var M = IG.specMax(sp, max), p = IG.specAcc(Math.floor(A * sp.acc), D), hits = [], hit = function (m, lo, hi) {
-    var d = IG.randInt(lo === undefined ? 0 : lo, hi === undefined ? m : hi); return d === 0 && hi === undefined && m > 0 ? 1 : d;
-  };
-  if (sp.claws) {
-    var f = Math.floor, d1, d2, d3, d4;
-    if (IG.rand() < p) { d1 = IG.randInt(f(max / 2), Math.max(f(max / 2), max - 1)); d2 = f(d1 / 2); d3 = f(d2 / 2); d4 = d3 + 1; hits = [d1, d2, d3, d4]; }
-    else if (IG.rand() < p) { d2 = IG.randInt(f(max * 3 / 8), f(max * 7 / 8)); d3 = f(d2 / 2); hits = [0, d2, d3, d3]; }
-    else if (IG.rand() < p) { d3 = IG.randInt(f(max / 4), f(max * 3 / 4)); hits = [0, 0, d3, d3]; }
-    else if (IG.rand() < p) { hits = [0, 0, 0, IG.randInt(f(max / 4), f(max * 5 / 4))]; }
-    else hits = IG.rand() < 2 / 3 ? [[1, 1, 0, 0], [0, 0, 1, 1], [1, 0, 1, 0], [0, 1, 0, 1]][IG.randInt(0, 3)] : [0, 0, 0, 0];
-  } else if (sp.one) {
-    var ok = IG.rand() < p; for (var i = 0; i < sp.hits; i++) hits.push(ok ? hit(M) : 0);
-  } else {
-    for (var j = 0; j < sp.hits; j++) {
-      var ok2 = IG.rand() < p;
-      hits.push(ok2 ? Math.max(hit(M), sp.min || 0) : (sp.min || 0));
-    }
-  }
-  if (red) hits = hits.map(function (d) { return Math.floor(d * (1 - red / 100)); });
-  return hits;
-};
 
 /* 40_engine.js */
 /* Idlescape Idle: farming, upgrades, the action queue and the clock (online ticks and offline progress). */
@@ -2884,7 +2556,6 @@ IG.switchFight = function (s) {
 };
 IG.oneTick = function (s, ev) {
   s.regen = (s.regen || 0) + 1;
-  if (s.spec < 100) IG.specRegen(s, 1);   // special attack energy: 10 per 50 ticks
   var rh = s.combat && IG.prayerMods(IG.activePrayers(s, IG.MON[s.combat.mon])).hpRegen;
   if (s.regen >= (rh || 100)) { s.regen = 0; if (s.hp < IG.maxHp(s)) s.hp++; }
   IG.potTick(s, ev);
@@ -2918,7 +2589,6 @@ IG.bulkTicks = function (s, ticks, ev) {
   var guard = 0;
   // HP regen over the whole gap
   s.hp = Math.min(IG.maxHp(s), s.hp + Math.floor(ticks / 100));
-  IG.specRegen(s, ticks);
   IG.decayBoosts(s, ticks);
   while (ticks > 0 && guard++ < 20000) {
     var used = 0;
@@ -4718,7 +4388,6 @@ IG.suggest = function (s) {
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   IG.ui = { ic: function (i, sm) { return ic(i, sm); }, sp: function (k, z) { return sp(k, z); }, get S() { return S; }, sheet: function (h) { sheet(h); }, closeSheet: function () { closeSheet(); } };
-  IG.ui.render = function () { render(); }; IG.ui.toast = function (m) { toast(m); };
 
   // ---------------------------------------------------------------- pictures
   function ic(id, small, miss) {
@@ -4758,12 +4427,6 @@ IG.suggest = function (s) {
     var left = IG.xpForLevel(L + 1) - S.xp[a.skill] / 10;
     return IG.fmt(xph) + ' XP/h · level ' + (L + 1) + ' in ' + IG.fmtTime(left / xph * 3600000);
   }
-  // Classic theme: round HP / Prayer orbs (CSS shows them only in Classic; Modern keeps the bars)
-  function orbsHtml(hp) {
-    var pr = Math.max(0, Math.min(1, S.pp / Math.max(1, IG.maxPP(S))));
-    return '<div class="orbs"><div class="orb hp" title="Hitpoints" style="--f:' + Math.round(Math.max(0, Math.min(1, hp)) * 100) + '%"><i></i><b>' + S.hp + '</b></div>' +
-      '<div class="orb pr" title="Prayer points" style="--f:' + Math.round(pr * 100) + '%"><i></i><b>' + S.pp + '</b></div></div>';
-  }
   function topHtml() {
     var name = 'Idle – tap a skill', icon = '', p = 0, sub = '';
     if (S.combat) {
@@ -4787,15 +4450,15 @@ IG.suggest = function (s) {
     if (S.combat && IG.MON[S.combat.mon]) { var fm = IG.foodMinutes(S, IG.fightStats(S, IG.MON[S.combat.mon])); if (fm !== null && fm < 10) sub = '<span class="red">Food runs out in ' + (fm < 1 ? '<1' : Math.floor(fm)) + ' min</span> · ' + sub; }
     return '<div class="topline">' + (icon || sp('total')) + '<div class="grow" data-a="goto"><div class="name">' + esc(name) + '</div>' +
       bar(p, S.combat ? 'hp' : '') + '<div class="dim small" id="topsub">' + sub + '</div></div>' +
-      '<div class="topr">' + orbsHtml(hp) + '<div class="mod"><div class="small">' + sp('hitpoints') + ' ' + S.hp + '/' + IG.maxHp(S) + '</div>' + bar(hp, 'hp') +
-      '<div class="bar thin pr" title="Prayer ' + S.pp + '/' + IG.maxPP(S) + '"><i style="width:' + Math.max(0, Math.min(100, S.pp / Math.max(1, IG.maxPP(S)) * 100)).toFixed(0) + '%"></i></div></div>' +
+      '<div class="topr"><div class="small">' + sp('hitpoints') + ' ' + S.hp + '/' + IG.maxHp(S) + '</div>' + bar(hp, 'hp') +
+      '<div class="bar thin pr" title="Prayer ' + S.pp + '/' + IG.maxPP(S) + '"><i style="width:' + Math.max(0, Math.min(100, S.pp / Math.max(1, IG.maxPP(S)) * 100)).toFixed(0) + '%"></i></div>' +
       '<div class="small gold">' + ic(995, true) + ' ' + IG.fmt(S.gp) + '</div></div>' +
       (S.action || S.combat || IG.questActive(S) ? '<button class="btn small stop" data-a="stop">Stop</button>' : IG.lastInfo(S) ? '<button class="btn small go" data-a="repeat" title="Repeat: ' + esc(IG.lastInfo(S).name) + '">\u21bb Repeat</button>' : '') +
       '<button class="btn small now" data-a="whatnow" title="What should I do now?">?</button></div>';
   }
   function tabsHtml() {
     var t = [['skills', sp('t_stats'), 'Skills'], ['combat', sp('t_combat'), 'Combat'], ['bank', sp('t_inventory'), 'Bank'],
-      ['quests', sp('t_quests'), 'Quests'], ['log', ic(22711), 'Log'], ['more', sp('t_options'), 'More']];
+      ['quests', sp('t_quests'), 'Quests'], ['log', ic(22711), 'Collection'], ['more', sp('t_options'), 'More']];
     return t.map(function (x) { return '<button data-tab="' + x[0] + '" class="' + (VIEW.tab === x[0] ? 'on' : '') + '"><i class="ti">' + x[1] + '</i><span>' + x[2] + '</span>' +
       (x[0] === 'quests' && S.questRun ? '<b class="dot"></b>' : '') + '</button>'; }).join('');
   }
@@ -4850,7 +4513,7 @@ IG.suggest = function (s) {
       var p = 0, sub = '';
       if (S.action && IG.ACT[S.action.id]) { var a = IG.ACT[S.action.id]; p = S.need ? Math.max(0, S.prog) / S.need : 0; sub = a.kind === 'mini' || a.kind === 'clue' ? '' : skName(a.skill) + ' ' + IG.level(S, a.skill) + ' · ' + etaText(a); }
       else if (S.combat) sub = 'Fighting';
-      // the running activity and its Stop button are in the top bar: not repeated here
+      h += '<div class="row goal"><div class="grow"><div class="small"><span class="dim">Now:</span> <b>' + esc(name) + '</b></div>' + bar(p, S.combat ? 'hp' : '') + (sub ? '<div class="dim small">' + sub + '</div>' : '') + '</div><button class="btn small stop" data-a="stop">Stop</button></div>';
     } else {
       h += '<div class="small dim" style="margin:4px 0">Nothing is running. Pick a skill below, or let me start something useful.</div>';
     }
@@ -4870,18 +4533,48 @@ IG.suggest = function (s) {
     return h + rows + '</div>';
   }
   // the skills panel as tiles: icon, level / base level, thin xp bar, total level at the bottom
+  function fightTrains(k) {
+    if (!S.combat) return false;
+    if (k === 'hitpoints') return true;
+    var w = IG.weapon(S), x = w.styles[Math.min(S.style || 0, w.styles.length - 1)];
+    return !!(x && x.xp.indexOf(k) >= 0) || (k === 'magic' && !!S.spell);
+  }
   function skillTiles() {
-    if (IG.SkillStats) return IG.SkillStats.tiles();
     var h = '<div class="stiles">';
     IG.D.skills.forEach(function (k) {
-      var L = IG.level(S, k), xp = S.xp[k] / 10, lo = IG.xpForLevel(L), hi = IG.xpForLevel(L + 1), on = S.action && IG.ACT[S.action.id].skill === k;
+      var L = IG.level(S, k), xp = S.xp[k] / 10, lo = IG.xpForLevel(L), hi = IG.xpForLevel(L + 1), on = (S.action && IG.ACT[S.action.id].skill === k) || fightTrains(k);
       h += '<div class="stile' + (on ? ' on' : '') + '" data-skill="' + k + '" title="' + esc(skName(k)) + '">' + sp(k) + '<div class="sl">' + L + '/99</div>' +
         '<div class="xparea" data-xpinfo="' + k + '">' + bar(L >= 99 ? 1 : (xp - lo) / (hi - lo), 'xp thin') + '</div></div>';
     });
     return h + '</div><div class="stotal">Total level: <b>' + IG.fmt(totalLevel()) + '</b> / ' + IG.fmt(IG.maxTotal()) + '</div>';
   }
+  // training page of a combat skill: the best monsters for it, one tap starts the fight with the right style
+  function trainView(k) {
+    var w = IG.weapon(S), si = trainStyleFor(k), skn = skName(k), note = '', share = 0.75;
+    if (si >= 0) share = k === 'hitpoints' ? 0.25 : 0.75 / w.styles[si].xp.length; else if (k === 'hitpoints') share = 0.25;
+    if (si === -1) note = k === 'magic' ? 'Pick a spell under Combat, Gear and food, to train Magic.' : 'The weapon you hold does not train ' + skn + '. Change weapon under Combat, Gear and food.';
+    var cb = IG.combatLevel(S), maxHp = IG.maxHp(S), rows = [];
+    IG.D.monsters.forEach(function (m) {
+      if (m.boss || m.cb > cb * 1.5 + 10 || m.cb < cb / 3 - 5 || (m.slv && IG.level(S, 'slayer') < m.slv)) return;
+      var st = IG.fightStats(S, m); if (!st.ok || !(st.dpt > 0) || (st.mdpt || 0) * st.killTicks >= maxHp * 0.5) return;
+      var t = st.killTicks + (m.resp || 0); if (!(t > 0)) return;
+      rows.push({ m: m, x: 5.33 * m.hp / (t * 0.6) * 3600 * share });
+    });
+    rows.sort(function (a, b) { return b.x - a.x; });
+    var h = '<div class="card"><b>Train ' + esc(skn) + '</b><div class="dim small">Fight a monster. ' + (si >= 0 ? 'The ' + esc(w.styles[si].n) + ' style trains ' + esc(goalLabel(w.styles[si].xp)) + ': it is picked for you.' : si === -2 && k === 'hitpoints' ? 'Every fight trains Hitpoints.' : 'Your current style is kept.') + '</div>' +
+      (note ? '<div class="red small" style="margin-top:6px">' + note + '</div><div class="btns"><button class="btn small" data-tab="combat">To combat</button></div>' : '') + '</div>';
+    if (!rows.length) return h + '<div class="dim">No safe monster found right now. Open Combat to pick one.</div><div class="btns"><button class="btn go" data-tab="combat">To combat</button></div>';
+    h += '<div class="list">';
+    rows.slice(0, 10).forEach(function (r, i) {
+      var m = r.m, cur = S.combat && S.combat.mon === m.id;
+      h += '<div class="it' + (cur ? ' cur' : '') + (i === 0 ? ' bestcard' : '') + '">' + IG.Scene.iconHtml(m.id) + '<div class="grow"><div>' + (i === 0 ? '<span class="gold">Best safe XP/h</span> · ' : '') + esc(m.name) + '</div>' +
+        '<div class="dim small">Level ' + m.cb + ' · HP ' + m.hp + ' · about ' + IG.fmt(Math.round(r.x)) + ' ' + esc(skn) + ' XP/h</div></div>' +
+        '<button class="btn small go rowgo"' + (note ? ' disabled' : '') + ' data-a="trainfight" data-fv="' + m.id + '" data-fn="' + k + '">' + (cur ? 'On' : 'Train') + '</button></div>';
+    });
+    return h + '</div><div class="btns"><button class="btn small" data-tab="combat">All monsters</button></div>';
+  }
   function skillsView() {
-    var h = backupCard() + (guideHtml() || whatNowCard()) + '<h2>' + sp('total') + 'Skills' + (IG.SkillStats ? '' : ' <span class="dim">total ' + totalLevel() + ' · combat ' + IG.combatLevel(S) + '</span><span class="grow"></span><button class="btn small now" data-a="whatnow">What now?</button>') + '</h2>' + (IG.SkillStats ? '' : sceneHtml(null)) + (S.settings.skillGrid !== 0 ? skillTiles() : '') + (IG.SkillStats ? sceneHtml(null) : '') + '<div class="grid' + (S.settings.skillGrid !== 0 ? ' hide' : '') + '">';
+    var h = backupCard() + guideHtml() + '<h2>' + sp('total') + 'Skills <span class="dim">total ' + totalLevel() + ' · combat ' + IG.combatLevel(S) + '</span></h2>' + (S.settings.skillGrid !== 0 ? skillTiles() : '') + sceneHtml(null) + whatNowCard() + '<div class="grid' + (S.settings.skillGrid !== 0 ? ' hide' : '') + '">';
     IG.D.skills.forEach(function (k) {
       var L = IG.level(S, k), xp = S.xp[k] / 10, lo = IG.xpForLevel(L), hi = IG.xpForLevel(L + 1);
       var on = S.action && IG.ACT[S.action.id].skill === k;
@@ -4998,7 +4691,6 @@ IG.suggest = function (s) {
     if (k === 'raids') return raidsView();
     var L = IG.level(S, k), xp = S.xp[k] / 10, hi = IG.xpForLevel(L + 1);
     var h = '<h2><button class="btn small" data-tab="skills">‹</button>' + sp(k, 2) + skName(k) + ' ' + L + '</h2>';
-    if (IG.SkillStats) h += IG.SkillStats.head(k); else
     h += '<div class="card"><div class="stat"><span>XP</span><span>' + IG.fmt(xp) + '</span></div>' +
       (L < 99 ? '<div class="stat"><span>To level ' + (L + 1) + '</span><span>' + IG.fmt(hi - xp) + '</span></div>' : '') +
       (L >= 99 ? '<div class="stat"><span>Virtual level</span><span>' + IG.virtualLevel(xp) + '</span></div>' + (xp < 200000000 ? '<div class="stat"><span>To 200M XP</span><span>' + IG.fmt(200000000 - xp) + '</span></div>' : '') : '') +
@@ -5007,12 +4699,13 @@ IG.suggest = function (s) {
     h += sceneHtml(k);
     var acts = IG.D.actions[k] || [];
     if (!acts.length) {
+      if (['attack', 'strength', 'defence', 'ranged', 'magic', 'hitpoints'].indexOf(k) >= 0) return h + trainView(k);
       return h + '<div class="card">' + skName(k) + ' is trained in combat' + (k === 'slayer' ? ' (tasks from slayer masters)' : '') +
         '.<div class="btns"><button class="btn go" data-tab="combat">To combat</button></div></div>';
     }
     var q = (VIEW.q || '').toLowerCase(), showAll = VIEW.all;
     var nfav = IG.favs(S).filter(function (id) { return IG.ACT[id].skill === k; }).length, favOnly = VIEW.favOnly && nfav;
-    h += '<div class="row"><input type="search" placeholder="Search" id="q" value="' + esc(VIEW.q || '') + '"><button class="chip ' + (showAll ? 'on' : '') + '" data-a="all">' + (showAll ? 'All levels' : 'Near my level') + '</button>' +
+    h += '<div class="row"><input type="search" placeholder="Search" id="q" value="' + esc(VIEW.q || '') + '"><button class="chip ' + (showAll ? 'on' : '') + '" data-a="all">' + (showAll ? 'All' : 'Near level') + '</button>' +
       '<button class="chip favchip ' + (favOnly ? 'on' : '') + '" data-a="favs">&#9733; Favourites (' + nfav + ')</button></div>';
     if (k === 'magic') h += '<div class="dim small" style="margin:6px 0">Alchemy target: ' + (S.alch ? ic(S.alch, true) + esc(IG.itemName(S.alch)) : 'pick an item in the bank') + '</div>';
     var okMap = {}; acts.forEach(function (a) { okMap[a.id] = a.lvl <= L && !IG.actionReq(S, a) ? 1 : 0; });
@@ -5022,7 +4715,6 @@ IG.suggest = function (s) {
       return showAll || q || a.lvl <= L + 10;
     });
     // best XP per hour of what can be done right now: one tap trains it
-    if (IG.SkillStats) return h + IG.SkillStats.list({ k: k, L: L, acts: acts, shown: shown, unlocks: unlocksHtml(k, L), h: { ic: ic, needHtml: needHtml, secs: secs } });
     h += unlocksHtml(k, L);
     var best = null, bestX = 0, xphOf = function (r) { return r.ok && r.mean > 0 ? r.xpPerAttempt / 10 / (r.mean * 0.6) * 3600 : 0; };
     acts.forEach(function (a) { if (a.lvl > L) return; var x = xphOf(IG.rates(S, a)); if (x > bestX) { bestX = x; best = a; } });
@@ -5054,13 +4746,11 @@ IG.suggest = function (s) {
     return h + '</div>';
   }
   function xpSheet(k) {
-    if (IG.SkillStats) { sheet(IG.SkillStats.sheetHtml(k)); return; }
     var i = IG.xpInfo(S, k);
     sheet('<h2>' + sp(k, 2) + skName(k) + ' <span class="dim">' + i.level + '/99</span></h2><div class="card"><div class="stat"><span>Current XP</span><span>' + IG.fmt(i.xp) + '</span></div>' +
       (i.next ? '<div class="stat"><span>Next level (' + (i.level + 1) + ') at</span><span>' + IG.fmt(i.next) + '</span></div><div class="stat"><span>XP to next level</span><span>' + IG.fmt(i.toNext) + '</span></div>' : '') +
       '<div class="stat"><span>XP to 99</span><span>' + IG.fmt(i.to99) + '</span></div></div><div class="btns"><button class="btn small" data-close="1">Close</button></div>');
   }
-  IG.ui.refresh = function () { render(); };
   function actSheet(id) {
     var a = IG.ACT[id], r = IG.rates(S, a);
     var h = '<h2>' + ic(a.icon) + esc(a.name) + '</h2><div class="dim">' + skName(a.skill) + ' level ' + a.lvl + '</div>';
@@ -5124,7 +4814,7 @@ IG.suggest = function (s) {
   var SLOT_NO = { head: 'Head', cape: 'Cape', neck: 'Neck', ammo: 'Ammo', weapon: 'Weapon', body: 'Body', shield: 'Shield', legs: 'Legs', hands: 'Hands', feet: 'Feet', ring: 'Ring' };
   function combatView() {
     var h = '<h2>' + sp('t_combat') + 'Combat <span class="dim">level ' + IG.combatLevel(S) + '</span></h2>';
-    h += sceneHtml('fight') + '<div class="card" id="fight"><div id="cmbtop">' + (VIEW.ct = topPanel()) + '</div><div id="fightlive">' + fightHtml() + '</div></div>';
+    h += sceneHtml('fight') + '<div class="card" id="fight">' + fightHtml() + '</div>';
     var cs = VIEW.cs || 'mon';
     h += '<div class="chips">';
     [['mon', 'Monsters'], ['gear', 'Gear and food'], ['pray', 'Prayer and potions'], ['slayer', 'Slayer']].forEach(function (x) { h += '<button class="chip ' + (cs === x[0] ? 'on' : '') + '" data-cs="' + x[0] + '">' + x[1] + '</button>'; });
@@ -5183,7 +4873,7 @@ IG.suggest = function (s) {
     var best = IG.bestForSlot(S, sl);
     h += '<div class="btns"><button class="btn small go" data-gbest="' + sl + '"' + (best ? '' : ' disabled') + '>Best in bank</button></div>';
     var c = IG.slotCandidates(S, sl).slice(0, 30);
-    if (!c.length) h += '<div class="dim small">Nothing for this slot in the bank. Buy gear in the Shop, or find it as drops.</div>';
+    if (!c.length) h += '<div class="dim small">Nothing for this slot in the bank.</div>';
     c.forEach(function (x) {
       h += '<div class="it' + (x.why ? ' no' : '') + '">' + ic(x.id) + '<div class="grow">' + esc(IG.itemName(x.id)) + '<div class="small gdiff">' + diffHtml(x.id, cur) +
         (x.why ? '<div class="red">' + esc(x.why) + '</div>' : '') + '</div></div>' + (x.why ? '' : '<button class="btn small go" data-gequip="' + x.id + '">Equip</button>') + '</div>';
@@ -5319,14 +5009,40 @@ IG.suggest = function (s) {
   }
   var XPCOL = { attack: '#ff8a5c', strength: '#5cff8a', defence: '#6cb4ff', ranged: '#c8e65c', magic: '#b48cff', hitpoints: '#ff6c6c', slayer: '#ffd640', prayer: '#fff' };
   // attack style buttons right in the fight card: the style name and which skill it trains
+  // which style of the weapon trains this skill (the one with the fewest skills); -1 none, -2 keep the current one
+  function trainStyleFor(k) {
+    if (k === 'hitpoints' || (k === 'magic' && S.spell)) return -2;
+    var w = IG.weapon(S), best = -1, bl = 9;
+    w.styles.forEach(function (x, i) { if (x.xp.indexOf(k) >= 0 && x.xp.length < bl) { best = i; bl = x.xp.length; } });
+    return best;
+  }
+  function goalLabel(xp) {
+    if (xp.length >= 3 && xp.indexOf('attack') >= 0 && xp.indexOf('strength') >= 0 && xp.indexOf('defence') >= 0) return 'All three';
+    return xp.map(skName).join(' + ');
+  }
+  // "Train: Attack | Strength | Defence | All three" first, the weapon's own style names below
   function styleBar() {
-    var w = IG.weapon(S), cur = S.spell ? -1 : Math.min(S.style || 0, w.styles.length - 1), h = '<div class="chips seg stylebar">';
+    var w = IG.weapon(S), cur = S.spell ? -1 : Math.min(S.style || 0, w.styles.length - 1), groups = [], byKey = {};
     w.styles.forEach(function (x, i) {
-      var sk = x.st === 'controlled' ? 'A/S/D' : x.xp.map(function (k) { return skName(k).slice(0, 3); }).join('+');
-      h += '<button class="chip ' + (cur === i ? 'on' : '') + '" data-style="' + i + '">' + esc(x.n) + '<small>' + esc(x.st === 'longrange' ? 'Rng+Def' : sk) + '</small></button>';
+      var key = x.xp.join('+');
+      if (!byKey[key]) { byKey[key] = { key: key, xp: x.xp, idx: [] }; groups.push(byKey[key]); }
+      byKey[key].idx.push(i);
     });
-    if (S.spell) { var sp0 = IG.spellById(S.spell); h += '<button class="chip on" data-style="' + Math.max(0, cur) + '">' + esc(sp0 ? sp0.name : 'Spell') + '<small>Mag · tap = melee</small></button>'; }
-    return h + '</div>';
+    var curKey = cur >= 0 && w.styles[cur] ? w.styles[cur].xp.join('+') : '';
+    var h = '<div class="dim small">Train:</div><div class="chips seg goalbar">';
+    groups.forEach(function (g) {
+      var on = g.key === curKey, col = XPCOL[g.xp[0]] || '#fff', go = on ? cur : g.idx[0];
+      h += '<button class="chip goal' + (on ? ' on' : '') + '" data-style="' + go + '" style="border-left:4px solid ' + col + '">' + esc(goalLabel(g.xp)) + '</button>';
+    });
+    h += '</div>';
+    var g0 = byKey[curKey];
+    if (g0) {
+      h += '<div class="chips seg stylebar small">';
+      g0.idx.forEach(function (i) { var x = w.styles[i]; h += '<button class="chip ' + (cur === i ? 'on' : '') + '" data-style="' + i + '">' + esc(x.n) + '</button>'; });
+      h += '</div>';
+    }
+    if (S.spell) { var sp0 = IG.spellById(S.spell); h += '<div class="chips seg stylebar"><button class="chip on" data-style="' + Math.max(0, cur) + '">' + esc(sp0 ? sp0.name : 'Spell') + '<small>Magic · tap = melee</small></button></div>'; }
+    return h;
   }
   // XP gained since this fight started (nothing is saved: a snapshot of the XP when the panel first shows)
   function fightXpHtml() {
@@ -5362,18 +5078,17 @@ IG.suggest = function (s) {
     if (S.queue.length) h += '<div class="dim small">Next in queue: ' + S.queue.map(function (e) { return esc(e.mon ? IG.MON[e.mon].name + ' × ' + e.kills : IG.ACT[e.a].name); }).slice(0, 3).join(', ') + ' (' + S.queue.length + '/' + IG.queueMax(S) + ')</div>';
     return h + '</div>';
   }
+  function stackQ(n) { return n >= 1e7 ? Math.floor(n / 1e6) + 'M' : n >= 1e5 ? Math.floor(n / 1e3) + 'K' : n > 1 ? String(n) : ''; }
   function lootStrip() {
-    var l = IG.lootSeen || [];
-    return '<div class="dim small">Loot this session</div><div class="lootstrip">' + (l.length ? l.slice().reverse().map(function (i) { return '<span class="slot">' + ic(i, true) + '</span>'; }).join('') : '<span class="dim small">Nothing yet</span>') + '</div>';
+    var o = IG.lootOrder || [], tot = IG.lootTot || {};
+    return '<div class="dim small">Loot this session (stacked)</div><div class="lootstrip">' + (o.length ? o.slice().reverse().map(function (i) {
+      var q = stackQ(tot[i] || 0);
+      return '<span class="slot stk">' + ic(i, true) + (q ? '<b class="q' + (tot[i] >= 1e7 ? ' g' : tot[i] >= 1e5 ? ' w' : '') + '">' + q + '</b>' : '') + '</span>'; }).join('') : '<span class="dim small">Nothing yet</span>') + '</div>';
   }
-  // round 14: the combat options panel (orbs, attack styles, special attack: 56_combatui.js); the old style bar when it is missing
-  function topPanel() { return IG.CombatUI ? IG.CombatUI.panel(IG.ui.k()) : styleBar(); }
-  IG.ui.k = function () { return { S: S, VIEW: VIEW, ic: ic, sp: sp, esc: esc, bar: bar, secs: secs, skName: skName, sheet: sheet }; };
-  IG.ui.refreshTop = function () { var ct = $('cmbtop'); if (ct) { VIEW.ct = topPanel(); ct.innerHTML = VIEW.ct; } };
   function fightHtml() {
-    if (!S.combat) { VIEW.fxs = null; return '<div class="dim">No fight. Pick a monster below.</div>'; }
+    if (!S.combat) { VIEW.fxs = null; return '<div class="dim">No fight. Pick a monster below.</div>' + styleBar(); }
     var m = IG.MON[S.combat.mon], st = IG.fightStats(S, m);
-    return supplyBar(st) + fightXpHtml() + '<div class="row"><div class="grow" data-mon="' + m.id + '"><b>' + esc(m.name) + '</b> (level ' + m.cb + ')</div><button class="btn small stop" data-a="stop">Stop</button></div>' +
+    return styleBar() + supplyBar(st) + fightXpHtml() + '<div class="row"><div class="grow"><b>' + esc(m.name) + '</b> (level ' + m.cb + ')</div><button class="btn small stop" data-a="stop">Stop</button></div>' +
       '<div class="row navmon"><button class="btn small" data-nextmon="-1"' + (IG.neighbourMon(S, -1) ? '' : ' disabled') + '>&lt; Previous monster</button><button class="btn small" data-nextmon="1"' + (IG.neighbourMon(S, 1) ? '' : ' disabled') + '>Next monster &gt;</button></div>' +
       bar(S.combat.resp > 0 ? 0 : S.combat.mhp / m.hp, 'hp') +
       '<div class="dim small">' + (S.combat.resp > 0 ? 'Next monster in ' + secs(S.combat.resp) : 'HP ' + S.combat.mhp + '/' + m.hp) + '</div>' +
@@ -5386,7 +5101,6 @@ IG.suggest = function (s) {
       '<div class="stat"><span>Kills (total / this fight)</span><span>' + IG.fmt(S.log.kills[m.id] || 0) + ' / ' + IG.fmt(S.combat.n || 0) + (S.combat.left !== undefined ? ' (' + S.combat.left + ' left)' : '') + '</span></div>' + lootStrip();
   }
   function monSheet(id) {
-    if (IG.CombatUI && IG.CombatUI.monCard(IG.ui.k(), id)) return;
     var m = IG.MON[id], st = IG.fightStats(S, m), items = IG.dropItems(m);
     var h = '<h2>' + IG.Scene.iconHtml(m.id, 2) + esc(m.name) + ' <span class="dim">level ' + m.cb + '</span></h2><div class="card">' +
       '<div class="stat"><span>Hitpoints</span><span>' + m.hp + '</span></div><div class="stat"><span>Attack / strength / defence</span><span>' + m.lv.slice(0, 3).join(' / ') + '</span></div>' +
@@ -5403,9 +5117,11 @@ IG.suggest = function (s) {
 
   // ---------------------------------------------------------------- bank
   function bankShopView() {
-    var sub = VIEW.bsub === 'shop' ? 'shop' : VIEW.bsub === 'ge' ? 'ge' : VIEW.bsub === 'inv' ? 'inv' : VIEW.bsub === 'eq' ? 'eq' : 'bank';
-    var h = IG.Inv ? IG.Inv.strip(sub, S, IG.ui) : '';
-    return h + (sub === 'shop' ? shopView() : sub === 'ge' ? exchangeView() : sub === 'inv' ? IG.Inv.invView() : sub === 'eq' ? IG.Inv.eqView() : bankView());
+    var sub = VIEW.bsub === 'shop' ? 'shop' : VIEW.bsub === 'ge' ? 'ge' : 'bank';
+    var h = '<div class="chips seg"><button class="chip ' + (sub === 'bank' ? 'on' : '') + '" data-bsub="bank">' + ic(995, true) + ' Bank <small>' + IG.bankUsed(S) + '/' + IG.bankSlots(S) + '</small></button>' +
+      '<button class="chip ' + (sub === 'shop' ? 'on' : '') + '" data-bsub="shop">' + sp('t_shop') + ' Shop <small>' + IG.fmt(S.gp) + ' gp</small></button>' +
+      '<button class="chip ' + (sub === 'ge' ? 'on' : '') + '" data-bsub="ge">' + ic(995, true) + ' Exchange</button></div>';
+    return h + (sub === 'shop' ? shopView() : sub === 'ge' ? exchangeView() : bankView());
   }
   function bankView() {
     var ids = Object.keys(S.bank).map(Number), q = (VIEW.bq || '').toLowerCase(), bf = VIEW.bf || 'all', tabs = IG.bankTabs(S), bt = VIEW.btab >= 0 && VIEW.btab < tabs.length ? VIEW.btab : -1;
@@ -5422,7 +5138,7 @@ IG.suggest = function (s) {
       '<button class="chip ' + (bt < 0 ? 'on' : '') + '" data-btab="-1">All</button>';
     tabs.forEach(function (t, i) { h += '<button class="chip ' + (bt === i ? 'on' : '') + '" data-btab="' + i + '">' + (t.length ? ic(t[0], true) : '') + (i + 1) + '</button>'; });
     if (tabs.length < IG.MAX_BANK_TABS) h += '<button class="chip" data-btabnew="1">+ Tab</button>';
-    h += '</div>' + IG.Inv.qtyBar(S);
+    h += '</div>';
     if (S.lost) h += '<div class="dim small red">' + IG.plural(S.lost, 'item') + (S.lost === 1 ? ' was' : ' were') + ' lost because the bank was full (buy space or Auto-bank).</div>';
     h += '<input type="search" id="bq" placeholder="Search the bank" value="' + esc(VIEW.bq || '') + '"><div class="chips wrap" style="margin-top:6px">';
     [['new', 'Standard'], ['value', 'Value'], ['qty', 'Amount'], ['name', 'Name']].forEach(function (x) { h += '<button class="chip ' + (sort === x[0] ? 'on' : '') + '" data-bsort="' + x[0] + '">↕ ' + x[1] + '</button>'; });
@@ -5430,9 +5146,8 @@ IG.suggest = function (s) {
     [['all', 'All'], ['food', 'Food'], ['pot', 'Potions'], ['gear', 'Gear'], ['seed', 'Seeds'], ['bury', 'Bones'], ['res', 'Other']].forEach(function (x) { h += '<button class="chip ' + (bf === x[0] ? 'on' : '') + '" data-bf="' + x[0] + '">' + x[1] + '</button>'; });
     h += '</div>' + (q || bf !== 'all' ? '<div class="dim small">' + ids.length + ' matches</div>' : '') + '<div class="bank">';
     if (bt >= 0 && !ids.length && !q && bf === 'all') h += '<div class="dim small" style="grid-column:1/-1">This tab is empty. Open an item and choose "Add to tab".</div>';
-    if (!ids.length && !(bt >= 0 && !q && bf === 'all')) h += '<div class="card emptyst" style="grid-column:1/-1">' + (q || bf !== 'all' ? '<div>Nothing matches.</div><div class="dim small">Clear the search box or pick another filter.</div><div class="btns"><button class="btn small" data-bf="all">Show everything</button></div>' : '<div>Your bank is empty.</div><div class="dim small">Everything you gather, make or win lands here. Start a skill to fill it.</div><div class="btns"><button class="btn small go" data-tab="skills">Go to Skills</button></div>') + '</div>';
     var cap = VIEW.bmax || 200;   // phones: only the first rows are drawn, the rest on request
-    ids.slice(0, cap).forEach(function (i) { h += '<div class="slot' + (S.autoSell[i] ? ' sold' : '') + '" data-item="' + i + '">' + ic(i) + IG.Inv.qtyHtml(S.bank[i]) + '</div>'; });
+    ids.slice(0, cap).forEach(function (i) { h += '<div class="slot' + (S.autoSell[i] ? ' sold' : '') + '" data-item="' + i + '">' + ic(i) + '<b>' + IG.fmt(S.bank[i]) + '</b></div>'; });
     return h + '</div>' + (ids.length > cap ? '<div class="btns"><button class="btn small" data-bmore="1">Show ' + Math.min(200, ids.length - cap) + ' more (' + (ids.length - cap) + ' hidden)</button></div>' : '');
   }
   function exchangeView() {
@@ -5467,7 +5182,6 @@ IG.suggest = function (s) {
     res: function (it, i) { return !it.f && !it.po && !it.e && !IG.BURY[i] && !/ seed$|sapling$/i.test(it.n); }
   };
   function itemSheet(id) {
-    if (IG.Inv && IG.Inv.itemSheet) { IG.Inv.itemSheet(id); return; }
     var it = IG.item(id), n = IG.have(S, id);
     var h = '<h2>' + ic(id) + esc(it.n) + '</h2><div class="card"><div class="stat"><span>Amount</span><span>' + IG.fmt(n) + '</span></div>' +
       '<div class="stat"><span>Value / sell price</span><span>' + IG.fmt(it.v || 0) + ' / ' + IG.fmt(IG.sellPrice(id)) + '</span></div>' +
@@ -5544,8 +5258,8 @@ IG.suggest = function (s) {
   }
   // level-up: a small toast with the skill icon; a celebration sheet at 99 and at big total levels
   function levelToast(k, L) {
-    var el = $('toast'); el.innerHTML = IG.SkillStats ? IG.SkillStats.bannerHtml(k, L) : sp(k) + ' <b>' + esc(skName(k)) + ' level ' + L + '!</b>'; el.classList.remove('hidden'); el.classList.add('lvl');
-    clearTimeout(toast.h); toast.h = setTimeout(function () { el.classList.add('hidden'); el.classList.remove('lvl'); }, IG.SkillStats ? 4200 : 2600);
+    var el = $('toast'); el.innerHTML = sp(k) + ' <b>' + esc(skName(k)) + ' level ' + L + '!</b>'; el.classList.remove('hidden'); el.classList.add('lvl');
+    clearTimeout(toast.h); toast.h = setTimeout(function () { el.classList.add('hidden'); el.classList.remove('lvl'); }, 2600);
   }
   function celebrate(title, sub, icon) {
     sheet('<div class="celebrate"><div class="cel-ic">' + icon + '</div><h2>' + esc(title) + '</h2><div>' + sub + '</div><div class="btns"><button class="btn go" data-close="1">Nice!</button></div></div>');
@@ -5769,7 +5483,7 @@ IG.suggest = function (s) {
 
   // ---------------------------------------------------------------- quests and achievements
   function questsView() {
-    var qs = VIEW.qs || 'q', h = '<h2>' + sp('t_quests') + 'Quests <span class="dim">Quest points: ' + S.qp + '/' + IG.qpTotal() + '</span></h2>' + bar(S.qp / Math.max(1, IG.qpTotal()), 'gold') + '<div class="chips" style="margin-top:6px">';
+    var qs = VIEW.qs || 'q', h = '<h2>' + sp('t_quests') + 'Quests <span class="dim">' + Object.keys(S.quests).length + '/' + IG.D.quests.length + ' · Quest points: ' + S.qp + '/' + IG.qpTotal() + '</span></h2>' + bar(S.qp / Math.max(1, IG.qpTotal()), 'gold') + '<div class="chips" style="margin-top:6px">';
     [['q', 'Quests'], ['d', 'Diaries'], ['c', 'Combat tasks'], ['a', 'Milestones']].forEach(function (x) { h += '<button class="chip ' + (qs === x[0] ? 'on' : '') + '" data-qs="' + x[0] + '">' + x[1] + '</button>'; });
     h += '</div>';
     if (qs === 'a') return h + achHtml();
@@ -5792,39 +5506,30 @@ IG.suggest = function (s) {
     h += '<input type="search" id="qq" placeholder="Search quests" value="' + esc(VIEW.qq || '') + '"><div class="chips" style="margin-top:6px">';
     [['ready', 'Can do'], ['open', 'Not done'], ['done', 'Complete'], ['all', 'All']].forEach(function (x) { h += '<button class="chip ' + (f === x[0] ? 'on' : '') + '" data-qf="' + x[0] + '">' + x[1] + '</button>'; });
     h += '</div><div class="chips" style="margin-top:6px">' + [['all', 'Free + members'], ['free', 'Free'], ['mem', 'Members']].map(function (x) { return '<button class="chip small ' + (qm === x[0] ? 'on' : '') + '" data-qm="' + x[0] + '">' + x[1] + '</button>'; }).join('');
-    h += '</div>' + questCounts() + '<div class="list">';
-    var list = IG.questRows(S, f, VIEW.qq, qm), lastGrp = '';
-    if (f !== 'ready') list.sort(function (a, b) { var o = { free: 0, mem: 1, mini: 2 }; return o[IG.questGroup(a.q)] - o[IG.questGroup(b.q)] || IG.questSortName(a.q).localeCompare(IG.questSortName(b.q)); });
-    if (!list.length) h += '<div class="dim">' + (f === 'ready' ? 'No quests ready right now. See "Not done" for what is missing.' : f === 'done' ? 'You have not completed any quest yet. Start one from "Can do".' : 'No matches. Clear the search or try "All".') + '</div>';
+    h += '</div><div class="list">';
+    var list = IG.questRows(S, f, VIEW.qq, qm);
+    if (!list.length) h += '<div class="dim">' + (f === 'ready' ? 'No quests ready right now. See "Not done" for what is missing.' : 'No matches.') + '</div>';
     list.forEach(function (r) {
       var done = r.done, run = S.questRun && S.questRun.id === r.q.id, can = !done && !r.miss.length && !S.questRun;
       var reqs = done ? '' : IG.questReqs(S, r.q).slice(0, 4).map(function (x) { return '<span class="' + (x.ok ? 'green' : 'red') + '">' + (x.ok ? '✓ ' : '✗ ') + esc(x.text) + '</span>'; }).join(' · ');
       var need = done || !r.miss.length ? '' : '<div class="small red">' + esc(IG.questReqs(S, r.q).filter(function (x) { return !x.ok; }).slice(0, 2).map(function (x) { return x.need; }).join('; ')) + '</div>';
-      var grp = IG.questGroup(r.q);
-      if (f !== 'ready' && grp !== lastGrp) { lastGrp = grp; h += '<h3 class="qgrp">' + ({ free: 'Free quests', mem: 'Members\' quests', mini: 'Miniquests' }[grp]) + '</h3>'; }
-      h += '<div class="it qst q-' + r.st + '" data-quest="' + esc(r.q.id) + '"><div class="grow"><div class="qn">' + esc(r.q.name) + (done ? ' ✓' : '') + ' <span class="dim small">' + (grp === 'mini' ? 'Miniquest · ' : '') + r.diff + (grp === 'free' ? ' · Free' : grp === 'mem' ? ' · Members' : '') + '</span></div>' +
+      h += '<div class="it qst q-' + r.st + '" data-quest="' + esc(r.q.id) + '"><div class="grow"><div class="qn">' + esc(r.q.name) + (done ? ' ✓' : '') + ' <span class="dim small">' + r.diff + ' · ' + (r.q.mem ? 'Members' : 'Free') + '</span></div>' +
         '<div class="dim small">' + (done ? 'complete' : run ? 'in progress' : r.miss.length ? 'not started' : 'ready · ' + IG.fmtTime(r.min * 60000)) + ' · ' + rewardText(r.q) + '</div>' +
         (reqs ? '<div class="small qreq">' + reqs + '</div>' : '') + need + '</div>' + (can ? '<button class="btn small go" data-doquest="' + esc(r.q.id) + '">Start</button>' : '') + '</div>';
     });
     return h + '</div>';
   }
-  // "Free 3/21 · Members' 20/180 · Miniquests 0/20": completed per list, like the three lists of the quest journal
-  function questCounts() {
-    var c = { free: [0, 0], mem: [0, 0], mini: [0, 0] };
-    IG.D.quests.forEach(function (q) { var g = IG.questGroup(q); c[g][1]++; if (S.quests[q.id]) c[g][0]++; });
-    return '<div class="dim small qcount">Free ' + c.free[0] + '/' + c.free[1] + ' · Members\' ' + c.mem[0] + '/' + c.mem[1] + ' · Miniquests ' + c.mini[0] + '/' + c.mini[1] + ' · ' + Object.keys(S.quests).length + '/' + IG.D.quests.length + ' done</div>';
-  }
   function rewardText(q) {
-    var p = q.qp ? [q.qp + ' p'] : [];
+    var p = [q.qp + ' p'];
     (q.xp || []).forEach(function (x) { p.push(IG.fmt(x[1] / 10) + ' ' + skName(x[0])); });
     if (q.lamps.length) p.push('lamp');
     if (q.items.length) p.push(q.items.length + ' item');
-    return p.length ? p.join(', ') : 'no reward';
+    return p.join(', ');
   }
   function questSheet(id) {
     var q = IG.QUEST[id], done = !!S.quests[id], miss = done ? [] : IG.questMissing(S, q);
     var h = '<h2>' + sp('t_quests') + esc(q.name) + '</h2><div class="card"><div class="dim small">Requirements</div>';
-    h = h.replace('<div class="card">', '<div class="dim small">' + (IG.questMini(q) ? 'Miniquest · ' : '') + IG.questDiff(q) + ' · ' + (q.mem ? 'Members' : 'Free to play') + (IG.questMini(q) ? '' : ' · ' + IG.plural(q.qp, 'quest point')) + '</div><div class="card">');
+    h = h.replace('<div class="card">', '<div class="dim small">' + IG.questDiff(q) + ' · ' + (q.mem ? 'Members' : 'Free to play') + ' · ' + q.qp + ' quest points</div><div class="card">');
     var rq = IG.questReqs(S, q).filter(function (x) { return !x.ok || !/ × /.test(x.text); });
     h += rq.length ? rq.map(function (x) { return '<div class="' + (x.ok ? 'green' : 'red') + '">' + (x.ok ? '✓ ' : '✗ ') + esc(x.text) + (x.ok ? '' : ' <span class="dim small">– ' + esc(x.need) + '</span>') + '</div>'; }).join('') : '<div>none</div>';
     var hand = IG.questHand(q);
@@ -5833,7 +5538,7 @@ IG.suggest = function (s) {
       hand.forEach(function (x) { var n = IG.have(S, x[0]); h += '<span class="' + (n >= x[1] ? '' : 'red') + '">' + ic(x[0], true) + x[1] + ' × ' + esc(IG.itemName(x[0])) + ' (' + IG.fmt(n) + ')</span>'; });
       h += '</div>';
     }
-    h += '<div class="dim small" style="margin-top:6px">Rewards</div>' + (q.qp ? '<div>' + IG.plural(q.qp, 'quest point') + '</div>' : '');
+    h += '<div class="dim small" style="margin-top:6px">Reward</div><div>' + q.qp + ' quest points</div>';
     (q.xp || []).forEach(function (x) { if (IG.SKILL_NO[x[0]]) h += '<div>' + sp(x[0]) + ' ' + IG.fmt(x[1] / 10) + ' ' + skName(x[0]) + '-XP</div>'; });
     (q.items || []).forEach(function (x) { h += '<div>' + ic(x[0], true) + ' ' + IG.fmt(x[1]) + ' × ' + esc(IG.itemName(x[0])) + '</div>'; });
     q.lamps.forEach(function (l) { h += '<div>' + ic(l[0], true) + ' ' + (l[1] > 1 ? l[1] + ' × ' : '') + IG.fmt(l[2] / 10) + ' XP in a skill you choose</div>'; });
@@ -5850,8 +5555,8 @@ IG.suggest = function (s) {
     sheet(h);
   }
   function questRewardSheet(r) {
-    var q = IG.QUEST[r.id], h = '<h2>' + sp('t_quests') + (IG.questMini(IG.QUEST[r.id]) ? 'Miniquest' : 'Quest') + ' complete!</h2><div class="card"><div class="gold"><b>' + esc(q.name) + '</b></div><div class="dim small">Quest points: ' + S.qp + '/' + IG.qpTotal() + ' (+' + q.qp + ')</div>' + bar(S.qp / Math.max(1, IG.qpTotal()), 'gold') + '</div>';
-    h += '<div class="card"><div class="dim small">Rewards</div>' + (q.qp ? '<div>+' + IG.plural(q.qp, 'quest point') + '</div>' : '');
+    var q = IG.QUEST[r.id], h = '<h2>' + sp('t_quests') + 'Quest complete!</h2><div class="card"><div class="gold"><b>' + esc(q.name) + '</b></div><div class="dim small">Quest points: ' + S.qp + '/' + IG.qpTotal() + ' (+' + q.qp + ')</div>' + bar(S.qp / Math.max(1, IG.qpTotal()), 'gold') + '</div>';
+    h += '<div class="card"><div class="dim small">Rewards</div><div>+' + q.qp + ' quest points</div>';
     (q.xp || []).forEach(function (x) { if (IG.SKILL_NO[x[0]]) h += '<div>' + sp(x[0]) + ' +' + IG.fmt(x[1] / 10) + ' ' + skName(x[0]) + ' XP</div>'; });
     (q.items || []).forEach(function (x) { h += '<div>' + ic(x[0], true) + ' ' + IG.fmt(x[1]) + ' × ' + esc(IG.itemName(x[0])) + '</div>'; });
     (q.lamps || []).forEach(function (l) { h += '<div>' + ic(l[0], true) + ' ' + (l[1] > 1 ? l[1] + ' × ' : '') + IG.fmt(l[2] / 10) + ' lamp XP' + (r.lamp ? ' went to ' + skName(r.lamp) : '') + '</div>'; });
@@ -5864,17 +5569,16 @@ IG.suggest = function (s) {
   function diaryHtml() {
     var h = '<div class="dim small note">Tasks the game can see (an item found, a monster killed, a minigame played) count by themselves once you meet their levels and quests. ' +
       'The rest are errands: run a tier\'s errands as your activity (two minutes each). A finished tier gives its reward and an XP lamp.</div><div class="list">';
-    var ds = IG.diaryAllStat(S);
-    h = h.replace('<div class="list">', '<div class="card"><div class="row"><div class="grow">Tiers complete <b class="gold">' + diaryDoneCount() + '/' + diaryTierCount() + '</b> · tasks <b class="gold">' + IG.fmt(ds.done) + '/' + IG.fmt(ds.total) + '</b>' + bar(ds.total ? ds.done / ds.total : 0, 'gold') + '</div></div></div>' + sortChips() + '<div class="list">');
+    h = h.replace('<div class="list">', sortChips() + '<div class="list">');
     IG.diaryOrder(S, VIEW.ts === 'close').forEach(function (i) {
       var d = IG.D.diaries[i];
       var tiers = d.tiers.map(function (t, j) {
         var st = IG.diaryTier(S, i, j);
-        return '<div class="trow"><span class="tn dc-' + IG.diaryCol(st.claimed ? st.total : st.done, st.total) + '">' + t.tier + '</span>' + (st.claimed ? '<span class="green grow">✓ claimed</span>' : '<div class="grow">' + bar(st.done / Math.max(1, st.total), st.complete ? 'green' : 'gold') + '</div>') + '<span class="dim small tc">' + (st.claimed ? '' : st.done + '/' + st.total) + (st.complete && !st.claimed ? ' <b class="gold">!</b>' : '') + '</span></div>';
+        return '<div class="trow"><span class="tn">' + t.tier + '</span>' + (st.claimed ? '<span class="green grow">✓ claimed</span>' : '<div class="grow">' + bar(st.done / Math.max(1, st.total), st.complete ? 'green' : 'gold') + '</div>') + '<span class="dim small tc">' + (st.claimed ? '' : st.done + '/' + st.total) + (st.complete && !st.claimed ? ' <b class="gold">!</b>' : '') + '</span></div>';
       }).join('');
       var dp = IG.diaryProgress(S, i), nt = dp.cur >= 0 ? d.tiers[dp.cur] : null;
       var nr = nt ? 'Next reward: ' + nt.rew.map(function (r) { return IG.itemName(r); }).join(', ') + (nt.lamp ? ' + lamp ' + IG.fmt(nt.lamp.xp) + ' XP' : '') + ' (' + nt.tier + ', ' + (dp.need - dp.done) + ' to go)' : 'All tiers claimed';
-      h += '<div class="it' + (dp.ready.length ? ' cur' : '') + '" data-diary="' + i + '">' + ic(d.tiers[0].rew[0] || 13121) + '<div class="grow"><div class="dc-' + (function (a) { return IG.diaryCol(a.done, a.total); })(IG.diaryAreaStat(S, i)) + '">' + esc(d.area) + ' <span class="dim small">' + dp.claimed + '/' + dp.total + ' tiers</span></div>' +
+      h += '<div class="it' + (dp.ready.length ? ' cur' : '') + '" data-diary="' + i + '">' + ic(d.tiers[0].rew[0] || 13121) + '<div class="grow"><div>' + esc(d.area) + ' <span class="dim small">' + dp.claimed + '/' + dp.total + ' tiers</span></div>' +
         tiers + '<div class="dim small">' + esc(nr) + '</div></div>' +
         (dp.ready.length ? '<button class="btn small go" data-dclaimq="' + i + ':' + dp.ready[0] + '">Claim ' + esc(d.tiers[dp.ready[0]].tier) + '</button>' : '') + '</div>';
     });
@@ -5888,7 +5592,7 @@ IG.suggest = function (s) {
     d.tiers.forEach(function (t, j) {
       var st = IG.diaryTier(S, i, j), key = 'dia_' + i + '_' + j, act = IG.ACT['mg:' + key], run = S.action && S.action.id === act.id;
       var nerr = IG.nextErrand(S, i, j);
-      h += '<h3 class="dc-' + IG.diaryCol(st.claimed ? st.total : st.done, st.total) + '">' + t.tier + ' <span class="dim">' + (st.claimed ? st.total : st.done) + '/' + st.total + '</span></h3><div class="card">' + bar(st.done / st.total, 'gold') +
+      h += '<h3>' + t.tier + ' <span class="dim">' + st.done + '/' + st.total + '</span></h3><div class="card">' + bar(st.done / st.total, 'gold') +
         '<div class="dim small">Reward: ' + t.rew.map(function (r) { return ic(r, true) + esc(IG.itemName(r)); }).join(', ') + (t.lamp ? ' · lamp ' + IG.fmt(t.lamp.xp) + ' XP (skill ' + t.lamp.minLevel + '+)' : '') + '</div>';
       if (st.claimed) h += '<div class="green small">Claimed</div>';
       else if (st.complete) h += '<div class="row" style="margin-top:6px">' + (t.lamp ? '<select id="dlamp' + j + '">' + IG.D.skills.filter(function (k) { return IG.level(S, k) >= t.lamp.minLevel; }).map(function (k) { return '<option value="' + k + '">' + skName(k) + '</option>'; }).join('') + '</select>' : '') + '<button class="btn go small" data-dclaim="' + i + ':' + j + '">Claim</button></div>';
@@ -5896,7 +5600,7 @@ IG.suggest = function (s) {
       var tl = t.tasks.slice(); if (VIEW.ts === 'close') tl.sort(function (a, b) { var k = function (x) { return IG.diaryTaskDone(S, i, j, x) ? 99 : IG.taskMissing(S, x).length; }; return k(a) - k(b); });
       h += '<div class="small">' + tl.map(function (x) {
         var ok = IG.diaryTaskDone(S, i, j, x), miss = IG.taskMissing(S, x), err = IG.isErrand(x);
-        return '<div class="stat dtask ' + (ok ? 'ok' : 'no') + '"><span>' + (ok ? '✓ ' : '') + esc(x.t) + (miss.length && !ok ? ' <span class="red">(' + esc(miss.slice(0, 2).join(', ')) + ')</span>' : '') + '</span><span class="dim">' + (ok ? '' : err ? 'errand' : 'tracked') + '</span></div>';
+        return '<div class="stat"><span>' + (ok ? '<span class="green">✓</span> ' : '') + esc(x.t) + (miss.length && !ok ? ' <span class="red">(' + esc(miss.slice(0, 2).join(', ')) + ')</span>' : '') + '</span><span class="dim">' + (ok ? '' : err ? 'errand' : 'tracked') + '</span></div>';
       }).join('') + '</div></div>';
     });
     sheet(h + '<div class="btns"><button class="btn small" data-close="1">Close</button></div>');
@@ -5996,9 +5700,9 @@ IG.suggest = function (s) {
     h += sec('auto', 'Automation', on('autoNext', 1) ? 'keeps training' : 'stops at goals',
       '<div class="btns">' + tog('autoNext', 'Keep training when a goal is reached', 1) + tog('compost', 'Use compost when planting', 0) + tog('deathLoss', 'Death penalty (5% of gp)', 0) + tog('stopFood', 'Stop before food runs out', 1) + tog('autoBest', 'When I level up, switch to the best XP/h action of this skill', 0) + '</div><div class="btns"><button class="btn small" data-a="guideopen">Show the guide again</button></div>');
     var tsz = IG.TEXT_SIZES[S.settings.textSize] ? S.settings.textSize : 'normal';
-    h += sec('display', 'Display', IG.TEXT_SIZES[tsz].n + ' text · ' + (S.settings.modernTheme ? 'Modern' : 'Classic'),
+    h += sec('display', 'Display', IG.TEXT_SIZES[tsz].n + ' text',
       '<div class="chips seg">' + Object.keys(IG.TEXT_SIZES).map(function (k) { return '<button class="chip ' + (k === tsz ? 'on' : '') + '" data-tsz="' + k + '">' + IG.TEXT_SIZES[k].n + '</button>'; }).join('') + '</div>' +
-      '<div class="btns">' + '<button class="chip on" data-set="modernTheme">Theme: ' + (S.settings.modernTheme ? 'Modern' : 'Classic') + ' (tap to switch)</button>' + tog('cbSafe', 'Colour-blind safe log (○ ◐ ●)', 0) + tog('skillGrid', 'Skills as tiles', 1) + tog('noMotion', 'Reduce motion', 0) + (navigator.vibrate ? tog('vibrate', 'Vibrate on level-up / new log item', 0) : '') + '</div>');
+      '<div class="btns">' + tog('cbSafe', 'Colour-blind safe log (○ ◐ ●)', 0) + tog('skillGrid', 'Skills as tiles', 1) + tog('noMotion', 'Reduce motion', 0) + (navigator.vibrate ? tog('vibrate', 'Vibrate on level-up / new log item', 0) : '') + '</div>');
     var C = IG.CLOUD, cs = C.state === 'on' ? '<span class="green">Synced with your account</span> (private to you; the newest save wins)' + (C.okAt ? ' · last upload ' + IG.fmtTime(Date.now() - C.okAt) + ' ago' : '') + (C.msg ? ' · <span class="red">' + esc(C.msg) + '</span>' : '') :
       C.state === 'wait' ? 'Connecting to your account…' : 'On this device only' + (C.msg ? ' <span class="dim">(' + esc(C.msg) + ')</span>' : '');
     h += sec('cloud', 'Cloud save', C.state === 'on' ? 'synced' : 'this device',
@@ -6075,7 +5779,7 @@ IG.suggest = function (s) {
   function applyDisplay() {
     var r = document.documentElement, st = S.settings, z = IG.textScale(st.textSize);
     r.style.setProperty('--zoom', (z / 15).toFixed(3));
-    if (IG.Theme) IG.Theme.apply(st); r.classList.toggle('cbsafe', !!st.cbSafe); r.classList.toggle('nomotion', !!st.noMotion);
+    r.classList.toggle('cbsafe', !!st.cbSafe); r.classList.toggle('nomotion', !!st.noMotion);
   }
   function buzz(n) { if (S.settings.vibrate && navigator.vibrate) { try { navigator.vibrate(n || 20); } catch (e) {} } }
   var lastScroll = 0;
@@ -6087,11 +5791,7 @@ IG.suggest = function (s) {
   function live() {
     $('top').innerHTML = topHtml();
     if (IG.Polish) IG.Polish.paint(S);
-    if (VIEW.tab === 'combat' && $('fightlive')) {
-      // the options panel is only redrawn when it changed, so a tap on a button is never lost to a refresh
-      var ct = $('cmbtop'), th = topPanel(); if (ct && VIEW.ct !== th) { VIEW.ct = th; ct.innerHTML = th; }
-      $('fightlive').innerHTML = fightHtml();
-    }
+    if (VIEW.tab === 'combat' && $('fight')) $('fight').innerHTML = fightHtml();
   }
 
   // ---------------------------------------------------------------- input
@@ -6221,6 +5921,7 @@ IG.suggest = function (s) {
       else if (d.a === 'blocktask') msg = IG.blockTask(S) || 'Task blocked';
       else if (d.a === 'autopray') S.settings.autoPray = S.settings.autoPray ? 0 : 1;
       else if (d.a === 'goto') { if (S.combat) { VIEW.tab = 'combat'; VIEW.cs = 'mon'; } else if (S.action) { VIEW.tab = 'skills'; VIEW.skill = IG.ACT[S.action.id].skill; VIEW.q = ''; VIEW.toCur = 1; } else { VIEW.tab = 'skills'; VIEW.skill = null; } closeSheet(); }
+      else if (d.a === 'trainfight') { var ti = trainStyleFor(d.fn); if (ti >= 0) { S.style = ti; S.spell = null; } msg = IG.startFight(S, +d.fv) ? 'Training ' + skName(d.fn) : 'Cannot fight (Slayer level?)'; VIEW.tab = 'combat'; VIEW.cs = 'mon'; }
       else if (d.a === 'lmiss') { VIEW.lmiss = !VIEW.lmiss; VIEW.lp = 0; }
       else if (d.a === 'export') {
         var tx = IG.exportSave(S), ta = $('savetxt'); S.settings.lastBackup = Date.now(); ta.value = tx; ta.focus(); ta.select();
@@ -6536,26 +6237,9 @@ IG.Scene = (function () {
     var gw = Math.max(0, Math.round(G.w * Math.max(0, Math.min(1, share))));
     if (gw) g.drawImage(IMG[G.s], G.x, G.y, gw, G.h, bx, by, gw, G.h);
   }
-  // hit marks: red = damage, blue = no damage; round 14: green = healing (own colours made from the red mark: channels swapped), gold-orange
-  // = a hit at the maximum
-  var TINT = {};
-  function tinted(r, kind) {
-    var k = kind + r.s + r.x; if (TINT[k]) return TINT[k];
-    var c = document.createElement('canvas'); c.width = r.w; c.height = r.h; var cg = c.getContext('2d');
-    cg.drawImage(IMG[r.s], r.x, r.y, r.w, r.h, 0, 0, r.w, r.h);
-    var d = cg.getImageData(0, 0, r.w, r.h), a = d.data;
-    for (var i = 0; i < a.length; i += 4) {
-      var R = a[i], G = a[i + 1], B = a[i + 2];
-      if (kind === 'heal') { a[i] = G; a[i + 1] = Math.min(255, R); a[i + 2] = B; }
-      else { a[i] = Math.min(255, R + 30); a[i + 1] = Math.min(255, G + R * 0.55); a[i + 2] = B; }
-    }
-    cg.putImageData(d, 0, 0); TINT[k] = c; return c;
-  }
-  function splat(g, x, y, dmg, kind) {
-    var r = fxR(dmg > 0 || kind === 'heal' ? 'hit' : 'miss'); if (!r) return;
-    var px = Math.round(x - r.w / 2), py = Math.round(y - r.h / 2);
-    if ((kind === 'heal' || kind === 'max') && dmg > 0) { try { g.drawImage(tinted(r, kind), px, py); } catch (e) { g.drawImage(IMG[r.s], r.x, r.y, r.w, r.h, px, py, r.w, r.h); } }
-    else g.drawImage(IMG[r.s], r.x, r.y, r.w, r.h, px, py, r.w, r.h);
+  function splat(g, x, y, dmg) {
+    var r = fxR(dmg > 0 ? 'hit' : 'miss'); if (!r) return;
+    g.drawImage(IMG[r.s], r.x, r.y, r.w, r.h, Math.round(x - r.w / 2), Math.round(y - r.h / 2), r.w, r.h);
     text(g, String(dmg), x, y - 2, '#fff');
   }
   function projectile(g, kind, x, y, dir, t, spell) {
@@ -6590,15 +6274,13 @@ IG.Scene = (function () {
         var kind = e[3] || 'melee', fly = kind === 'melee' ? 0 : 380;
         st.pa = now; st.mh = now + fly;
         if (fly) st.proj.push({ k: kind, t0: now + 120, d: fly - 120, from: [PX + 14, GROUND - 32], to: [MX, GROUND - 30], dir: 1, spell: S.spell ? (IG.spellById(S.spell) || {}).name : '' });
-        st.splats.push({ on: 'm', dmg: e[2], t0: now + (fly || 150), kind: e[5] || '' });
+        st.splats.push({ on: 'm', dmg: e[2], t0: now + (fly || 150) });
         if (e[4]) st.dead = now + (fly || 150) + 150;
       } else if (k === 'matk') {
         var mk = e[3] || 'melee', mfly = mk === 'melee' ? 0 : 420;
         st.ma = now; st.ph = now + 200 + mfly;
         if (mfly) st.proj.push({ k: mk === 'ranged' ? 'ranged' : 'magic', t0: now + 200, d: mfly, from: [MX - 16, GROUND - 34], to: [PX + 4, GROUND - 30], dir: -1, spell: 'shadow' });
         st.splats.push({ on: 'p', dmg: e[2], t0: now + 200 + mfly });
-      } else if (k === 'heal') {
-        if (e[2] > 0) st.splats.push({ on: 'p', dmg: e[2], t0: now + 200, kind: 'heal' });
       } else if (k === 'loot') {
         st.loot.push({ id: e[2], n: e[3] || 1, t0: now + (e[0] ? 250 : 250) }); if (st.loot.length > 6) st.loot.shift();
       } else if (k === 'xp') {
@@ -6648,7 +6330,7 @@ IG.Scene = (function () {
     st.xps.forEach(function (d, i) {
       var t = (now - d.t0) / 1300; if (t < 0) return;
       g.globalAlpha = t < .65 ? 1 : (1 - t) / .35;
-      var tx = PX + 10 + (i % 3) * 14 - 14, ty2 = GROUND - 62 - t * 22; text(g, '+' + d.xp, tx, ty2, (IG.Theme && IG.Theme.classic()) ? '#ffffff' : (XPC[d.k] || '#ffd640')); if (IG.Polish) IG.Polish.sprite(g, d.k, tx - Math.round((String(d.xp).length * 4) / 2) - 11, ty2 - 3, 10);
+      var tx = PX + 10 + (i % 3) * 14 - 14, ty2 = GROUND - 62 - t * 22; text(g, '+' + d.xp, tx, ty2, XPC[d.k] || '#ffd640'); if (IG.Polish) IG.Polish.sprite(g, d.k, tx - Math.round((String(d.xp).length * 4) / 2) - 11, ty2 - 3, 10);
       g.globalAlpha = 1;
     });
     // loot pops out of the monster's spot and falls to the ground
@@ -6660,8 +6342,8 @@ IG.Scene = (function () {
     var nP = 0, nM = 0;
     st.splats.forEach(function (s) {
       if (now < s.t0) return;
-      if (s.on === 'm') { splat(g, MX + (nM % 2) * 8 - 4 * (nM ? 1 : 0), GROUND + Math.max(-60, mtop / 2) - nM * 10, s.dmg, s.kind); nM++; }
-      else { splat(g, PX + (nP % 2) * 8, GROUND + ptop / 2 - nP * 10, s.dmg, s.kind); nP++; }
+      if (s.on === 'm') { splat(g, MX + (nM % 2) * 8 - 4 * (nM ? 1 : 0), GROUND + Math.max(-60, mtop / 2) - nM * 10, s.dmg); nM++; }
+      else { splat(g, PX + (nP % 2) * 8, GROUND + ptop / 2 - nP * 10, s.dmg); nP++; }
     });
   }
 
@@ -6777,17 +6459,17 @@ IG.Scene = (function () {
 // First-run guide: a few short cards shown once (s.settings.guideDone), re-openable from More.
 // Rendered into the bottom sheet by 50_ui.js (IG.ui.sheet); buttons use data-a="gnext|gprev|gskip" (already handled by the click selector).
 IG.GUIDE_CARDS = [
-  { t: 'Pick one thing, tap Start', x: 'Open a skill on the <b>Skills</b> tab, choose an action and tap <b>Start</b>. XP, items and coins then arrive by themselves. You do not need to keep tapping.' },
-  { t: 'One activity at a time', x: 'A skill, a fight, a minigame or a quest: only <b>one</b> runs at once. Starting something new stops the old one. The top bar always shows what is running, with a <b>Stop</b> button.' },
-  { t: 'It runs while you are away', x: 'Close the app and the game keeps working out your progress, up to the offline limit (see More). When you come back, <b>While you were away</b> lists what you earned. Nothing runs in the background of your phone: it is calculated when you open the app.' },
-  { t: 'What stops it, and the queue', x: 'An activity ends when you reach its goal level or kill count, run out of materials or food, your hit points get too low, or you start something else. With a queue, the next entry then takes over. If nothing is queued it stops, and the away summary tells you why.' },
-  { t: 'Where things are', x: '<b>Skills</b> train skills. <b>Combat</b> has monsters, gear, prayer and Slayer. <b>Bank</b> holds items, the shop and the Exchange. <b>Quests</b> has quests, diaries and combat tasks. <b>Log</b> is your collection log. <b>More</b> has the queue and settings. Tap <b>?</b> at the top any time for ideas on what to do.' }
+  { t: 'Pick a skill, tap Start', x: 'Open any skill on the Skills tab, choose an action and tap <b>Start</b>. XP, items and coins come in by themselves.' },
+  { t: 'One thing at a time', x: 'Only one activity runs at once: a skill, a fight, a minigame or a quest. Starting a new one stops the old one. <b>Queue</b> lines up what comes next.' },
+  { t: 'It runs while you are away', x: 'Close the app and your progress keeps going, up to 24 hours. When you come back you get a summary of what you earned.' },
+  { t: 'Combat basics', x: 'Open the Combat tab, pick a monster and tap Fight. Put food in the bank and wear your best gear. Stuck? Tap <b>?</b> or the What now? card for a good next step.' },
+  { t: 'Collection log', x: 'Every rare drop you find is recorded under Collection. Fill the pages for the long goals. Have fun!' }
 ];
 IG.guideIdx = 0;
 IG.guideHtml5 = function (i) {
   var C = IG.GUIDE_CARDS, n = C.length; i = Math.max(0, Math.min(n - 1, i | 0));
   var c = C[i], dots = C.map(function (x, k) { return '<i class="gdot' + (k === i ? ' on' : '') + '"></i>'; }).join('');
-  return '<div class="guide5"><div class="dim small">How idle works \u00b7 ' + (i + 1) + ' of ' + n + '</div><div class="gdots">' + dots + '</div><h2>' + c.t + '</h2><div class="card">' + c.x + '</div>' +
+  return '<div class="guide5"><div class="gdots">' + dots + '</div><h2>' + c.t + '</h2><div class="card">' + c.x + '</div>' +
     '<div class="btns">' + (i > 0 ? '<button class="btn small" data-a="gprev">Back</button>' : '') +
     (i < n - 1 ? '<button class="btn go" data-a="gnext">Next</button>' : '<button class="btn go" data-a="gskip">Got it</button>') +
     (i < n - 1 ? '<button class="btn small" data-a="gskip">Skip</button>' : '') + '</div></div>';
@@ -6968,539 +6650,6 @@ IG.Polish = (function () {
   return { feed: feed, paint: paint, reset: reset, levelUp: levelUp, sprite: sprite, tally: function () { return T; } };
 })();
 
-/* 56_clarity.js */
-/* Clarity and navigation (round 14, agent 4): help chips (?) with short bottom sheets, a reason for every greyed-out button,
-   and the "How idle works" entry in More. Works on the finished DOM (MutationObserver) so the views in 50_ui.js stay untouched.
-   Handles its own taps with a capture listener: data-hlp="topic" and aria-disabled buttons. */
-IG.HELP = {
-  queue: { t: 'Queue', x: [
-    'The queue is a to-do list for your <b>one</b> activity. When the current one ends (goal level reached, kills done, out of materials) the next entry starts by itself.',
-    'Add entries with <b>Queue</b> on a skill action or a monster. Upgrades in the Shop add slots. <b>Repeat queue</b> starts over when the list is done.',
-    'It never runs two things at once, and it keeps going while the app is closed.'] },
-  farming: { t: 'Farming', x: [
-    'Plant a seed on a free patch (needs the level and the seed in your bank). It grows on its own clock, also while the app is closed, next to whatever else you are doing.',
-    'When it is ready, harvest it. Crops can get diseased: compost lowers the odds, a Plant cure in the bank saves a sick crop.',
-    'Different crops use different patch types. The number of patches grows with upgrades.'] },
-  slayer: { t: 'Slayer', x: [
-    'Pick a master you meet the levels for and you get a task: kill a number of one kind of monster. Greyed masters are locked until your combat and Slayer levels are high enough.',
-    'Finishing a task gives Slayer XP and points. Spend points under Rewards and in the Slayer shop. Fight task monsters from Monsters (Task filter) or with <b>Fight the best</b>.',
-    'Cancelling costs points (or resets your streak with the first masters). A streak gives bonus points.'] },
-  prayer: { t: 'Prayer', x: [
-    'Prayers use Prayer points <b>only during a fight</b>. Points are filled when a fight starts. Higher bonuses drain faster.',
-    'Protect prayers stop all damage of one style (melee, ranged or magic). Other prayers raise your stats. Greyed prayers need a higher Prayer level.',
-    'Train Prayer by burying bones. Prayer potions give points back. <b>Quick prayers</b> turn your favourite set on or off in one tap.'] },
-  minigames: { t: 'Minigames and raids', x: [
-    'A minigame or raid is your one activity: a round runs, ends, and the next one starts by itself, also while the app is closed.',
-    'Food and supplies come from the bank. <b>KC</b> is the kill count (rounds won). Points from rounds buy rewards in the shop of that minigame.',
-    'Locked ones show what they need: a level, a quest or better gear.'] }
-};
-IG.HOW_IDLE = 'How idle works';
-IG.helpHtml = function (k) {
-  var h = IG.HELP[k]; if (!h) return '';
-  return '<div class="helpsheet"><h2>' + h.t + '</h2><div class="card">' + h.x.map(function (p) { return '<p>' + p + '</p>'; }).join('') + '</div>' +
-    '<div class="btns"><button class="btn small" data-hlp="how">' + IG.HOW_IDLE + '</button><button class="btn go" data-close="1">Got it</button></div></div>';
-};
-IG.Clarity = (function () {
-  if (typeof document === 'undefined') return {};
-  var $ = function (id) { return document.getElementById(id); };
-  function S() { return IG.ui && IG.ui.S; }
-  function fmt(n) { return IG.fmt ? IG.fmt(n) : String(n); }
-  function toast(t) {
-    var el = $('toast'); if (!el) return;
-    el.classList.remove('lvl'); el.textContent = t; el.classList.remove('hidden');
-    clearTimeout(toast.h); toast.h = setTimeout(function () { el.classList.add('hidden'); }, 3600);
-  }
-  // ---- why is this button greyed out?
-  function num(t) { var m = String(t.textContent).replace(/[, ]/g, '').match(/\d+/); return m ? +m[0] : 0; }
-  function reason(t) {
-    var s = S(), d = t.dataset, r, a;
-    if (!s) return 'Not available right now.';
-    try {
-      if (d.start) {
-        a = IG.ACT[d.start];
-        if (a) { r = IG.rates(s, a); if (r && !r.ok && r.why) return r.why + '.'; if (a.kind === 'clue') return 'You need a ' + a.tier + ' clue scroll in the bank.'; }
-        return 'You cannot do this yet.';
-      }
-      if (d.doquest) {
-        var q = IG.QUEST[d.doquest];
-        if (s.questRun && s.questRun.id !== d.doquest) return 'Another quest is running. Only one quest at a time.';
-        if (q) { var m = IG.questMissing(s, q); if (m.length) return 'Missing: ' + m.slice(0, 3).join(', ') + '.'; }
-        return 'You cannot start this quest yet.';
-      }
-      if (d.master) {
-        var ms = (IG.D.masters || []).filter(function (x) { return x.key === d.master; })[0];
-        if (ms) return 'Needs combat level ' + ms.cb + ' and Slayer level ' + ms.slv + '.';
-      }
-      if (d.slrew !== undefined || d.slshop !== undefined) return 'Needs ' + num(t) + ' Slayer points. You have ' + fmt(s.slayerPts) + '.';
-      if (d.upg) return 'Costs ' + fmt(num(t) || 0) + ' gp. You have ' + fmt(s.gp) + ' gp.';
-      if (d.gebuy !== undefined) return 'You need more gp, or the Exchange has no more of this to sell right now.';
-      if (d.gesell !== undefined) return 'You have none of this item.';
-      if (d.pc || d.mgbuy || d.swxp !== undefined) return 'You do not have enough points for this.';
-      if (d.nextmon) return 'There is no further monster in that direction.';
-      if (d.capebuy) return 'Needs level 99 in the skill (or all skills for the max cape) and enough gp, or you already own it.';
-      if (d.a === 'qmove') return 'It is already at the end of the list.';
-      if (d.a === 'goget') return 'Nothing you know of makes this item yet.';
-      if (d.gbest !== undefined) return 'Nothing better for this slot in your bank.';
-    } catch (e) {}
-    return 'Not available right now.';
-  }
-  // ---- DOM pass: grey buttons -> aria-disabled (still tappable, explain themselves); help chips
-  var RULES = [
-    ['h3', /^Queue \(/, 'queue'], ['h2', /^[\u2039<]?\s*Minigames/, 'minigames'], ['h2', /^[\u2039<]?\s*Raids/, 'minigames'],
-    ['h2', /^[\u2039<]?\s*Farming/, 'farming'], ['h3', /^Slayer/, 'slayer'], ['.card .row', /^Prayer points/, 'prayer']
-  ];
-  function chip(k) { return '<button class="chip hlp" data-hlp="' + k + '" aria-label="Help: ' + IG.HELP[k].t + '">? Help</button>'; }
-  var busy = false;
-  function pass() {
-    if (busy) return; busy = true;
-    try {
-      var roots = [$('view'), $('sheet-body'), $('top')], i;
-      roots.forEach(function (root) {
-        if (!root) return;
-        var bs = root.querySelectorAll('button[disabled]');
-        for (i = 0; i < bs.length; i++) { bs[i].removeAttribute('disabled'); bs[i].setAttribute('aria-disabled', 'true'); bs[i].classList.add('dis'); }
-      });
-      var v = $('view'); if (!v) return;
-      RULES.forEach(function (r) {
-        var els = v.querySelectorAll(r[0]);
-        for (i = 0; i < els.length; i++) {
-          var el = els[i];
-          if (el.querySelector('.hlp') || !r[1].test(el.textContent.trim())) continue;
-          el.insertAdjacentHTML('beforeend', chip(r[2]));
-        }
-      });
-      var mv = v.querySelector('#how-idle-row');
-      if (!mv && /^More/.test((v.querySelector('h2') || {}).textContent || '') && v.querySelector('h2') && v.querySelectorAll('.msec').length) {
-        v.querySelector('h2').insertAdjacentHTML('afterend', '<div class="card howrow" id="how-idle-row"><div class="row"><div class="grow"><b>' + IG.HOW_IDLE + '</b><div class="dim small">One activity at a time, the queue, what happens while the app is closed, and what stops an activity.</div></div><button class="btn small go" data-hlp="how">Read</button></div></div>');
-      }
-    } finally { busy = false; }
-  }
-  var timer = 0;
-  function later() { if (timer) return; timer = setTimeout(function () { timer = 0; pass(); }, 0); }
-  function init() {
-    var cfg = { childList: true, subtree: true };
-    ['view', 'sheet-body', 'top'].forEach(function (id) { var e = $(id); if (e) new MutationObserver(later).observe(e, cfg); });
-    pass();
-  }
-  document.addEventListener('click', function (e) {
-    var t = e.target.closest && e.target.closest('[data-hlp],[aria-disabled="true"]'); if (!t) return;
-    if (t.dataset.hlp) {
-      e.stopImmediatePropagation(); e.preventDefault();
-      if (t.dataset.hlp === 'how') { IG.guideOpen && IG.guideOpen(S()); return; }
-      IG.ui.sheet(IG.helpHtml(t.dataset.hlp)); return;
-    }
-    e.stopImmediatePropagation(); e.preventDefault();
-    toast(reason(t));
-  }, true);
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
-  return { reason: reason, pass: pass };
-})();
-
-/* 56_combatui.js */
-/* Idlescape Idle: the combat options panel and the monster card (round 14). Orbs (Hitpoints, Prayer, Special attack: only what
-   this game models; there is no run energy), the four attack styles with the weapon's own names, the special attack bar,
-   the death / safe line, and a bestiary-style monster card with drop rates as 1/x.
-   The page code gives us a context k = IG.ui.k() with S, esc, ic, sp, ... */
-(function () {
-  if (typeof document === 'undefined') return;
-  var cap = function (t) { t = String(t || ''); return t.charAt(0).toUpperCase() + t.slice(1); };
-  var TYPE_NAME = { stab: 'Stab', slash: 'Slash', crush: 'Crush', standard: '' };
-  var STYLE_NAME = { accurate: 'Accurate', aggressive: 'Aggressive', defensive: 'Defensive', controlled: 'Controlled', rapid: 'Rapid', longrange: 'Longrange' };
-  var SK3 = { attack: 'Attack', strength: 'Strength', defence: 'Defence', ranged: 'Ranged', magic: 'Magic' };
-
-  // an orb: liquid level = share, number inside
-  function orb(k, cls, share, num, label, icon, attr, title) {
-    var p = Math.max(0, Math.min(100, share * 100)).toFixed(0);
-    return '<' + (attr ? 'button' : 'div') + ' class="orb ' + cls + '" style="--p:' + p + '" ' + (attr || '') + ' title="' + k.esc(title || label) + '">' +
-      '<span class="oi">' + icon + '</span><b>' + num + '</b><small>' + label + '</small></' + (attr ? 'button' : 'div') + '>';
-  }
-  function orbs(k) {
-    var S = k.S, mx = IG.maxHp(S), mp = IG.maxPP(S), sp = IG.specFor(S), en = IG.specEnergy(S);
-    var qp = S.prayers && S.prayers.length;
-    var h = '<div class="orbs">' +
-      orb(k, 'hp', S.hp / mx, S.hp, 'HP', k.sp('hitpoints'), '', 'Hitpoints ' + S.hp + '/' + mx) +
-      orb(k, 'pr' + (qp ? ' act' : ''), mp ? S.pp / mp : 0, S.pp, 'Prayer', k.sp('prayer'), 'data-a="qptoggle"', 'Prayer points ' + S.pp + '/' + mp + ' (tap: quick prayers)') +
-      orb(k, 'sa' + (sp ? '' : ' none') + (sp && S.specOn ? ' act' : ''), en / 100, Math.floor(en) + '%', 'Special', '<i class="sbolt"></i>', sp ? 'data-a="cmbspec"' : 'disabled', sp ? 'Special attack energy (tap: ' + (S.specOn ? 'turn off' : 'turn on') + ')' : 'This weapon has no special attack') + '</div>';
-    return h;
-  }
-  function styles(k) {
-    var S = k.S, w = IG.weapon(S), cur = S.spell ? -1 : Math.min(S.style || 0, w.styles.length - 1);
-    var h = '<div class="cmbhead"><span class="grow"><b>' + k.esc(w.id ? IG.itemName(w.id) : 'Unarmed') + '</b> <span class="dim small">' + (S.spell ? 'Autocast' : w.speed + ' ticks per attack (' + (w.speed * 0.6).toFixed(1) + ' s)') + '</span></span><span class="gold small">Combat level ' + IG.combatLevel(S) + '</span></div>';
-    h += '<div class="stylegrid">';
-    w.styles.forEach(function (x, i) {
-      var sk = x.st === 'controlled' ? 'Attack, Strength, Defence' : x.xp.map(function (q) { return SK3[q] || cap(q); }).join(' and '), ty = TYPE_NAME[x.at] || '';
-      h += '<button class="stbtn ' + (cur === i ? 'on' : '') + '" data-style="' + i + '"><b>' + k.esc(x.n) + '</b><span>' + k.esc(STYLE_NAME[x.st] || cap(x.st)) + (ty ? ' · ' + ty : '') + '</span><small>' + k.esc(sk) + ' XP</small></button>';
-    });
-    h += '</div>';
-    if (S.spell) { var sp0 = IG.spellById(S.spell); h += '<button class="stbtn on wide" data-style="' + Math.max(0, Math.min(S.style || 0, w.styles.length - 1)) + '"><b>' + k.esc(sp0 ? sp0.name : 'Spell') + '</b><span>Autocast · Magic XP</span><small>Tap to go back to melee</small></button>'; }
-    return h;
-  }
-  function specBar(k) {
-    var S = k.S, sp = IG.specFor(S), en = IG.specEnergy(S);
-    if (!sp) return '<div class="specbar none"><div class="sbfill" style="width:0"></div><span class="sbt">Special attack: this weapon has none</span></div>';
-    var ready = en >= sp.cost, secs = ready ? 0 : Math.ceil((sp.cost - en) / IG.SPEC_REGEN * 0.6);
-    return '<button class="specbar ' + (S.specOn ? 'on' : '') + '" data-a="cmbspec"><div class="sbfill" style="width:' + en.toFixed(0) + '%"></div><i class="sbmark" style="left:' + sp.cost + '%"></i>' +
-      '<span class="sbt">Special attack: ' + Math.floor(en) + '% · ' + k.esc(sp.n) + ' (' + sp.cost + '%) · ' + (S.specOn ? 'ON' : 'off') + '</span></button>' +
-      '<div class="dim small">' + k.esc(sp.note) + '. ' + (S.specOn ? (ready ? 'Used on the next attack.' : 'Next one in about ' + k.secs(secs / 0.6) + '.') : 'Tap the bar to use it whenever the energy allows.') + ' Energy comes back 10% every 30 s.</div>';
-  }
-  function safeLine(k) {
-    var S = k.S, d = IG.lastDeath, h = '';
-    if (d && !S.combat) h += '<div class="deathbar">You died to ' + k.esc(d.mon) + '. Your items are safe' + (d.kept ? ' (Protect Item: nothing lost)' : d.lost ? '; you lost ' + IG.fmt(d.lost) + ' gp (5%)' : ' and nothing was lost') + '. HP restored.</div>';
-    var prot = S.combat && IG.activePrayers(S, IG.MON[S.combat.mon]).some(function (p) { return p.keep; });
-    h += '<div class="safeline">' + (prot ? 'Protect Item is on: dying costs nothing.' : S.settings.deathLoss ? 'If you die: you keep your items and lose 5% of your coins.' : 'If you die: you lose nothing, the fight just stops and your HP is restored.') + '</div>';
-    return h;
-  }
-  IG.CombatUI = {
-    panel: function (k) {
-      return '<div class="cmbpanel">' + orbs(k) + styles(k) + specBar(k) +
-        '<div class="dim small">Auto retaliate: <b>on</b>. You keep fighting until you stop, retreat or run out of supplies.</div>' + safeLine(k) + '</div>';
-    },
-    // ----- monster card, bestiary style
-    monCard: function (k, id) {
-      var S = k.S, m = IG.MON[id]; if (!m) return false;
-      var st = IG.fightStats(S, m), esc = k.esc, items = {};
-      (m.drops || []).forEach(function (tn) { IG.clogTableChances(IG.D.tables[tn], items); });
-      var rows = Object.keys(items).map(function (i) { return [+i, items[i]]; }).filter(function (r) { return r[1] > 0; });
-      rows.sort(function (a, b) { return b[1] - a[1]; });
-      var atk = IG.monAttacks(m), db = m.db || [0, 0, 0, 0, 0], names = ['Stab', 'Slash', 'Crush', 'Magic', 'Ranged'], lo = Math.min.apply(null, db), lv = m.lv || [1, 1, 1, 1, 1];
-      var h = '<h2>' + IG.Scene.iconHtml(m.id, 2) + esc(m.name) + '</h2><div class="card mcard">' +
-        '<div class="mcl"><span class="gold">Combat level ' + m.cb + '</span>' + (m.boss ? ' <span class="red">Boss</span>' : '') + (m.slv ? ' <span class="dim">· Slayer ' + m.slv + ' needed</span>' : '') + '</div>' +
-        '<div class="mgrid"><div><small>Hitpoints</small><b>' + m.hp + '</b></div><div><small>Max hit</small><b>' + (m.max || 0) + '</b></div><div><small>Attack speed</small><b>' + m.spd + ' ticks</b></div>' +
-        '<div><small>Respawn</small><b>' + k.secs(m.resp || 0) + '</b></div></div>' +
-        '<div class="dim small">Combat stats</div><div class="mstats">' + [['attack', lv[0]], ['strength', lv[1]], ['defence', lv[2]], ['magic', lv[3]], ['ranged', lv[4]]].map(function (x) { return '<span>' + k.sp(x[0]) + ' ' + x[1] + '</span>'; }).join('') + '</div>' +
-        '<div class="dim small">Attacks with</div><div>' + atk.map(function (a) { return '<span class="tag">' + esc(cap(a[0])) + ' · max ' + a[2] + (a[3] ? ' · through prayer' : '') + '</span>'; }).join(' ') + '</div>' +
-        (m.avoid ? '<div class="dim small gold">Switches away from the style you protect against.</div>' : '') +
-        '<div class="dim small">Defence bonuses (lowest = weakness)</div><div class="mstats">' + names.map(function (n, i) { return '<span class="' + (db[i] === lo && !db.every(function (v) { return v === lo; }) ? 'weak' : '') + '">' + n + ' ' + (db[i] > 0 ? '+' : '') + db[i] + '</span>'; }).join('') + '</div>' +
-        '<div class="weaktxt">' + (db.every(function (v) { return v === lo; }) ? 'No particular weakness' : 'Weak to: <b>' + names.filter(function (n, i) { return db[i] === lo; }).join(', ') + '</b>') + '</div>' +
-        '<h3>You against it</h3><div class="stat"><span>Your hit chance / max hit</span><span>' + Math.round(st.acc * 100) + '% / ' + st.max + '</span></div>' +
-        '<div class="stat"><span>Its hit chance / damage per minute</span><span>' + Math.round((st.macc || 0) * 100) + '% / ' + ((st.mdpt || 0) * 100).toFixed(1) + '</span></div>' +
-        '<div class="stat"><span>Time per kill</span><span>' + (st.dpt > 0 ? k.secs(st.killTicks) : '–') + '</span></div>' + (st.ok ? '' : '<div class="red">' + esc(st.why) + '</div>') + '</div>';
-      h += '<h3>Drops <span class="dim small">(' + rows.length + ')</span></h3>' + (rows.length ? '' : '<div class="dim small">This monster drops nothing.</div>') + '<div class="dropgrid">' + rows.slice(0, 80).map(function (r) {
-        var cl = r[1] >= 0.995 ? 'always' : r[1] >= 1 / 25 ? 'common' : r[1] >= 1 / 100 ? 'uncommon' : r[1] >= 1 / 1000 ? 'rare' : 'vrare';
-        return '<div class="drp ' + cl + '" title="' + esc(IG.itemName(r[0])) + '">' + k.ic(r[0], true) + '<small>' + IG.clogFmtChance(r[1]) + '</small></div>';
-      }).join('') + '</div>' + (rows.length > 80 ? '<div class="dim small">… and ' + (rows.length - 80) + ' more</div>' : '') +
-        '<div class="dim small">Colours: white always, green common, blue uncommon, orange rare, red very rare.</div>';
-      h += '<div class="btns"><button class="btn go" data-fight="' + m.id + '">Fight</button><button class="btn small" data-qmon="' + m.id + '" data-kills="100">Queue: 100 kills</button><button class="btn small" data-close="1">Close</button></div>';
-      k.sheet(h);
-      return true;
-    }
-  };
-  // the special attack bar and orb: own listener (capture), so the page's long selector stays untouched
-  document.addEventListener('click', function (e) {
-    var t = e.target.closest && e.target.closest('[data-a="cmbspec"]'); if (!t) return;
-    e.stopImmediatePropagation();
-    var S = IG.ui.S; if (!S || !IG.specFor(S)) return;
-    S.specOn = S.specOn ? 0 : 1;
-    if (IG.ui.refreshTop) IG.ui.refreshTop();
-  }, true);
-})();
-
-/* 56_invbank.js */
-/* Round 14, agent 2: inventory, equipment and bank feel.
-   - stack numbers: yellow below 100,000, white from 100K, green from 10M (IG.Inv.qty / qtyHtml)
-   - 28-slot inventory grid = a view of what the running activity uses (tools, inputs, food, potions), nothing is moved out of the bank
-   - equipment screen: worn slots + bonus table
-   - item menu in the style of the original (Wield / Wear / Eat / Drink / Bury / Use / Sell / Drop / Examine), quantity 1 / 5 / 10 / X / All
-   - examine text built from the item data (own wording), exchange value and high alchemy value
-   - confirmation before selling or dropping something valuable
-   Everything here is view code plus two small helpers: no save format change (settings.bankQty / bankX are optional). */
-IG.Inv = (function () {
-  var SLOT = { head: 'head', cape: 'cape', neck: 'neck', ammo: 'ammo', weapon: 'weapon', body: 'body', shield: 'shield', legs: 'legs', hands: 'hands', feet: 'feet', ring: 'ring' };
-  var SELL_CONFIRM = 10000, DROP_CONFIRM = 1000;   // total value (gp) from which a sale / a drop asks first
-  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function S() { return IG.ui.S; }
-
-  // ---- stack numbers: "12345", "100K", "10M" with the colour class
-  function qty(n) {
-    n = Math.floor(+n || 0);
-    if (n >= 1e7) return Math.floor(n / 1e6) + 'M';
-    if (n >= 1e5) return Math.floor(n / 1e3) + 'K';
-    return String(n);
-  }
-  function qcls(n) { return n >= 1e7 ? 'qg' : n >= 1e5 ? 'qw' : 'qy'; }
-  function qtyHtml(n) { return '<b class="q ' + qcls(n) + '">' + qty(n) + '</b>'; }
-
-  // ---- examine text from the data (own wording)
-  var IDX = null;
-  function index() {
-    if (IDX) return IDX;
-    IDX = { use: {}, make: {} };
-    IG.D.skills.forEach(function (k) {
-      (IG.D.actions[k] || []).forEach(function (a) {
-        (a.in || []).forEach(function (u) { (IDX.use[u[0]] = IDX.use[u[0]] || {})[k] = 1; });
-        (a.inAny || []).forEach(function (u) { (IDX.use[u] = IDX.use[u] || {})[k] = 1; });
-        (a.out || []).forEach(function (o) { (IDX.make[o[0]] = IDX.make[o[0]] || {})[k] = 1; });
-      });
-    });
-    return IDX;
-  }
-  function skn(k) { return IG.SKILL_NO && IG.SKILL_NO[k] ? IG.SKILL_NO[k] : k; }
-  function list(o) { return Object.keys(o || {}).slice(0, 3).map(skn).join(', '); }
-  function examine(id) {
-    var it = IG.item(id), nm = it.n || 'Item', low = nm.charAt(0).toLowerCase() + nm.slice(1), t, b;
-    if (id === IG.COINS) return 'Shiny gold coins. They buy almost anything.';
-    if (it.f) t = 'Food. It heals ' + it.f + ' hitpoints when eaten.';
-    else if (it.po) t = 'A potion with ' + it.po[0] + (it.po[0] === 1 ? ' dose' : ' doses') + ' left. Each dose gives a short boost.';
-    else if (IG.BURY && IG.BURY[id]) t = 'Bury it to gain ' + (IG.BURY[id] / 10) + ' Prayer XP.';
-    else if (it.e) {
-      var kind = IG.gearKind(id), w = it.wp ? 'weapon' : 'piece of armour';
-      b = it.e[1] || [];
-      t = (/^[aeiou]/i.test(kind) ? 'An ' : 'A ') + kind + ' ' + (it.e[0] === 'ammo' ? 'ammunition' : w) + ', worn in the ' + (SLOT[it.e[0]] || it.e[0]) + ' slot.';
-      if (it.wp && it.wp[0]) t += ' It attacks every ' + it.wp[0] + ' ticks.';
-    } else if (/ seed$/i.test(nm) || /sapling$/i.test(nm)) t = 'Plant it in a farming patch and wait for it to grow.';
-    else if (/ ore$/i.test(nm)) t = 'Raw ore. Smelt it into a bar at a furnace.';
-    else if (/ bar$/i.test(nm)) t = 'A metal bar, ready to be smithed.';
-    else if (/^(raw|uncooked) /i.test(nm)) t = 'It needs cooking before it can be eaten.';
-    else if (/logs$/i.test(nm)) t = 'Wood from a tree. Burn it, fletch it or sell it.';
-    else if (/rune$/i.test(nm)) t = 'A magic rune, used up when casting spells.';
-    else t = (/^[aeiou]/i.test(low) ? 'An ' : 'A ') + low + '.';
-    if (it.r) t += ' Needs ' + Object.keys(it.r).map(function (k) { return skn(k) + ' ' + it.r[k]; }).join(', ') + '.';
-    var x = index(), use = list(x.use[id]), mk = list(x.make[id]);
-    if (mk) t += ' Comes from ' + mk + '.';
-    if (use) t += ' Used in ' + use + '.';
-    if (!use && !mk && !it.e && !it.f && !it.po && !(IG.BURY && IG.BURY[id])) t += ' It has no use in the game yet.';
-    return t;
-  }
-  function price(id) { return IG.geTradable && IG.geTradable(id) ? IG.fmt(IG.gePrice(id)) + ' gp' : 'not tradable'; }
-  function examineLine(id) {
-    var it = IG.item(id), p = IG.geTradable && IG.geTradable(id) ? ' Guide price: ' + IG.fmt(IG.gePrice(id)) + ' gp.' : '';
-    return examine(id) + p;
-  }
-
-  // ---- chosen quantity: 1 / 5 / 10 / X / All (setting, optional)
-  function qmode(s) { var m = s.settings.bankQty; return m === 5 || m === 10 || m === 'x' || m === 'all' ? m : 1; }
-  function qx(s) { return Math.max(1, Math.min(2147483647, Math.floor(+s.settings.bankX) || 100)); }
-  function qn(s, n) { var m = qmode(s); return Math.max(0, Math.min(n, m === 'all' ? n : m === 'x' ? qx(s) : m)); }
-  function qlabel(s, n) { var m = qmode(s); return m === 'all' ? 'All' : m === 'x' ? 'X' : String(m); }
-  function qtyChips(s, id) {
-    var m = qmode(s), h = '<div class="qtyrow"><span class="dim small">Quantity</span><div class="chips seg qchips">';
-    [[1, '1'], [5, '5'], [10, '10'], ['x', 'X'], ['all', 'All']].forEach(function (x) {
-      h += '<button class="chip ' + (m === x[0] ? 'on' : '') + '" data-a="invqty" data-fv="' + x[0] + '"' + (id ? ' data-fid="' + id + '"' : '') + '>' + x[1] + (x[0] === 'x' && m === 'x' ? ' (' + qty(qx(s)) + ')' : '') + '</button>';
-    });
-    return h + '</div></div>';
-  }
-  function qtyBar(s) { return qtyChips(s, 0) + (qmode(s) === 'x' ? xInput(s) : ''); }
-  function xInput(s) { return '<div class="xrow"><label class="dim small" for="invxin">Amount for X</label><input type="number" id="invxin" min="1" inputmode="numeric" value="' + qx(s) + '"></div>'; }
-
-  // ---- item menu
-  function menuRow(cls, attrs, verb, what, hint) {
-    return '<button class="imrow ' + cls + '" ' + attrs + '><span class="iv">' + verb + (what ? ' <span class="inm">' + esc(what) + '</span>' : '') + '</span>' + (hint ? '<span class="ih dim">' + hint + '</span>' : '') + '</button>';
-  }
-  function itemSheet(id) {
-    var s = S(), it = IG.item(id), n = IG.have(s, id), worn = 0, k, ui = IG.ui;
-    for (k in s.equip) if (s.equip[k] === id) worn = 1;
-    var q = qn(s, n), nm = it.n || 'Item', gp = IG.geTradable && IG.geTradable(id) ? IG.gePrice(id) : 0, ha = IG.highAlch(id);
-    var h = '<div class="imhead">' + ui.ic(id) + '<div class="grow"><div class="imname">' + esc(nm) + '</div><div class="dim small">' + (n ? 'Bank: <b class="q ' + qcls(n) + '">' + (n >= 1e5 ? qty(n) : IG.fmt(n)) + '</b>' : worn ? 'Worn' : 'Not in the bank') + '</div></div></div>' +
-      '<div class="imex">' + esc(examine(id)) + '</div>';
-    h += '<div class="card imval"><div class="stat"><span>Exchange value</span><span>' + (gp ? IG.fmt(gp) + ' gp' : 'not tradable') + (gp && n > 1 ? ' <span class="dim">(all ' + IG.fmt(gp * n) + ')</span>' : '') + '</span></div>' +
-      '<div class="stat"><span>High alchemy</span><span>' + IG.fmt(ha) + ' gp' + (gp && ha > gp ? ' <span class="green">above exchange value</span>' : '') + '</span></div>' +
-      '<div class="stat"><span>Sells to the shop for</span><span>' + IG.fmt(IG.sellPrice(id)) + ' gp</span></div>' +
-      (it.f ? '<div class="stat"><span>Heals</span><span>' + it.f + ' hitpoints</span></div>' : '') +
-      (it.po ? '<div class="stat"><span>Effect per dose</span><span>' + it.po[1].map(function (e) { return skn(e[0]) + ' ' + (e[1] ? Math.round(e[1] * 100) + '% + ' : '+') + e[2]; }).join(', ') + '</span></div>' : '') +
-      (it.e ? '<div class="stat"><span>Slot</span><span>' + esc(SLOT[it.e[0]] || it.e[0]) + '</span></div>' : '') + '</div>';
-    if (n) h += qtyChips(s, id) + (qmode(s) === 'x' ? xInput(s) : '');
-    h += '<div class="imenu">';
-    if (n) {
-      if (it.e) h += menuRow('go', 'data-equip="' + id + '"', it.wp ? 'Wield' : 'Wear', nm);
-      if (it.f) h += menuRow('go', 'data-a="inveat" data-fid="' + id + '"', 'Eat', nm, 'heals ' + it.f + (q > 1 ? ' · ×' + Math.min(q, 99) : ''));
-      if (it.po) h += menuRow('go', 'data-drink="' + esc(IG.POTOF[id]) + '"', 'Drink', nm, 'one dose');
-      if (IG.BURY[id]) h += menuRow('go', 'data-bury="' + id + '" data-n="' + q + '"', 'Bury', nm, qlabel(s, n) === '1' ? '' : '×' + IG.fmt(q));
-      if (it.f) h += menuRow('', 'data-setfood="' + id + '"', 'Use', nm, 'as fight food');
-      if (it.po && s.pots.indexOf(IG.POTOF[id]) < 0) h += menuRow('', 'data-potadd="' + esc(IG.POTOF[id]) + '"', 'Use', nm, 'in the potion belt');
-      if (!it.e && !it.f && !it.po) h += menuRow('', 'data-setalch="' + id + '"', 'Use', nm, 'as alchemy target');
-      h += menuRow('stop', 'data-a="invsell" data-fid="' + id + '" data-fv="' + q + '"', 'Sell ' + IG.fmt(q), nm, '+' + IG.fmt(IG.sellPrice(id) * q) + ' gp');
-      h += menuRow('', 'data-a="invdrop" data-fid="' + id + '" data-fv="' + q + '"', 'Drop ' + IG.fmt(q), nm, 'destroys it');
-    }
-    h += menuRow('', 'data-a="invex" data-fid="' + id + '"', 'Examine', nm);
-    h += '</div><div class="btns">';
-    if (n) {
-      h += '<button class="btn small" data-tabadd="pick" data-id="' + id + '">' + (IG.tabOf(s, id) >= 0 ? 'Tab ' + (IG.tabOf(s, id) + 1) + ' · change' : 'Add to tab') + '</button>';
-      if (IG.geTradable(id)) h += '<button class="btn small" data-geopen="' + id + '">Exchange</button>';
-    }
-    if (s.upg.autosell) h += '<button class="btn small' + (s.autoSell[id] ? ' stop' : '') + '" data-autosell="' + id + '">' + (s.autoSell[id] ? 'Turn off auto-sell' : 'Auto-sell') + '</button>';
-    ui.sheet(h + '<button class="btn small" data-close="1">Close</button></div>');
-  }
-  function confirmSheet(kind, id, n) {
-    var s = S(), nm = IG.itemName(id), val = IG.sellPrice(id) * n, v = Math.max(IG.sellPrice(id), IG.geTradable(id) ? IG.gePrice(id) : 0) * n;
-    var h = '<h3>' + (kind === 'sell' ? 'Sell' : 'Drop') + ' ' + IG.fmt(n) + ' × ' + esc(nm) + '?</h3><div class="card"><div class="it">' + IG.ui.ic(id) + '<div class="grow">' +
-      (kind === 'sell' ? 'You get <b class="gold">' + IG.fmt(val) + ' gp</b> from the shop.' : 'It is destroyed and gone for good.') +
-      '<div class="dim small">Worth about ' + IG.fmt(v) + ' gp on the Exchange.' + (kind === 'sell' && IG.geTradable(id) && IG.gePrice(id) * n > val * 1.5 ? ' You would get more on the Exchange.' : '') + '</div></div></div></div>' +
-      '<div class="btns"><button class="btn stop" data-a="invok" data-fv="' + kind + '" data-fid="' + id + '" data-fn="' + n + '">Yes, ' + kind + '</button>' +
-      '<button class="btn" data-a="invback" data-fid="' + id + '">No, go back</button></div>';
-    IG.ui.sheet(h);
-  }
-  function doSell(s, id, n) {
-    n = Math.min(n, IG.have(s, id)); if (n <= 0 || !IG.removeItem(s, id, n)) return 'Nothing to sell';
-    var g = IG.sellPrice(id) * n; s.gp += g; s.stats.sold += g; return 'Sold ' + IG.fmt(n) + ' for ' + IG.fmt(g) + ' gp';
-  }
-  function doDrop(s, id, n) {
-    n = Math.min(n, IG.have(s, id)); if (n <= 0 || !IG.removeItem(s, id, n)) return 'Nothing to drop';
-    return 'Dropped ' + IG.fmt(n) + ' × ' + IG.itemName(id);
-  }
-  function valuable(kind, id, n) {
-    var v = Math.max(IG.sellPrice(id), IG.geTradable(id) ? IG.gePrice(id) : 0) * n;
-    return v >= (kind === 'sell' ? SELL_CONFIRM : DROP_CONFIRM);
-  }
-
-  // ---- 28-slot inventory: what the running (or last) activity uses
-  function inUse(s) {
-    var out = [], seen = {};
-    function add(id, tag) { if (!id || seen[id]) return; seen[id] = 1; out.push({ id: id, tag: tag }); }
-    var a = s.action && IG.ACT[s.action.id], mon = s.combat && IG.MON[s.combat.mon], why = a ? a.name : mon ? 'Fighting ' + mon.name : '';
-    if (!a && !mon && s.last) { if (s.last.a && IG.ACT[s.last.a]) { a = IG.ACT[s.last.a]; why = a.name + ' (last)'; } else if (s.last.mon && IG.MON[s.last.mon]) { mon = IG.MON[s.last.mon]; why = 'Fighting ' + mon.name + ' (last)'; } }
-    if (a) {
-      (a.tools || []).forEach(function (g) { add(IG.ownsAny(s, g) || g[0], 'tool'); });
-      if (a.tool === 'axe') { var ax = IG.bestAxe(s, a); if (ax) add(ax.item, 'tool'); }
-      if (a.tool === 'pickaxe') { var pk = IG.bestPick(s); if (pk) add(pk.item, 'tool'); }
-      if (a.bait) add(a.bait);
-      IG.spellIn(s, a).forEach(function (u) { add(u[0]); });
-      if (a.inAny) add(a.inAny.filter(function (e) { return IG.have(s, e); })[0] || a.inAny[0]);
-      if (a.kind === 'alch' && s.alch) add(s.alch);
-    }
-    if (s.spell) { var sp = IG.spellById(s.spell); if (sp) sp.runes.forEach(function (r) { add(r[0]); }); }
-    if (mon || s.combat) IG.foodList(s).slice(0, 8).forEach(function (f) { add(f); });
-    else IG.foodList(s).slice(0, 3).forEach(function (f) { add(f); });
-    (s.pots || []).forEach(function (f) { var ids = IG.POTFAM[f] || [], best = ids.filter(function (i) { return IG.have(s, i) > 0; })[0] || ids[ids.length - 1]; add(best); });
-    return { items: out, why: why };
-  }
-  function invView() {
-    var s = S(), u = inUse(s), h = '<h2>' + IG.ui.sp('t_inventory') + 'Inventory <span class="dim">' + Math.min(28, u.items.length) + '/28</span></h2>' +
-      '<div class="dim small invnote">' + (u.why ? 'In use for <b>' + esc(u.why) + '</b>. ' : 'Nothing running. ') + 'Everything stays in your bank: this grid only shows what the activity takes from it.</div><div class="invgrid">';
-    for (var i = 0; i < 28; i++) {
-      var x = u.items[i];
-      if (!x) { h += '<div class="slot empty"></div>'; continue; }
-      var n = IG.have(s, x.id), low = n <= 0;
-      h += '<div class="slot' + (low ? ' miss' : '') + '" data-item="' + x.id + '" title="' + esc(IG.itemName(x.id)) + '">' + IG.ui.ic(x.id) + (n > 1 ? qtyHtml(n) : '') + '</div>';
-    }
-    h += '</div>';
-    if (u.items.length > 28) h += '<div class="dim small">' + (u.items.length - 28) + ' more in use are not shown.</div>';
-    h += '<div class="dim small">Tap an item for its menu (eat, drink, bury, sell, drop, examine).</div>';
-    var tot = 0; u.items.forEach(function (x) { tot += (IG.geTradable(x.id) ? IG.gePrice(x.id) : 0) * Math.max(0, IG.have(s, x.id)); });
-    if (u.items.length) h += '<div class="bankval"><span>Value of these items</span><b class="gold">' + IG.fmt(tot) + ' gp</b></div>';
-    return h;
-  }
-
-  // ---- equipment screen
-  function sg(n) { return n > 0 ? '+' + n : String(n); }
-  function bonusRow(name, v, pct) {
-    return '<div class="stat"><span>' + name + '</span><span class="' + (v > 0 ? 'green' : v < 0 ? 'red' : 'dim') + '">' + sg(v) + (pct ? '%' : '') + '</span></div>';
-  }
-  function eqView() {
-    var s = S(), b = IG.equipBonus(s), w = IG.weapon(s);
-    var h = '<h2>' + IG.ui.sp('t_equipment') + 'Worn equipment</h2><div class="dim small">Combat level ' + IG.combatLevel(s) + ' · tap a slot to change it or take it off.</div><div class="eqdoll">';
-    [null, 'head', null, 'cape', 'neck', 'ammo', 'weapon', 'body', 'shield', null, 'legs', null, 'hands', 'feet', 'ring'].forEach(function (sl) {
-      if (!sl) { h += '<div class="gap"></div>'; return; }
-      var id = s.equip[sl], q = (s.equipQty || {})[sl];
-      h += '<div class="slot' + (id ? ' worn' : '') + '" data-gslot="' + sl + '" title="' + esc(sl) + '">' + (id ? IG.ui.ic(id) + (q > 1 ? qtyHtml(q) : '') : '') + '<span class="lbl">' + (id ? '' : sl.charAt(0).toUpperCase() + sl.slice(1)) + '</span></div>';
-    });
-    h += '</div>';
-    var k = ['Stab', 'Slash', 'Crush', 'Magic', 'Ranged'], i;
-    h += '<h3>Equipment bonuses</h3><div class="eqtab"><div class="card"><div class="dim small">Attack bonuses</div>';
-    for (i = 0; i < 5; i++) h += bonusRow(k[i], b[i] || 0);
-    h += '</div><div class="card"><div class="dim small">Defence bonuses</div>';
-    for (i = 0; i < 5; i++) h += bonusRow(k[i], b[5 + i] || 0);
-    h += '</div></div><div class="card"><div class="dim small">Other bonuses</div>' + bonusRow('Melee strength', b[10] || 0) + bonusRow('Ranged strength', b[11] || 0) +
-      bonusRow('Magic damage', (b[12] || 0) / 10, 1) + bonusRow('Prayer', b[13] || 0) +
-      '<div class="stat"><span>Attack speed</span><span>' + w.speed + ' ticks (' + (w.speed * 0.6).toFixed(1) + ' s)</span></div>' +
-      '<div class="stat"><span>Attack style</span><span>' + (s.spell ? 'Spell' : esc(w.style.n) + ' (' + esc(w.style.st) + ')') + '</span></div></div>';
-    var worth = 0; Object.keys(s.equip).forEach(function (sl) { var id = s.equip[sl]; if (id && IG.geTradable(id)) worth += IG.gePrice(id) * ((s.equipQty || {})[sl] || 1); });
-    h += '<div class="bankval"><span>Worn equipment value</span><b class="gold">' + IG.fmt(worth) + ' gp</b></div>';
-    return h;
-  }
-
-  // ---- sub-tab strip (Bank / Inventory / Equipment / Shop / Exchange)
-  function strip(sub, s, U) {
-    var items = [['bank', U.ic(995), 'Bank'], ['inv', U.sp('t_inventory'), 'Inventory'], ['eq', U.sp('t_equipment'), 'Equipment'], ['shop', U.sp('t_shop'), 'Shop'], ['ge', U.ic(995), 'Exchange']];
-    return '<div class="subtabs">' + items.map(function (x) {
-      return '<button class="chip ' + (sub === x[0] ? 'on' : '') + '" data-bsub="' + x[0] + '">' + x[1] + '<span>' + x[2] + '</span></button>';
-    }).join('') + '</div>';
-  }
-
-  // ---- clicks (capture phase, own data-a values only; sell is intercepted for the confirmation)
-  function done(msg) { var s = S(); IG.save(s); IG.ui.render(); if (msg) IG.ui.toast(msg); }
-  if (typeof document !== 'undefined') document.addEventListener('click', function (e) {
-    var t = e.target.closest && e.target.closest('[data-a^="inv"],[data-sell],[data-gesell]'); if (!t || t.disabled) return;
-    var d = t.dataset, s = S(), id = +(d.fid || d.sell || d.gesell || 0), a = d.a, stop = function () { e.stopImmediatePropagation(); e.preventDefault(); };
-    if (d.sell) {   // an older sell button (or any other): ask first when the sale is valuable
-      var n0 = Math.min(+d.n, IG.have(s, id)); if (valuable('sell', id, n0)) { stop(); confirmSheet('sell', id, n0); } return;
-    }
-    if (d.gesell) {
-      if (+d.n === -1 && IG.geTradable(id) && IG.gePrice(id) * IG.have(s, id) >= SELL_CONFIRM * 5 && !d.ok) {
-        stop(); var nn = IG.have(s, id), p = IG.gePrice(id);
-        IG.ui.sheet('<h3>Sell all ' + IG.fmt(nn) + ' × ' + esc(IG.itemName(id)) + ' on the Exchange?</h3><div class="card">About ' + IG.fmt((p - IG.geTax(id, p)) * nn) + ' gp after tax.</div>' +
-          '<div class="btns"><button class="btn stop" data-gesell="' + id + '" data-n="-1" data-ok="1">Yes, sell all</button><button class="btn" data-close="1">No</button></div>');
-      }
-      return;
-    }
-    if (a === 'invqty') { s.settings.bankQty = d.fv === 'x' || d.fv === 'all' ? d.fv : +d.fv; stop(); IG.save(s); IG.ui.render(); if (id) itemSheet(id); return; }
-    if (a === 'invex') { stop(); IG.ui.toast(examineLine(id)); return; }
-    if (a === 'invback') { stop(); itemSheet(id); return; }
-    if (a === 'inveat') {
-      stop(); var q = qn(s, IG.have(s, id)), c = 0;
-      while (c < q && IG.eatItem(s, id)) c++;
-      IG.ui.closeSheet(); done(c ? 'Ate ' + c + ' × ' + IG.itemName(id) : 'Already at full health'); return;
-    }
-    if (a === 'invsell' || a === 'invdrop') {
-      stop(); var kind = a === 'invsell' ? 'sell' : 'drop', n = Math.min(+d.fv, IG.have(s, id));
-      if (n <= 0) return;
-      if (valuable(kind, id, n)) { confirmSheet(kind, id, n); return; }
-      IG.ui.closeSheet(); done(kind === 'sell' ? doSell(s, id, n) : doDrop(s, id, n)); return;
-    }
-    if (a === 'invok') {
-      stop(); IG.ui.closeSheet(); done(d.fv === 'sell' ? doSell(s, id, +d.fn) : doDrop(s, id, +d.fn)); return;
-    }
-  }, true);
-  if (typeof document !== 'undefined') document.addEventListener('input', function (e) {
-    if (e.target && e.target.id === 'invxin') { var s = S(); s.settings.bankX = Math.max(1, Math.min(2147483647, Math.floor(+e.target.value) || 1)); }
-  });
-  if (typeof document !== 'undefined') document.addEventListener('change', function (e) {
-    if (e.target && e.target.id === 'invxin') { IG.save(S()); }
-  });
-
-  return { qty: qty, qtyHtml: qtyHtml, qcls: qcls, examine: examine, examineLine: examineLine, itemSheet: itemSheet, invView: invView, eqView: eqView, strip: strip, qtyBar: qtyBar,
-    qmode: qmode, qn: qn, inUse: inUse, valuable: valuable, doSell: doSell, doDrop: doDrop, SELL_CONFIRM: SELL_CONFIRM, DROP_CONFIRM: DROP_CONFIRM };
-})();
-
-/* 56_journal.js */
-/* Idle: journal tabs (quests, achievement diaries). Difficulty per quest as listed on the public wiki (N novice, I intermediate,
-   E experienced, M master, G grandmaster, S special), miniquests (the quests worth 0 points), small requirement fixes. */
-IG.QDIFF_STR = 'cooks_assistant:N,sheep_shearer:N,rune_mysteries:N,romeo_and_juliet:N,the_restless_ghost:N,dorics_quest:N,imp_catcher:N,witchs_potion:N,black_knights_fortress:I,goblin_diplomacy:N,ernest_the_chicken:N,the_knights_sword:I,vampyre_slayer:I,demon_slayer:N,prince_ali_rescue:N,x_marks_the_spot:N,shield_of_arrav:N,the_ides_of_milk:N,mudfoots_big_adventure:N,pirates_treasure:N,below_ice_mountain:N,dragon_slayer_i:E,the_corsair_curse:I,druidic_ritual:N,misthalin_mystery:N,priest_in_peril:N,waterfall_quest:I,tree_gnome_village:I,the_grand_tree:I,lost_city:I,witchs_house:I,fight_arena:I,dwarf_cannon:N,plague_city:N,monks_friend:N,gertrudes_cat:N,biohazard:N,clock_tower:N,murder_mystery:N,sheep_herder:N,hazeel_cult:N,merlins_crystal:I,holy_grail:I,fishing_contest:N,family_crest:E,scorpion_catcher:I,observatory_quest:I,sea_slug:I,tribal_totem:I,jungle_potion:N,shilo_village:I,enlightened_journey:I,nature_spirit:I,animal_magnetism:I,creature_of_fenkenstrain:I,death_plateau:N,troll_stronghold:I,enter_the_abyss:I,the_tourist_trap:I,icthlarins_little_helper:I,spirits_of_the_elid:I,the_golem:I,desert_treasure_i:M,shadow_of_the_storm:I,contact:E,the_lost_tribe:I,making_history:I,ethically_acquired_antiquities:N,bear_your_soul:I,devious_minds:E,alfred_grimhands_barcrawl:N,family_pest:I,ribbiting_tale:N,a_souls_bane:I,elemental_workshop_i:N,fairytale_i:I,tower_of_life:N,a_porcine_of_interest:N,the_depths_of_despair:I,the_queen_of_thieves:I,defender_of_varrock:E,in_search_of_the_myreque:I,the_giant_dwarf:I,mountain_daughter:I,what_lies_below:I,client_of_kourend:N,eadgars_ruse:I,big_chompy_bird_hunting:I,the_hand_in_the_sand:I,tears_of_guthix:I,troll_romance:I,the_dig_site:I,the_birds_and_the_wasps:N,getting_ahead:I,temple_of_the_eye:I,shadows_of_custodia:E,meat_and_greet:E,twilights_promise:I,the_fremennik_trials:I,olafs_quest:I,lunar_diplomacy:E,dream_mentor:M,the_feud:I,recruitment_drive:N,death_to_the_dorgeshuun:I,enakhras_lament:E,rag_and_bone_man_i:N,monkey_madness_i:M,ghosts_ahoy:I,horror_from_the_deep:I,underground_pass:E,regicide:E,heroes_quest:E,legends_quest:M,roving_elves:E,mournings_end_part_i:M,mournings_end_part_ii:M,cold_war:I,beneath_cursed_sands:M,song_of_the_elves:G,temple_of_ikov:I,shades_of_morton:I,skippy_and_the_mogres:N,throne_of_miscellania:E,mage_arena_i:E,another_slice_of_ham:I,zogre_flesh_eaters:I,fairytale_ii:E,haunted_mine:E,between_a_rock:E,eagles_peak:N,elemental_workshop_ii:I,in_aid_of_the_myreque:I,darkness_of_hallowvale:E,royal_trouble:E,tai_bwo_wannai_trio:I,the_fremennik_isles:E,the_fremennik_exiles:M,watchtower:I,wanted:I,garden_of_tranquillity:I,one_small_favour:E,mage_arena_ii:M,the_eyes_of_glouphrie:I,a_tail_of_two_cats:I,sleeping_giants:I,bone_voyage:I,curse_of_the_empty_lord:E,the_generals_shadow:E,rum_deal:E,cabin_fever:E,the_slug_menace:I,swan_song:M,the_forsaken_tower:I,the_ascent_of_arceuus:I,tale_of_the_righteous:I,kings_ransom:E,recipe_for_disaster_start:S,recipe_for_disaster_dwarf:S,recipe_for_disaster_wartface_and_bentnoze:S,recipe_for_disaster_pirate_pete:S,recipe_for_disaster_lumbridge_guide:S,recipe_for_disaster_evil_dave:S,recipe_for_disaster_skrach_uglogwee:S,recipe_for_disaster_sir_amik_varze:S,recipe_for_disaster_monkey_ambassador:S,recipe_for_disaster_finale:S,the_path_of_glouphrie:E,dragon_slayer_ii:G,a_ruff_situation:N,daddys_home:N,a_new_leaf:I,ratcatchers:I,lair_of_tarn_razorlor:E,the_great_brain_robbery:E,monkey_madness_ii:G,my_arms_big_adventure:E,making_friends_with_my_arm:M,secrets_of_the_north:M,the_garden_of_death:I,his_faithful_servants:E,children_of_the_sun:N,desert_treasure_ii:G,a_kingdom_divided:E,death_on_the_isle:I,at_first_light:I,scrambled:I,land_of_the_goblins:E,hopespears_will:M,perilous_moons:M,a_taste_of_hope:E,sins_of_the_father:M,a_night_at_the_theatre:M,the_curse_of_arrav:M,the_heart_of_darkness:E,the_final_dawn:M,while_guthix_sleeps:G,in_search_of_knowledge:E,a_shell_of_a_friend:I,prying_times:I,current_affairs:N,crab_quest:I,fallen_from_grace:E,troubled_tortugans:E,the_red_reef:E,the_writings_on_the_wall:I,barbarian_training:E,the_blood_moon_rises:G,the_enchanted_key:I,grim_tales:M,architectural_alliance:E,rag_and_bone_man_ii:E,rag_and_bone_man_iii:E,forgettable_tale:I,the_frozen_door:M,into_the_tombs:M,pandemonium:N,the_graveyard:M,learning_the_ropes:N,vale_totems:N,the_fractured_archive:G';
-IG.INIT = IG.INIT || [];
-IG.INIT.push(function () {
-  var map = IG.QDIFF = {}, names = { N: 'Novice', I: 'Intermediate', E: 'Experienced', M: 'Master', G: 'Grandmaster', S: 'Special' };
-  IG.QDIFF_STR.split(',').forEach(function (p) { var a = p.split(':'); map[a[0]] = names[a[1]]; });
-  // requirements the data lacks (wiki): Knight's Sword Mining 10, Frozen Door four 70s, While Guthix Sleeps Firemaking 49
-  var fix = { the_knights_sword: { mining: 10 }, the_frozen_door: { agility: 70, hitpoints: 70, ranged: 70, strength: 70 }, while_guthix_sleeps: { firemaking: 49 } };
-  (IG.D.quests || []).forEach(function (q) {
-    var f = fix[q.id]; if (!f) return;
-    q.sk = q.sk || {}; Object.keys(f).forEach(function (k) { if (!q.sk[k]) q.sk[k] = f[k]; });
-  });
-});
-IG.questMini = function (q) { return !(q.qp > 0); };
-// 'free' | 'mem' | 'mini': the three lists of the quest journal
-IG.questGroup = function (q) { return IG.questMini(q) ? 'mini' : q.mem ? 'mem' : 'free'; };
-IG.questDiff = function (q) { return (IG.QDIFF && IG.QDIFF[q.id]) || (q.qp <= 1 ? 'Novice' : q.qp === 2 ? 'Intermediate' : q.qp === 3 ? 'Experienced' : 'Master'); };
-// diary tier colour: 'todo' (red, nothing done), 'prog' (yellow), 'done' (green, all tasks done)
-IG.diaryCol = function (done, total) { return total > 0 && done >= total ? 'done' : done > 0 ? 'prog' : 'todo'; };
-IG.diaryAreaStat = function (s, i) {
-  var d = IG.D.diaries[i], done = 0, total = 0;
-  d.tiers.forEach(function (t, j) { var st = IG.diaryTier(s, i, j); done += st.claimed ? st.total : st.done; total += st.total; });
-  return { done: done, total: total };
-};
-IG.diaryAllStat = function (s) {
-  var done = 0, total = 0;
-  (IG.D.diaries || []).forEach(function (d, i) { var a = IG.diaryAreaStat(s, i); done += a.done; total += a.total; });
-  return { done: done, total: total };
-};
-// the journal sorts without a leading 'The' / 'A'
-IG.questSortName = function (q) { return q.name.replace(/^(The|A) /, ''); };
-// the "cheapest quest" suggestion prefers quests that give quest points over miniquests
-IG.nextQuest = function (s) {
-  if (s.questRun) return null;
-  var rows = IG.questRows(s, 'ready'), r = rows.filter(function (x) { return !IG.questMini(x.q); })[0] || rows[0];
-  return r ? r.q : null;
-};
-
 /* 56_qa.js */
 /* Idlescape Idle: save safety notices. A small bar (not a toast) when the save could not be read at start, or when the
    browser refuses to store it (storage full / blocked), with the way out: More > Data > Export save. */
@@ -7528,238 +6677,6 @@ IG.nextQuest = function (s) {
     } else if (!IG.saveFailed) { var e = document.getElementById('qasave'); if (e) e.remove(); }
   }
   window.addEventListener('load', function () { setTimeout(watch, 3000); setInterval(watch, 5000); });
-})();
-
-/* 56_skillstats.js */
-/* Idlescape Idle: the skills overview as a stats tab. 24 skill tiles in the familiar order and 3 columns (current/real level,
-   boosted green, drained red), a total/combat level strip, an XP sheet per skill, an XP tracker (this session, memory only),
-   level-up banners with what the new level unlocks, and the action list of a skill (locked rows, best methods, XP/h and gp/h).
-   Everything here is view code: nothing is saved, no state is changed. 50_ui.js calls into IG.SkillStats when it exists. */
-IG.SkillStats = (function () {
-  if (typeof document === 'undefined') return {};
-  // the order of the stats tab, read row by row in 3 columns (Sailing is the newest skill and comes last)
-  var ORDER = ['attack', 'hitpoints', 'mining', 'strength', 'agility', 'smithing', 'defence', 'herblore', 'fishing', 'ranged', 'thieving', 'cooking',
-    'prayer', 'crafting', 'firemaking', 'magic', 'fletching', 'woodcutting', 'runecraft', 'slayer', 'farming', 'construction', 'hunter', 'sailing'];
-  var U = function () { return IG.ui; };
-  var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  var nm = function (k) { return IG.SKILL_NO[k] || k; };
-  var order = function () { var o = ORDER.filter(function (k) { return IG.D.skills.indexOf(k) >= 0; }); IG.D.skills.forEach(function (k) { if (o.indexOf(k) < 0) o.push(k); }); return o; };
-  var tot = function (S) { var t = 0; IG.D.skills.forEach(function (k) { t += IG.level(S, k); }); return t; };
-
-  // ---- the level shown "now": boosted or drained by potions; Hitpoints and Prayer show the points you have, as in the original
-  function cur(S, k) {
-    var L = IG.level(S, k);
-    if (k === 'hitpoints') return Math.max(0, Math.floor(S.hp));
-    if (k === 'prayer') return Math.max(0, Math.floor(S.pp || 0));
-    return Math.max(0, L + ((S.boost && S.boost[k]) || 0));
-  }
-  // the skills the running activity trains (a skill action: its skill; a fight: the style's skills)
-  function running(S) {
-    var r = {};
-    if (S.action && IG.ACT[S.action.id]) { var a = IG.ACT[S.action.id]; if (a.skill && IG.SKILL_NO[a.skill]) r[a.skill] = 1; if (a.xpx) r[a.xpx[0]] = 1; }
-    else if (S.combat) {
-      try {
-        var w = IG.weapon(S), st = w.styles[Math.min(S.style || 0, w.styles.length - 1)];
-        if (S.spell) r.magic = 1;
-        else if (st) { (st.xp || []).forEach(function (k) { r[k] = 1; }); if (st.st === 'controlled') { r.attack = r.strength = r.defence = 1; } if (st.st === 'longrange') r.defence = 1; }
-      } catch (e) { r.attack = r.strength = r.defence = 1; }
-      r.hitpoints = 1;
-    }
-    return r;
-  }
-
-  // ---- XP tracker: what each skill gained since the page opened (or since Reset). View only, never saved.
-  var TR = { t0: 0, base: {}, first: {}, last: {}, S: null };
-  function sample() {
-    var S = U() && U().S; if (!S || !S.xp) return;
-    var now = Date.now();
-    if (TR.S !== S) { TR = { t0: now, base: {}, first: {}, last: {}, S: S, prev: {} }; IG.D.skills.forEach(function (k) { TR.base[k] = TR.prev[k] = S.xp[k] || 0; }); return; }
-    IG.D.skills.forEach(function (k) {
-      var x = S.xp[k] || 0;
-      if (x < (TR.prev[k] || 0)) { TR.base[k] = x; delete TR.first[k]; delete TR.last[k]; }   // lowered (import): start over
-      if (x > TR.prev[k]) { if (!TR.first[k]) TR.first[k] = now - 1000; TR.last[k] = now; }
-      TR.prev[k] = x;
-    });
-  }
-  function gained(S, k) { return TR.S === S ? Math.max(0, ((S.xp[k] || 0) - (TR.base[k] || 0)) / 10) : 0; }
-  function perHour(S, k) {
-    var g = gained(S, k), f = TR.first[k]; if (!(g > 0) || !f) return 0;
-    var now = Date.now(), end = now - TR.last[k] < 20000 ? now : TR.last[k];
-    return g / Math.max(30000, end - f) * 3600000;
-  }
-  function reset() { TR.S = null; sample(); }
-  function trackerHtml(S) {
-    var ks = order().filter(function (k) { return gained(S, k) > 0; }).sort(function (a, b) { return gained(S, b) - gained(S, a); });
-    var h = '<div class="card xptrk"><div class="row"><b class="grow">XP tracker <span class="dim small">this session ' + IG.fmtTime(Math.max(0, Date.now() - TR.t0)) + '</span></b>' +
-      (ks.length ? '<button class="chip" data-a="xptrkreset">Reset</button>' : '') + '</div>';
-    if (!ks.length) return h + '<div class="dim small">Nothing gained yet. Start a skill or a fight and the XP you earn shows up here.</div></div>';
-    var sum = 0;
-    ks.forEach(function (k) {
-      var g = gained(S, k), r = perHour(S, k); sum += g;
-      h += '<div class="trk">' + U().sp(k) + '<span class="grow">' + nm(k) + '</span><b class="gold">+' + IG.fmt(Math.round(g)) + '</b><span class="dim small trkh">' + (r ? '~' + IG.fmt(Math.round(r)) + '/h' : '') + '</span></div>';
-    });
-    if (ks.length > 1) h += '<div class="trk sum"><span class="grow">Total</span><b class="gold">+' + IG.fmt(Math.round(sum)) + '</b><span class="dim small trkh"></span></div>';
-    return h + '</div>';
-  }
-
-  // ---- the tiles
-  function tile(S, k, run) {
-    var L = IG.level(S, k), c = cur(S, k), xp = S.xp[k] / 10, lo = IG.xpForLevel(L), hi = IG.xpForLevel(L + 1);
-    var cls = c > L ? ' up' : c < L ? ' down' : '';
-    if (k === 'hitpoints' || k === 'prayer') cls = c < L ? ' down' : '';
-    var p = L >= 99 ? 1 : (xp - lo) / Math.max(1, hi - lo);
-    return '<div class="stile st3' + (run[k] ? ' on' : '') + '" data-xpinfo="' + k + '" role="button" aria-label="' + esc(nm(k)) + ' level ' + L + (run[k] ? ', running now' : '') + '">' + U().sp(k) +
-      '<div class="lvs"><span class="c' + cls + '">' + c + '</span><span class="sep">/</span><span class="b">' + L + '</span></div>' +
-      (run[k] ? '<i class="runb" title="Running now"></i>' : '') +
-      '<div class="tbar"><i style="width:' + Math.max(0, Math.min(100, p * 100)).toFixed(1) + '%"></i></div></div>';
-  }
-  function tiles() {
-    sample();
-    var S = U().S, run = running(S), h = '<div class="stiles st3g">';
-    order().forEach(function (k) { h += tile(S, k, run); });
-    h += '</div><div class="stotal st3t"><span>Total level: <b>' + IG.fmt(tot(S)) + '</b> <span class="dim small">/ ' + IG.fmt(IG.maxTotal()) + '</span></span>' +
-      '<span>Combat level: <b>' + IG.combatLevel(S) + '</b></span></div>';
-    var rn = Object.keys(run).length ? '<div class="dim small stleg"><i class="runb"></i> Running now · green = boosted, red = drained · tap for XP</div>' : '<div class="dim small stleg">Tap a skill for its XP. Green = boosted, red = drained.</div>';
-    return h + rn + trackerHtml(S);
-  }
-
-  // ---- the XP sheet of one skill
-  function sheetHtml(k) {
-    var S = U().S, sp = U().sp, L = IG.level(S, k), i = IG.xpInfo(S, k), c = cur(S, k), maxx = IG.MAX_XP10 / 10;
-    var lo = IG.xpForLevel(L), hi = L < 99 ? IG.xpForLevel(L + 1) : lo, pct = L >= 99 ? 100 : Math.floor((i.xp - lo) / Math.max(1, hi - lo) * 1000) / 10;
-    var full = function (n) { return Math.round(n).toLocaleString('en-US'); };
-    var row = function (a, b) { return '<div class="stat"><span>' + a + '</span><span>' + b + '</span></div>'; };
-    var h = '<h2>' + sp(k, 2) + nm(k) + ' <span class="dim">' + (c !== L ? c + '/' : '') + L + '/99</span></h2><div class="card">' +
-      row('Current XP', full(i.xp)) +
-      (L < 99 ? row('XP to level ' + (L + 1), full(Math.ceil(i.toNext))) + row('Level ' + (L + 1) + ' at', full(i.next) + ' XP') : row('Level 99', 'reached')) +
-      (L < 99 ? row('XP to level 99', full(Math.ceil(i.to99))) : row('XP to 200M', full(Math.max(0, maxx - i.xp)))) +
-      row(L >= 99 ? 'Progress to 200M' : 'Progress to level ' + (L + 1), (L >= 99 ? Math.floor(i.xp / maxx * 1000) / 10 : pct) + '%') +
-      '<div class="bar xp" style="margin-top:4px"><i style="width:' + (L >= 99 ? i.xp / maxx * 100 : pct) + '%"></i></div></div>';
-    if (L < 99) {
-      var un = IG.unlocksFor(k, L, 1)[0];
-      h += un ? '<h3>At level ' + un.lvl + ' you unlock</h3><div class="card unl"><div class="uacts">' + un.acts.slice(0, 8).map(function (a) { return '<span class="uact">' + U().ic(a.icon, true) + esc(a.name) + '</span>'; }).join('') +
-        (un.acts.length > 8 ? '<span class="dim small">+' + (un.acts.length - 8) + ' more</span>' : '') + '</div></div>' :
-        '<div class="dim small">Nothing new to unlock before 99, but every level counts towards your total.</div>';
-    }
-    sample();
-    var g = gained(S, k), r = perHour(S, k);
-    if (g > 0) h += '<div class="card">' + row('Gained this session', '+' + IG.fmt(Math.round(g)) + ' XP') + (r ? row('Rate (about)', IG.fmt(Math.round(r)) + ' XP/h') : '') + '</div>';
-    var acts = IG.D.actions[k] || [];
-    h += '<div class="btns">' + (acts.length || k === 'farming' ? '<button class="btn go" data-go="' + esc(JSON.stringify({ skill: k })) + '">Open ' + nm(k) + '</button>' :
-      '<button class="btn go" data-go="' + esc(JSON.stringify({ tab: 'combat' })) + '">To combat</button>') + '<button class="btn small" data-close="1">Close</button></div>';
-    return h;
-  }
-
-  // ---- level-up banner: the last few level-ups of the last seconds, with what the new level unlocks
-  var RECENT = [];
-  function bannerHtml(k, L) {
-    var now = Date.now(); RECENT = RECENT.filter(function (r) { return now - r.t < 4500 && r.k !== k; }); RECENT.push({ k: k, L: L, t: now });
-    var sp = U().sp, h = '';
-    RECENT.slice(-3).forEach(function (r, i, arr) {
-      var un = '';
-      if (r.L < 99) { var ul = IG.D.actions[r.k] ? (IG.D.actions[r.k] || []).filter(function (a) { return a.lvl === r.L; }) : []; if (ul.length) un = '<div class="small unl1">New: ' + ul.slice(0, 3).map(function (a) { return esc(a.name); }).join(', ') + (ul.length > 3 ? ' +' + (ul.length - 3) : '') + '</div>'; }
-      h += '<div class="lvban">' + sp(r.k) + '<div class="lvtx"><b>Level up! ' + nm(r.k) + ' is now level ' + r.L + '.</b>' + (r.L >= 99 ? '<div class="small unl1">You have reached the top level.</div>' : un) + '</div>' + sp(r.k) + '</div>';
-    });
-    return h;
-  }
-
-  // ---- the head of a skill page
-  function head(k) {
-    var S = U().S, L = IG.level(S, k), c = cur(S, k), xp = S.xp[k] / 10, lo = IG.xpForLevel(L), hi = IG.xpForLevel(L + 1), p = L >= 99 ? 1 : (xp - lo) / Math.max(1, hi - lo);
-    sample();
-    var g = gained(S, k), r = perHour(S, k), pet = IG.D.pets[k];
-    return '<div class="card skhead" data-xpinfo="' + k + '"><div class="row"><b class="grow">' + (c !== L ? '<span class="' + (c > L ? 'green' : 'red') + '">' + c + '</span>/' : '') + L + ' <span class="dim small">level</span></b>' +
-      '<span class="small dim">' + IG.fmt(xp) + ' XP</span></div><div class="bar xp" style="margin:4px 0"><i style="width:' + (p * 100).toFixed(1) + '%"></i></div>' +
-      '<div class="small dim">' + (L < 99 ? Math.floor(p * 100) + '% to level ' + (L + 1) + ' · ' + IG.fmt(Math.ceil(hi - xp)) + ' XP to go' : 'Level 99 reached') + '</div>' +
-      (g > 0 ? '<div class="small">This session <b class="gold">+' + IG.fmt(Math.round(g)) + '</b> XP' + (r ? ' · about ' + IG.fmt(Math.round(r)) + ' XP/h' : '') + '</div>' : '') +
-      (pet ? '<div class="small dim">Pet: ' + esc(pet.name) + ' – ' + (S.pets[k] ? 'found' : 'not yet') + '</div>' : '') + '</div>';
-  }
-
-  // ---- the action list
-  function gpOf(r) {
-    if (!r.ok || !r.outs || !(r.mean > 0)) return null;
-    var val = function (id, n) { return id === IG.COINS ? n : IG.gePrice(id) * n; }, per = 0, any = false;
-    for (var i = 0; i < r.outs.length; i++) {
-      var o = r.outs[i];
-      if (o.loot || o.pick || o.mini || o.clue) return null;
-      (o.items || []).forEach(function (it) { per += o.p * val(it[0], it[1]); any = true; });
-      (o.use || []).forEach(function (u) { per -= o.p * val(u[0], u[1]); });
-    }
-    (r.use || []).forEach(function (u) { per -= val(u[0], u[1]); });
-    return any ? per / (r.mean * 0.6) * 3600 : null;
-  }
-  // why a row is locked: level, other skill, quest or slayer reward; '' when it is open (it may still miss tools or items)
-  function lockWhy(S, a) {
-    var L = IG.level(S, a.skill), b = Math.floor(IG.boostOf ? IG.boostOf(S, a.skill) : 0);
-    var rq = IG.actionReq ? IG.actionReq(S, a) : '';
-    if (a.lvl > L + b) return 'Requires ' + nm(a.skill) + ' level ' + a.lvl + (rq ? ' and ' + rq.replace(/^Needs /, '').replace(/^quest /, 'the quest ') : '');
-    if (rq) return 'Requires ' + rq.replace(/^Needs /, '').replace(/^quest /, 'the quest ').replace(/^([A-Z][a-z]+) (\d+)$/, '$1 level $2');
-    if (a.gate && !(S.slUnl || {})[a.gate]) return 'Requires the slayer reward ' + (a.gateName || '');
-    return '';
-  }
-  // ctx: {k, L, acts, shown, h: {ic, needHtml, secs}, unlocks}
-  function list(ctx) {
-    var S = U().S, H = ctx.h, ic = H.ic, L = ctx.L, run = S.action && S.action.id;
-    var xphOf = function (r) { return r.ok && r.mean > 0 ? r.xpPerAttempt / 10 / (r.mean * 0.6) * 3600 : 0; };
-    var best = null, bestX = 0, bestG = null, bestGv = 0, info = {};
-    ctx.acts.forEach(function (a) {
-      var r = IG.rates(S, a), lw = lockWhy(S, a), x = xphOf(r), g = gpOf(r);
-      info[a.id] = { r: r, lw: lw, x: x, g: g };
-      if (lw) return;
-      if (x > bestX) { bestX = x; best = a; }
-      if (g !== null && g > bestGv) { bestGv = g; bestG = a; }
-    });
-    var h = ctx.unlocks || '';
-    if (best) h += '<div class="card bestcard"><div class="row">' + ic(best.icon) + '<div class="grow"><b>Best XP/h right now</b><div class="dim small">' + esc(best.name) + ' · about ' + IG.fmt(Math.round(bestX)) + ' XP/h' +
-      (info[best.id].g !== null ? ' · ' + IG.fmt(Math.round(info[best.id].g)) + ' gp/h' : '') + '</div></div>' +
-      '<button class="btn go" data-start="' + esc(best.id) + '">' + (run === best.id ? 'Running' : 'Train') + '</button></div></div>';
-    if (bestG && (!best || bestG.id !== best.id)) h += '<div class="card"><div class="row">' + ic(bestG.icon) + '<div class="grow"><b>Best gp/h right now</b><div class="dim small">' + esc(bestG.name) + ' · about ' + IG.fmt(Math.round(bestGv)) + ' gp/h · ' + IG.fmt(Math.round(info[bestG.id].x)) + ' XP/h</div></div>' +
-      '<button class="btn" data-start="' + esc(bestG.id) + '">' + (run === bestG.id ? 'Running' : 'Train') + '</button></div></div>';
-    h += '<div class="list sklist">';
-    var section = '';
-    ctx.shown.slice(0, 250).forEach(function (a) {
-      var f = info[a.id], r = f.r, locked = !!f.lw, sec = locked ? 'Locked' : 'Available now';
-      if (sec !== section) { section = sec; if (locked || section) h += '<div class="seclbl">' + sec + '</div>'; }
-      var cu = run === a.id, p = r.ok ? r.outs.reduce(function (t, o) { return t + (o.items && o.items.length || o.loot || o.mark || o.xp ? o.p : 0); }, 0) : 0;
-      var tags = (cu ? ' <span class="tag on">Running</span>' : '') + (best && best.id === a.id ? ' <span class="tag best">Best XP/h</span>' : '') + (bestG && bestG.id === a.id ? ' <span class="tag gp">Best gp/h</span>' : '');
-      var sub;
-      if (locked) sub = '<span class="lockw">&#128274; ' + esc(f.lw) + '</span> · ' + (a.xp / 10) + ' XP';
-      else sub = 'Level ' + a.lvl + ' · ' + (a.xp / 10) + ' XP · ' + H.secs(r.ok ? r.ticks : a.ticks) + (r.ok && a.chance ? ' · ' + Math.round(p * 100) + '%' : '');
-      var rate = !locked && r.ok && (f.x || f.g !== null) ? '<div class="rate">' + (f.x ? '<b>' + IG.fmt(Math.round(f.x)) + '</b> XP/h' : '') + (f.g !== null ? (f.x ? ' · ' : '') + '<b class="' + (f.g < 0 ? 'red' : 'gold') + '">' + IG.fmt(Math.round(f.g)) + '</b> gp/h' : '') + '</div>' : '';
-      var miss = !locked && !r.ok ? '<div class="small miss">&#9888; ' + esc(r.why) + '</div>' : '';
-      h += '<div class="it' + (locked ? ' no locked' : r.ok ? '' : ' no blocked') + (cu ? ' cur' : '') + (best && best.id === a.id && !cu ? ' bestrow' : '') + '" data-act="' + esc(a.id) + '">' + ic(a.icon) +
-        '<div class="grow"><div class="nmrow">' + esc(a.name) + tags + '</div><div class="dim small">' + sub + '</div>' + rate + miss + (locked ? '' : H.needHtml(a, r)) + '</div>' +
-        '<button class="star' + (IG.isFav(S, a.id) ? ' on' : '') + '" data-a="fav" data-fid="' + esc(a.id) + '" title="Favourite" aria-label="Favourite">' + (IG.isFav(S, a.id) ? '\u2605' : '\u2606') + '</button>' +
-        (r.ok && !locked ? '<button class="btn small go rowgo" data-start="' + esc(a.id) + '">' + (cu ? 'On' : 'Start') + '</button>' : '') + '</div>';
-    });
-    if (ctx.shown.length > 250) h += '<div class="dim">… ' + (ctx.shown.length - 250) + ' more: search to find them</div>';
-    return h + '</div>';
-  }
-
-  document.addEventListener('click', function (e) {
-    var t = e.target.closest && e.target.closest('[data-a="xptrkreset"]'); if (t) { reset(); if (U() && U().refresh) U().refresh(); e.stopImmediatePropagation(); }
-  }, true);
-  setInterval(sample, 1000);
-  return { ORDER: ORDER, order: order, tiles: tiles, sheetHtml: sheetHtml, bannerHtml: bannerHtml, head: head, list: list, sample: sample, gained: function (S, k) { return gained(S, k); }, cur: cur, lockWhy: lockWhy, gpOf: gpOf, running: running };
-})();
-
-/* 56_theme.js */
-/* Visual theme: Classic (default; stone / leather panels, bevelled pixel borders, shadowed text, orbs) or Modern (the plain dark look of the earlier rounds).
-   Stored as the optional setting modernTheme (missing = Classic), so old saves need no migration. All styling is CSS under html.classic (end of style.css). */
-IG.Theme = (function () {
-  function classic(st) {
-    if (!st) { var S = IG.ui && IG.ui.S; st = S && S.settings; }
-    return !(st && st.modernTheme);
-  }
-  function apply(st) {
-    if (typeof document === 'undefined') return;
-    var on = classic(st), r = document.documentElement;
-    if (r.classList.contains('classic') !== on) {
-      r.classList.toggle('classic', on);
-      var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', on ? '#2a2318' : '#2b2117');
-    }
-  }
-  return { classic: classic, apply: apply };
 })();
 
 </script>
