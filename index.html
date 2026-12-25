@@ -289,6 +289,8 @@ body.livebig #view{display:none}
 #live.big{flex:1 1 auto;flex-direction:column;overflow:auto;align-content:flex-start}
 #live.big .livewin{flex:0 0 auto;max-width:none;width:100%}
 #live.big .liveside{flex:0 0 auto}
+.goalchip{margin:4px 0;padding:5px 8px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);cursor:pointer}.goalchip .bar{margin-top:3px}
+#live .goalchip{margin:0}
 
 </style>
 </head>
@@ -4452,7 +4454,7 @@ IG.suggest = function (s) {
     }
     if (k === 'skill') {
       var cur = IG.ACT[S.action.id], bo = $('livebest'), b = bestOfSkill(cur), bh = b ? '<button class="chip" data-start="' + esc(b.a.id) + '">Best: ' + esc(b.a.name) + ' · ' + IG.fmt(Math.round(b.x)) + ' XP/h</button>' : '';
-      if (bo && bo.getAttribute('data-h') !== bh) { bo.innerHTML = bh; bo.setAttribute('data-h', bh); }
+      bh += goalChip(); if (bo && bo.getAttribute('data-h') !== bh) { bo.innerHTML = bh; bo.setAttribute('data-h', bh); }
     }
     if (k === 'idle') { var ir = $('idleredo'), li = IG.lastInfo && IG.lastInfo(S), rh = li ? '<button class="chip" data-a="repeat">Do again: ' + esc(li.name) + '</button>' : ''; if (ir && ir.getAttribute('data-h') !== rh) { ir.innerHTML = rh; ir.setAttribute('data-h', rh); } }
     if (k === 'fight') { var fx = $('livefx'), mm = IG.MON[S.combat.mon], h = '<div><b>' + esc(mm.name) + '</b> <span class="dim">' + (S.combat.resp > 0 ? 'next one soon' : 'HP ' + S.combat.mhp + '/' + mm.hp) + '</span></div>' + fightXpHtml(); if (fx && fx.getAttribute('data-h') !== h) { fx.innerHTML = h; fx.setAttribute('data-h', h); } }
@@ -4638,8 +4640,44 @@ IG.suggest = function (s) {
     });
     return h + '</div><div class="btns"><button class="btn small" data-tab="combat">All monsters</button></div>';
   }
+  // ---- goal: "99 Cooking" kept in settings.goal = {k: skill, l: level}; shown in the window and on Skills
+  function goalInfo() {
+    var g = S.settings.goal; if (!g || !IG.D.skills.indexOf || IG.D.skills.indexOf(g.k) < 0) return null;
+    var L = IG.level(S, g.k); if (L >= g.l) { S.settings.goal = null; return null; }
+    var lo = IG.xpForLevel(Math.max(1, L)), xp = S.xp[g.k] / 10, tot = IG.xpForLevel(g.l), left = Math.max(0, tot - xp), eta = '';
+    var a = S.action && IG.ACT[S.action.id];
+    if (a && a.skill === g.k) { var r = IG.rates(S, a); if (r.ok && r.mean > 0 && r.xpPerAttempt > 0) eta = ' · ' + IG.fmtTime(left / (r.xpPerAttempt / 10 / (r.mean * 0.6) * 3600) * 3600000) + ' left'; }
+    return { k: g.k, l: g.l, L: L, left: left, f: Math.max(0, Math.min(1, xp / tot)), eta: eta };
+  }
+  function goalChip() {
+    var g = goalInfo(); if (!g) return '';
+    return '<div class="goalchip" data-skill="' + g.k + '"><div class="small"><b>Goal:</b> ' + esc(skName(g.k)) + ' ' + g.L + ' → ' + g.l + '<span class="dim">' + g.eta + '</span></div>' + bar(g.f, 'xp') + '</div>';
+  }
+  function statsView() {
+    var st = S.stats || {}, lg = S.log || {}, kills = 0, tx = 0, best = null, bxp = -1;
+    Object.keys(lg.kills || {}).forEach(function (m) { kills += lg.kills[m]; });
+    IG.D.skills.forEach(function (k) { var x = S.xp[k] || 0; tx += x; if (x > bxp) { bxp = x; best = k; } });
+    var acts = 0; Object.keys(lg.acts || {}).forEach(function (a) { acts += lg.acts[a]; });
+    var row = function (a, b) { return '<div class="stat"><span>' + a + '</span><span>' + b + '</span></div>'; };
+    var rare = st.rareId && IG.item(st.rareId) ? ic(st.rareId, true) + ' ' + esc(IG.itemName(st.rareId)) : '–';
+    return '<div class="card">' + row('Time played', IG.fmtTime((st.ticks || 0) * 600)) + row('Of it offline', IG.fmtTime((st.offline || 0) * 600)) +
+      row('Total level', totalLevel() + ' / ' + IG.D.skills.length * 99) + row('Combat level', IG.combatLevel(S)) + row('Total XP', IG.fmt(Math.round(tx / 10))) +
+      row('Most trained', best ? esc(skName(best)) + ' ' + IG.level(S, best) : '–') + row('Kills', IG.fmt(kills)) + row('Actions done', IG.fmt(acts)) +
+      row('Best hit', IG.fmt(st.bestHit || 0)) + row('Deaths', IG.fmt(st.deaths || 0)) + row('Food eaten', IG.fmt(st.eaten || 0)) +
+      row('Coins earned', IG.fmt(st.gpEarned || 0)) + row('Rarest find', rare) + '</div>';
+  }
+  var WL = null;
+  function wakeSync() {
+    try {
+      if (!navigator.wakeLock) return;
+      if (S.settings.keepAwake && !document.hidden && !WL) navigator.wakeLock.request('screen').then(function (l) { WL = l; l.addEventListener('release', function () { WL = null; }); }).catch(function () {});
+      else if (!S.settings.keepAwake && WL) { WL.release(); WL = null; }
+    } catch (e) {}
+  }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) setTimeout(wakeSync, 300); });
+
   function skillsView() {
-    var h = backupCard() + guideHtml() + '<h2>' + sp('total') + 'Skills <span class="dim">total ' + totalLevel() + ' · combat ' + IG.combatLevel(S) + '</span></h2>' + (S.settings.skillGrid !== 0 ? skillTiles() : '') + sceneHtml(null) + whatNowCard() + '<div class="grid' + (S.settings.skillGrid !== 0 ? ' hide' : '') + '">';
+    var h = backupCard() + goalChip() + guideHtml() + '<h2>' + sp('total') + 'Skills <span class="dim">total ' + totalLevel() + ' · combat ' + IG.combatLevel(S) + '</span></h2>' + (S.settings.skillGrid !== 0 ? skillTiles() : '') + sceneHtml(null) + whatNowCard() + '<div class="grid' + (S.settings.skillGrid !== 0 ? ' hide' : '') + '">';
     IG.D.skills.forEach(function (k) {
       var L = IG.level(S, k), xp = S.xp[k] / 10, lo = IG.xpForLevel(L), hi = IG.xpForLevel(L + 1);
       var on = S.action && IG.ACT[S.action.id].skill === k;
@@ -4830,7 +4868,8 @@ IG.suggest = function (s) {
       h += '<div class="stat"><span>' + ic(u[0], true) + ' ' + esc(IG.itemName(u[0])) + '</span><span class="' + (ok ? 'green' : 'red') + '">' + IG.fmt(have) + ' / ' + IG.fmt(n) + '</span></div>';
     });
     if (miss) h += '<div class="dim small">Red lines: you need more of these first.</div>';
-    return h + '</div>';
+    var gs = S.settings.goal && S.settings.goal.k === a.skill && S.settings.goal.l === tgt;
+    return h + '<div class="btns"><button class="chip ' + (gs ? 'on' : '') + '" data-a="setgoal" data-fv="' + tgt + '" data-fn="' + esc(a.id) + '">' + (gs ? 'Goal set (tap to clear)' : 'Set as goal: ' + esc(skName(a.skill)) + ' ' + tgt) + '</button></div></div>';
   }
   function actSheet(id) {
     var a = IG.ACT[id], r = IG.rates(S, a);
@@ -5776,6 +5815,7 @@ IG.suggest = function (s) {
     };
     var on = function (k, dflt) { return dflt ? S.settings[k] !== 0 : !!S.settings[k]; };
     var tog = function (k, label, dflt) { return '<button class="chip ' + (on(k, dflt) ? 'on' : '') + '" data-set="' + k + '">' + label + ': ' + (on(k, dflt) ? 'on' : 'off') + '</button>'; };
+    h += sec('stats', 'Statistics', 'time, kills, records', statsView());
     h += sec('offline', 'Offline', 'up to ' + IG.offlineCapHours(S) + ' h',
       '<div class="dim small">Progress is worked out while the app is closed. Upgrades raise the limit (max 24 h).</div>' +
       '<div class="row"><span class="grow">Limit (hours)</span><input type="number" id="offh" min="1" max="24" value="' + (S.settings.offlineHours || 24) + '" style="width:90px"></div>');
@@ -5784,7 +5824,7 @@ IG.suggest = function (s) {
     var tsz = IG.TEXT_SIZES[S.settings.textSize] ? S.settings.textSize : 'normal';
     h += sec('display', 'Display', IG.TEXT_SIZES[tsz].n + ' text',
       '<div class="chips seg">' + Object.keys(IG.TEXT_SIZES).map(function (k) { return '<button class="chip ' + (k === tsz ? 'on' : '') + '" data-tsz="' + k + '">' + IG.TEXT_SIZES[k].n + '</button>'; }).join('') + '</div>' +
-      '<div class="btns">' + tog('cbSafe', 'Colour-blind safe log (○ ◐ ●)', 0) + tog('skillGrid', 'Skills as tiles', 1) + tog('noMotion', 'Reduce motion', 0) + (navigator.vibrate ? tog('vibrate', 'Vibrate on level-up / new log item', 0) : '') + '</div>');
+      '<div class="btns">' + tog('cbSafe', 'Colour-blind safe log (○ ◐ ●)', 0) + tog('skillGrid', 'Skills as tiles', 1) + tog('noMotion', 'Reduce motion', 0) + (navigator.wakeLock ? tog('keepAwake', 'Keep screen on', 0) : '') + (navigator.vibrate ? tog('vibrate', 'Vibrate on level-up / new log item', 0) : '') + '</div>');
     var C = IG.CLOUD, cs = C.state === 'on' ? '<span class="green">Synced with your account</span> (private to you; the newest save wins)' + (C.okAt ? ' · last upload ' + IG.fmtTime(Date.now() - C.okAt) + ' ago' : '') + (C.msg ? ' · <span class="red">' + esc(C.msg) + '</span>' : '') :
       C.state === 'wait' ? 'Connecting to your account…' : 'On this device only' + (C.msg ? ' <span class="dim">(' + esc(C.msg) + ')</span>' : '');
     h += sec('cloud', 'Cloud save', C.state === 'on' ? 'synced' : 'this device',
@@ -5855,7 +5895,7 @@ IG.suggest = function (s) {
     liveRender();
     var big = !!VIEW.big && !$('live').classList.contains('hidden'); $('live').classList.toggle('big', big); document.body.classList.toggle('livebig', big);
     $('tabs').innerHTML = tabsHtml();
-    applyDisplay();
+    applyDisplay(); wakeSync();
     if (!S.settings.noMotion) IG.Scene.attach();
     if (IG.Polish) IG.Polish.paint(S);
     location.hash = VIEW.tab + (VIEW.skill ? '/' + VIEW.skill : '');
@@ -6007,6 +6047,7 @@ IG.suggest = function (s) {
       else if (d.a === 'autopray') S.settings.autoPray = S.settings.autoPray ? 0 : 1;
       else if (d.a === 'goto') { VIEW.big = false; if (S.combat) { VIEW.tab = 'combat'; VIEW.cs = 'mon'; } else if (S.action) { VIEW.tab = 'skills'; VIEW.skill = IG.ACT[S.action.id].skill; VIEW.q = ''; VIEW.toCur = 1; } else { VIEW.tab = 'skills'; VIEW.skill = null; } closeSheet(); }
       else if (d.a === 'trainfight') { var ti = trainStyleFor(d.fn); if (ti >= 0) { S.style = ti; S.spell = null; } msg = IG.startFight(S, +d.fv) ? 'Training ' + skName(d.fn) : 'Cannot fight (Slayer level?)'; VIEW.tab = 'combat'; VIEW.cs = 'mon'; }
+      else if (d.a === 'setgoal') { var ga = IG.ACT[d.fn], gs2 = S.settings.goal; S.settings.goal = gs2 && gs2.k === ga.skill && gs2.l === +d.fv ? null : { k: ga.skill, l: +d.fv }; actSheet(d.fn); render(); return; }
       else if (d.a === 'plantgt') { VIEW.plan = +d.fv; actSheet(d.fn); return; }
       else if (d.a === 'lmiss') { VIEW.lmiss = !VIEW.lmiss; VIEW.lp = 0; }
       else if (d.a === 'export') {
