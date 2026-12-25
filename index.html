@@ -5194,6 +5194,7 @@ IG.suggest = function (s) {
     acts.forEach(function (a) { if (a.lvl > L) return; var x = xphOf(IG.rates(S, a)); if (x > bestX) { bestX = x; best = a; } });
     if (best) h += '<div class="card bestcard"><div class="row">' + ic(best.icon) + '<div class="grow"><b>Best XP/h now</b><div class="dim small">' + esc(best.name) + ' · about ' + IG.fmt(bestX) + ' XP/h</div></div>' +
       '<button class="btn go" data-start="' + esc(best.id) + '">' + (S.action && S.action.id === best.id ? 'Running' : 'Train') + '</button></div></div>';
+    h += '<div class="btns"><button class="chip ' + (S.settings.autoBest ? 'on' : '') + '" data-set="autoBest">Auto-best on level up: ' + (S.settings.autoBest ? 'on – switches to the best XP/h method' : 'off') + '</button></div>';
     h += '<div class="list">';
     shown.slice(0, 250).forEach(function (a) {
       var r = IG.rates(S, a), cur = S.action && S.action.id === a.id, x = xphOf(r);
