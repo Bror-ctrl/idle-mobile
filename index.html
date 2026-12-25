@@ -271,11 +271,25 @@ h2 .btn.now{font:bold 12px system-ui,sans-serif}
 .goalbar .chip.goal{min-height:44px;font-weight:700}
 .stylebar.small .chip{min-height:34px;font-size:12px;padding:4px 10px}
 
+/* the activity window: pinned under the top bar on every tab */
+#live{flex:0 0 auto;display:flex;gap:6px;align-items:stretch;padding:6px 8px;background:var(--panel);border-bottom:2px solid var(--line)}
+#live.hidden{display:none}
+#live .livewin{flex:0 0 48%;max-width:210px;cursor:pointer}
+#live .scene{margin:0}
+#live .sess{flex:1 1 auto;margin:0;min-height:0;flex-wrap:wrap;align-content:center;gap:4px 6px;padding:4px 6px;display:flex;overflow:hidden}
+#live .sess .btn{padding:3px 8px;min-height:30px}
+#live #livefx{display:block;font-size:12px}
+
+#live .liveside{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:4px}
+#live .liveside .sess{flex:1 1 auto}
+#livebest .chip{width:100%;min-height:34px;font-size:12px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
 </style>
 </head>
 <body>
 <div id="app">
   <header id="top"></header>
+  <section id="live" class="hidden"></section>
   <main id="view"><div class="loading splash"><div class="splash-t">Idlescape: Idle Mobile</div><div class="splash-b"><i id="loadbar"></i></div><div id="loadmsg">starting ...</div><div class="dim small">First start decodes the pictures, this takes a few seconds.</div></div></main>
   <div id="chat"></div>
   <nav id="tabs"></nav>
@@ -4405,11 +4419,36 @@ IG.suggest = function (s) {
   var SPW = 0;
   // the pixel scene of the running skill or fight (52_scene.js puts its canvas in here after each render)
   var SCENE_KINDS = { gather: 1, make: 1, thieve: 1, lap: 1, alch: 1 };
-  function sceneHtml(k) {
-    if (k === 'fight') return S.combat ? '<div id="scene" class="scene" data-mode="fight"></div>' : '';
+  // the activity window lives in #live under the top bar, on every tab (see liveRender)
+  function sceneHtml() { return ''; }
+  // the action of the running skill with the most XP per hour that you can do right now (null when none better)
+  function bestOfSkill(a) {
+    var L = IG.level(S, a.skill), best = null, bx = 0;
+    (IG.D.actions[a.skill] || []).forEach(function (b) {
+      if (b.lvl > L || IG.actionReq(S, b) || b.kind === 'mini') return;
+      var r = IG.rates(S, b); if (!r.ok || !(r.mean > 0)) return;
+      var x = r.xpPerAttempt / 10 / (r.mean * 0.6) * 3600; if (x > bx) { bx = x; best = b; }
+    });
+    return best && best.id !== a.id ? { a: best, x: bx } : null;
+  }
+  function liveKey() {
+    if (S.combat) return 'fight';
     var a = S.action && IG.ACT[S.action.id];
-    if (!a || !SCENE_KINDS[a.kind] || (k && a.skill !== k)) return '';
-    return '<div id="scene" class="scene" data-mode="skill"></div><div id="sess" class="sess"></div>';
+    return a && SCENE_KINDS[a.kind] ? 'skill' : '';
+  }
+  function liveRender() {
+    var el = $('live'), k = liveKey(), was = el.getAttribute('data-k') || '';
+    if (!k || S.settings.liveOff) { if (was) { el.innerHTML = ''; el.setAttribute('data-k', ''); } el.classList.add('hidden'); return; }
+    el.classList.remove('hidden');
+    if (was !== k) {
+      el.innerHTML = '<div class="livewin" data-a="goto"><div id="scene" class="scene" data-mode="' + (k === 'fight' ? 'fight' : 'skill') + '"></div></div>' + (k === 'skill' ? '<div class="liveside"><div id="sess" class="sess"></div><div id="livebest"></div></div>' : '<div id="livefx" class="sess"></div>');
+      el.setAttribute('data-k', k);
+    }
+    if (k === 'skill') {
+      var cur = IG.ACT[S.action.id], bo = $('livebest'), b = bestOfSkill(cur), bh = b ? '<button class="chip" data-start="' + esc(b.a.id) + '">Best: ' + esc(b.a.name) + ' · ' + IG.fmt(Math.round(b.x)) + ' XP/h</button>' : '';
+      if (bo && bo.getAttribute('data-h') !== bh) { bo.innerHTML = bh; bo.setAttribute('data-h', bh); }
+    }
+    if (k === 'fight') { var fx = $('livefx'), mm = IG.MON[S.combat.mon], h = '<div><b>' + esc(mm.name) + '</b> <span class="dim">' + (S.combat.resp > 0 ? 'next one soon' : 'HP ' + S.combat.mhp + '/' + mm.hp) + '</span></div>' + fightXpHtml(); if (fx && fx.getAttribute('data-h') !== h) { fx.innerHTML = h; fx.setAttribute('data-h', h); } }
   }
   function bar(p, cls) { return '<div class="bar ' + (cls || '') + '"><i style="width:' + Math.max(0, Math.min(100, p * 100)).toFixed(1) + '%"></i></div>'; }
   function toast(t) { var el = $('toast'); el.classList.remove('lvl'); el.textContent = t; el.classList.remove('hidden'); clearTimeout(toast.h); toast.h = setTimeout(function () { el.classList.add('hidden'); }, 2600); }
@@ -4442,7 +4481,7 @@ IG.suggest = function (s) {
     } else if (S.action) {
       var a = IG.ACT[S.action.id];
       name = a.name; icon = sp(a.skill); p = S.need ? Math.max(0, S.prog) / S.need : 0;
-      sub = skName(a.skill) + ' ' + IG.level(S, a.skill) + (S.action.until ? ' → ' + S.action.until : '') + ' · ' + etaText(a);
+      sub = skName(a.skill) + ' ' + IG.level(S, a.skill) + (S.action.until ? ' → ' + S.action.until : '');
       if (a.kind === 'mini') { icon = ic(a.icon, true); sub = ({ raid: 'Raid', diary: 'Diary' }[(IG.D.minis[a.mini] || {}).group] || 'Minigame') + ' · KC ' + IG.fmt(IG.mgState(S, a.mini).kc) + ' · ' + secs(Math.max(0, (S.need || 0) - (S.prog || 0))) + ' left of the round'; }
       if (a.kind === 'clue') { icon = ic(a.icon, true); sub = 'Clue trail · ' + secs(Math.max(0, (S.need || 0) - (S.prog || 0))) + ' left · ' + IG.fmt(S.clues[a.tier] || 0) + ' caskets'; }
     }
@@ -5750,7 +5789,8 @@ IG.suggest = function (s) {
     if (ev.eaten || ev.doses) h += '<div class="dim small">' + (ev.eaten ? 'Ate ' + IG.fmt(ev.eaten) + ' food. ' : '') + (ev.doses ? 'Drank ' + IG.fmt(ev.doses) + ' doses.' : '') + '</div>';
     A.stops.forEach(function (m) { h += '<div class="red small">' + esc(m) + '</div>'; });
     if (ev.stop && !A.stops.length) h += '<div class="red small">' + esc(IG.plainStop(ev.stop)) + '</div>';
-    sheet(h + '<div class="btns awaybtn"><button class="btn go" data-close="1">Continue</button></div></div>');
+    var li = !S.action && !S.combat ? IG.lastInfo(S) : null;
+    sheet(h + '<div class="btns awaybtn">' + (li ? '<button class="btn go" data-a="repeat">Do it again: ' + esc(li.name) + '</button><button class="btn" data-close="1">Close</button>' : '<button class="btn go" data-close="1">Continue</button>') + '</div></div>');
   }
 
   // ---------------------------------------------------------------- render
@@ -5769,6 +5809,7 @@ IG.suggest = function (s) {
     if (focus && $(focus)) { $(focus).focus(); try { $(focus).setSelectionRange(pos, pos); } catch (e) {} }
     if (S.qdone && S.qdone.length && $('sheet').classList.contains('hidden')) { var qr = IG.popQuestReward(S); if (qr) { VIEW.dsheet = undefined; questRewardSheet(qr); } }
     $('top').innerHTML = topHtml();
+    liveRender();
     $('tabs').innerHTML = tabsHtml();
     applyDisplay();
     if (!S.settings.noMotion) IG.Scene.attach();
@@ -5901,7 +5942,7 @@ IG.suggest = function (s) {
       if (d.a === 'stop') IG.stop(S);
       else if (d.a === 'fav') { msg = IG.favToggle(S, d.fid) ? 'Added to favourites' : 'Removed from favourites'; }
       else if (d.a === 'favs') VIEW.favOnly = !VIEW.favOnly;
-      else if (d.a === 'repeat') { var was5 = IG.lastInfo(S); msg = IG.repeatLast(S) || 'Repeating: ' + (was5 ? was5.name : ''); }
+      else if (d.a === 'repeat') { closeSheet(); var was5 = IG.lastInfo(S); msg = IG.repeatLast(S) || 'Repeating: ' + (was5 ? was5.name : ''); }
       else if (d.a === 'goget') { msg = IG.goGet(S); closeSheet(); }
       else if (d.a === 'fleeat') { S.settings.fleeAt = +d.fv; msg = 'Retreat at ' + d.fv + '% HP'; }
       else if (d.a === 'qmove') IG.queueMove(S, +d.fid, +d.fv);
@@ -6388,6 +6429,30 @@ IG.Scene = (function () {
     var it = IG.item(id), A = IG.D.atlas; if (!it || it.c === undefined || !ICON.complete) return;
     g.globalAlpha = alpha; g.drawImage(ICON, (it.c % A.cols) * A.w, Math.floor(it.c / A.cols) * A.h, A.w, A.h, Math.round(x - A.w / 2), Math.round(y - A.h / 2), A.w, A.h); g.globalAlpha = 1;
   }
+  // a furnace seen from the front: stone body, arched mouth with a flickering fire inside, chimney, glow on the ground
+  function drawFurnace(g, ox, now) {
+    var gy = GROUND, x0 = Math.round(ox - 22), cxm = Math.round(ox), r, c, yy, i;
+    g.fillStyle = '#5a564f'; g.fillRect(x0 + 28, gy - 60, 10, 18); g.fillStyle = '#46423c'; g.fillRect(x0 + 28, gy - 60, 10, 2); g.fillStyle = '#6e6a63'; g.fillRect(x0 + 26, gy - 62, 14, 3);
+    g.fillStyle = '#78746c'; g.fillRect(x0, gy - 44, 44, 44);
+    g.fillStyle = '#57534c';
+    for (r = 0; r < 8; r++) { g.fillRect(x0, gy - 44 + r * 6 + 5, 44, 1); for (c = (r % 2 ? 0 : 5); c < 44; c += 10) g.fillRect(x0 + c, gy - 44 + r * 6, 1, 5); }
+    g.fillStyle = '#8f8b82'; g.fillRect(x0 - 2, gy - 47, 48, 4); g.fillStyle = '#4a4640'; g.fillRect(x0 - 2, gy - 2, 48, 2);
+    var aw = 12, ah = 27, top = gy - 2 - ah, hw;
+    g.fillStyle = '#403c36';   // stone rim around the mouth
+    for (yy = -2; yy < ah; yy++) { hw = yy < aw ? Math.floor(Math.sqrt(Math.max(0, (aw + 2) * (aw + 2) - (aw - yy) * (aw - yy)))) : aw + 2; g.fillRect(cxm - hw, top + yy, hw * 2, 1); }
+    g.fillStyle = '#12080a';   // the dark inside
+    for (yy = 0; yy < ah; yy++) { hw = yy < aw ? Math.floor(Math.sqrt(Math.max(0, aw * aw - (aw - yy) * (aw - yy)))) : aw; g.fillRect(cxm - hw, top + yy, hw * 2, 1); }
+    g.fillStyle = '#a02a0c'; g.fillRect(cxm - 11, gy - 5, 22, 3);   // coals
+    for (i = 0; i < 6; i++) {
+      var fx = cxm - 11 + i * 4, fh = 9 + Math.round((Math.sin(now / 110 + i * 1.9) + 1) * 5 + (Math.sin(now / 53 + i * 3.1) + 1) * 1.5);
+      g.fillStyle = '#e8601a'; g.fillRect(fx, gy - 5 - fh, 4, fh);
+      g.fillStyle = '#ffa52a'; g.fillRect(fx + 1, gy - 5 - Math.round(fh * .7), 2, Math.round(fh * .7));
+      g.fillStyle = '#fff0a0'; g.fillRect(fx + 1, gy - 5 - Math.round(fh * .35), 2, Math.round(fh * .35));
+    }
+    g.globalAlpha = .16 + .06 * Math.sin(now / 90); g.fillStyle = '#ff9a30'; g.fillRect(x0 - 6, gy, 56, 3); g.globalAlpha = 1;
+    g.fillStyle = '#ffd070';
+    for (i = 0; i < 3; i++) { var sy = gy - 18 - ((now / 22 + i * 41) % 36); g.fillRect(cxm - 7 + i * 7 + Math.round(Math.sin(now / 200 + i * 2)), Math.round(sy), 1, 1); }
+  }
   var SPX = 70, SOX = 140;
   function drawSkill(now) {
     var S = IG.ui.S, act = S.action && IG.ACT[S.action.id]; if (!act) return;
@@ -6404,7 +6469,8 @@ IG.Scene = (function () {
     // the object (or NPC / fishing spot / boat) on the right
     // objects stand right in front of the player (a tree's crown may reach over him; he is drawn after it)
     var ox = SOX;
-    if (ob) { var r = dec(ob.f)[0]; if (r) { ox = SPX + 14 + Math.min(r.w / 2, 18); g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(Math.round(ox - r.w / 3), GROUND - 1, Math.round(r.w / 1.5), 3); blit(g, r, ox, GROUND); } }
+    if (sc.obj === 'furnace') { ox = SPX + 40; drawFurnace(g, ox, now); }
+    else if (ob) { var r = dec(ob.f)[0]; if (r) { ox = SPX + 14 + Math.min(r.w / 2, 18); g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(Math.round(ox - r.w / 3), GROUND - 1, Math.round(r.w / 1.5), 3); blit(g, r, ox, GROUND); } }
     if (sc.npc != null) { var sh = shapeOf(sc.npc); ox = SPX + 24; if (sh) blit(g, monFrames(sh)[0], ox, GROUND - (Math.floor(now / 760) % 2)); }
     if (sc.walk) { g.fillStyle = '#5e4024'; g.fillRect(20, GROUND - 7, 120, 4); g.fillStyle = '#7a5630'; g.fillRect(20, GROUND - 7, 120, 1); g.fillStyle = '#3e2a16'; g.fillRect(28, GROUND - 3, 3, 4); g.fillRect(130, GROUND - 3, 3, 4); }
     if (sc.spot) { var ph = (now / 600) % 1; g.strokeStyle = 'rgba(230,245,255,' + (1 - ph).toFixed(2) + ')'; g.lineWidth = 1; g.beginPath(); g.ellipse(SOX + 6, GROUND - 2, 4 + ph * 10, 1 + ph * 3, 0, 0, Math.PI * 2); g.stroke();
@@ -6414,7 +6480,7 @@ IG.Scene = (function () {
     // the player's clip, looped
     var cl = sk.clips[sc.clip]; if (cl) {
       var fr = dec(cl.f), per = Math.max(900, Math.min(3000, cl.n || 1200)), i = Math.floor(((now - st.t0) % per) / per * fr.length);
-      var x = SPX + (sc.walk ? ((now - st.t0) / 40) % 60 - 30 : 0), y = GROUND - (sc.boat ? 6 : sc.walk ? 7 : 0);
+      var x = SPX + (sc.spot ? 34 : 0) + (sc.walk ? ((now - st.t0) / 40) % 60 - 30 : 0), y = GROUND - (sc.boat ? 6 : sc.walk ? 7 : 0);
       g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(Math.round(x) - 9, y - 1, 18, 3);
       blit(g, fr[i] || fr[0], x, y);
       if (sc.alch && i >= 1) itemIcon(g, act.icon, x + 14, y - 34 - i * 2, 1 - i / 6);
