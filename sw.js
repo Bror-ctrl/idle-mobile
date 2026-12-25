@@ -1,4 +1,4 @@
-const CACHE = 'idle-88adfbeb15';
+const CACHE = 'idle-a7c5187709';
 const FILES = ["./","data.json","figs.json","figs_0.png","figs_1.png","figs_2.png","figs_3.png","figs_4.png","figs_5.png","figs_6.png","figs_7.png","figs_8.png","figs_9.png","icon-180.png","icon-192.png","icon-512.png","icon-maskable-512.png","icons.txt","index.html","manifest.webmanifest","sprites.txt"];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('idle-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

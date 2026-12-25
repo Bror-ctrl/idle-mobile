@@ -4495,11 +4495,30 @@ IG.suggest = function (s) {
       (S.action || S.combat || IG.questActive(S) ? '<button class="btn small stop" data-a="stop">Stop</button>' : IG.lastInfo(S) ? '<button class="btn small go" data-a="repeat" title="Repeat: ' + esc(IG.lastInfo(S).name) + '">\u21bb Repeat</button>' : '') +
       '<button class="btn small now" data-a="whatnow" title="What should I do now?">?</button></div>';
   }
+  // small dots on the tabs: something new since you last looked (new methods, quests you can start, new collection log items)
+  var DOTS = { t: 0, v: null };
+  function tabDots() {
+    var now = Date.now(); if (DOTS.v && now - DOTS.t < 2000) return DOTS.v;
+    var unl = 0; IG.D.skills.forEach(function (k) { var L = IG.level(S, k); (IG.D.actions[k] || []).forEach(function (x) { if (x.lvl <= L) unl++; }); });
+    var q = 0; try { q = IG.questRows(S, 'ready', '', 'all').length; } catch (e) {}
+    var lg = Object.keys(S.log.items || {}).length, st = S.settings;
+    if (st.seenU === undefined) st.seenU = unl; if (st.seenQ === undefined) st.seenQ = q; if (st.seenLog === undefined) st.seenLog = lg;
+    DOTS.t = now; DOTS.v = { u: unl, q: q, lg: lg };
+    return DOTS.v;
+  }
+  function markSeen() {
+    var d = tabDots(), st = S.settings;
+    if (VIEW.tab === 'skills' && !VIEW.skill) st.seenU = d.u; else if (VIEW.tab === 'quests') st.seenQ = d.q; else if (VIEW.tab === 'log') st.seenLog = d.lg;
+    if (d.u < st.seenU) st.seenU = d.u; if (d.q < st.seenQ) st.seenQ = d.q;
+  }
   function tabsHtml() {
     var t = [['skills', sp('t_stats'), 'Skills'], ['combat', sp('t_combat'), 'Combat'], ['bank', sp('t_inventory'), 'Bank'],
       ['quests', sp('t_quests'), 'Quests'], ['log', ic(22711), 'Collection'], ['more', sp('t_options'), 'More']];
-    return t.map(function (x) { return '<button data-tab="' + x[0] + '" class="' + (VIEW.tab === x[0] ? 'on' : '') + '"><i class="ti">' + x[1] + '</i><span>' + x[2] + '</span>' +
-      (x[0] === 'quests' && S.questRun ? '<b class="dot"></b>' : '') + '</button>'; }).join('');
+    markSeen();
+    var d = tabDots(), st = S.settings;
+    return t.map(function (x) {
+      var dot = (x[0] === 'quests' && (S.questRun || d.q > st.seenQ)) || (x[0] === 'skills' && d.u > st.seenU) || (x[0] === 'log' && d.lg > st.seenLog);
+      return '<button data-tab="' + x[0] + '" class="' + (VIEW.tab === x[0] ? 'on' : '') + '"><i class="ti">' + x[1] + '</i><span>' + x[2] + '</span>' + (dot ? '<b class="dot"></b>' : '') + '</button>'; }).join('');
   }
 
   // ---------------------------------------------------------------- skills
@@ -4790,6 +4809,22 @@ IG.suggest = function (s) {
       (i.next ? '<div class="stat"><span>Next level (' + (i.level + 1) + ') at</span><span>' + IG.fmt(i.next) + '</span></div><div class="stat"><span>XP to next level</span><span>' + IG.fmt(i.toNext) + '</span></div>' : '') +
       '<div class="stat"><span>XP to 99</span><span>' + IG.fmt(i.to99) + '</span></div></div><div class="btns"><button class="btn small" data-close="1">Close</button></div>');
   }
+  // goal planner: pick a level and see the XP, the time and the materials this method needs to get there
+  function planCard(a, r, L) {
+    var opts = [L + 1, L + 5, L + 10, 50, 70, 85, 99].filter(function (x, i, arr) { return x > L && x <= 99 && arr.indexOf(x) === i; }).sort(function (x, y) { return x - y; }).slice(0, 6);
+    var tgt = VIEW.plan && VIEW.plan > L ? Math.min(99, VIEW.plan) : opts[opts.length - 1];
+    var need = IG.xpForLevel(tgt) - S.xp[a.skill] / 10, per = r.xpPerAttempt / 10, att = Math.max(1, Math.ceil(need / per)), ms = att * r.mean * 0.6 * 1000;
+    var h = '<div class="card plan"><b>Plan: ' + esc(skName(a.skill)) + ' ' + L + ' → ' + tgt + '</b><div class="chips" style="margin:6px 0">' + opts.map(function (t) {
+      return '<button class="chip ' + (t === tgt ? 'on' : '') + '" data-a="plantgt" data-fv="' + t + '" data-fn="' + esc(a.id) + '">' + t + '</button>'; }).join('') + '</div>' +
+      '<div class="stat"><span>XP needed</span><span>' + IG.fmt(Math.ceil(need)) + '</span></div><div class="stat"><span>Times to do it</span><span>' + IG.fmt(att) + '</span></div><div class="stat"><span>Time with this method</span><span>' + IG.fmtTime(ms) + '</span></div>';
+    var miss = 0;
+    (r.use || []).forEach(function (u) {
+      var n = u[1] * att, have = IG.have(S, u[0]), ok = have >= n; if (!ok) miss++;
+      h += '<div class="stat"><span>' + ic(u[0], true) + ' ' + esc(IG.itemName(u[0])) + '</span><span class="' + (ok ? 'green' : 'red') + '">' + IG.fmt(have) + ' / ' + IG.fmt(n) + '</span></div>';
+    });
+    if (miss) h += '<div class="dim small">Red lines: you need more of these first.</div>';
+    return h + '</div>';
+  }
   function actSheet(id) {
     var a = IG.ACT[id], r = IG.rates(S, a);
     var h = '<h2>' + ic(a.icon) + esc(a.name) + '</h2><div class="dim">' + skName(a.skill) + ' level ' + a.lvl + '</div>';
@@ -4805,6 +4840,7 @@ IG.suggest = function (s) {
       h += '</div>';
     } else h += '<div class="card red">' + esc(r.why) + '</div>';
     var L = IG.level(S, a.skill);
+    if (r.ok && L < 99 && r.xpPerAttempt > 0) h += planCard(a, r, L);
     h += '<div class="btns"><button class="btn go" data-start="' + esc(a.id) + '"' + (r.ok ? '' : ' disabled') + '>Start</button>';
     [L + 1, L + 5, L + 10, 99].filter(function (x, i, arr) { return x <= 99 && arr.indexOf(x) === i && x > L; }).forEach(function (t) {
       h += '<button class="btn small" data-start="' + esc(a.id) + '" data-until="' + t + '">To ' + t + '</button>';
@@ -5963,6 +5999,7 @@ IG.suggest = function (s) {
       else if (d.a === 'autopray') S.settings.autoPray = S.settings.autoPray ? 0 : 1;
       else if (d.a === 'goto') { if (S.combat) { VIEW.tab = 'combat'; VIEW.cs = 'mon'; } else if (S.action) { VIEW.tab = 'skills'; VIEW.skill = IG.ACT[S.action.id].skill; VIEW.q = ''; VIEW.toCur = 1; } else { VIEW.tab = 'skills'; VIEW.skill = null; } closeSheet(); }
       else if (d.a === 'trainfight') { var ti = trainStyleFor(d.fn); if (ti >= 0) { S.style = ti; S.spell = null; } msg = IG.startFight(S, +d.fv) ? 'Training ' + skName(d.fn) : 'Cannot fight (Slayer level?)'; VIEW.tab = 'combat'; VIEW.cs = 'mon'; }
+      else if (d.a === 'plantgt') { VIEW.plan = +d.fv; actSheet(d.fn); return; }
       else if (d.a === 'lmiss') { VIEW.lmiss = !VIEW.lmiss; VIEW.lp = 0; }
       else if (d.a === 'export') {
         var tx = IG.exportSave(S), ta = $('savetxt'); S.settings.lastBackup = Date.now(); ta.value = tx; ta.focus(); ta.select();
@@ -6396,7 +6433,7 @@ IG.Scene = (function () {
   function sceneFor(S, a, figs) {
     var FF = figs || F, n = a.name.toLowerCase(), k = a.skill, sk = (FF && FF.sk) || { clips: {}, objs: {} }, o = { clip: 'stand', bg: 'grass' };
     if (k === 'woodcutting') { var ax = IG.bestAxe(S, a); o.clip = 'chop_' + tierOf(ax ? IG.itemName(ax.item) : ''); o.obj = 'tree:' + n; if (!sk.objs[o.obj]) o.obj = 'tree:tree'; o.bg = 'forest'; }
-    else if (k === 'mining') { var pk = IG.bestPick(S); o.clip = 'mine_' + tierOf(pk ? IG.itemName(pk.item) : ''); o.obj = 'rock:' + n; if (!sk.objs[o.obj]) o.obj = 'rock:copper rocks'; o.bg = 'cave'; }
+    else if (k === 'mining') { var pk = IG.bestPick(S); o.clip = 'mine_' + tierOf(pk ? IG.itemName(pk.item) : ''); o.obj = 'rock:' + n; if (/vein/.test(n)) o.obj = 'rock:' + n.replace(/ ore vein.*/, ' rocks'); if (!sk.objs[o.obj]) o.obj = 'rock:copper rocks'; o.bg = 'cave'; }
     else if (k === 'fishing') { o.bg = 'water'; o.spot = 1; o.clip = /big net/.test(n) ? 'bignet' : /net/.test(n) ? 'net' : /cage|pot/.test(n) ? 'cage' : /harpoon/.test(n) ? 'harpoon' : /fly|lure/.test(n) ? 'fly' : 'bait';
       if (o.clip === 'harpoon') { var best = ''; ['dragon', 'infernal', 'crystal'].forEach(function (t) { if (IG.owns(S, IG.D.uniq[t.charAt(0).toUpperCase() + t.slice(1) + ' harpoon'])) best = t; }); if (best) o.clip = 'harpoon_' + best; } }
     else if (k === 'cooking') { o.clip = 'cook'; o.obj = 'fire'; o.bg = 'grass'; }
@@ -6453,6 +6490,25 @@ IG.Scene = (function () {
     g.fillStyle = '#ffd070';
     for (i = 0; i < 3; i++) { var sy = gy - 18 - ((now / 22 + i * 41) % 36); g.fillRect(cxm - 7 + i * 7 + Math.round(Math.sin(now / 200 + i * 2)), Math.round(sy), 1, 1); }
   }
+  // a market stall seen from the front: wooden counter, striped awning, goods on top
+  function drawStall(g, ox, now, name) {
+    var gy = GROUND, x0 = Math.round(ox - 22), i, n = (name || '').toLowerCase();
+    var cols = /silk/.test(n) ? ['#7a3aa0', '#a85cd0', '#d9b0f0'] : /bak|bread|cake/.test(n) ? ['#a8662a', '#d99a52', '#e8c27a'] : /tea/.test(n) ? ['#4a8a3a', '#6aa84a', '#cfe8a8'] : /fish/.test(n) ? ['#6a8ca8', '#9ab8d0', '#c8dcea'] : /gem/.test(n) ? ['#3aa0e8', '#e83a5a', '#3ae88a'] : /spice|crafting|general|vegetable|fruit/.test(n) ? ['#d03a2a', '#e8901c', '#8ac03a'] : ['#c8a050', '#e8c870', '#a07830'];
+    g.fillStyle = '#5e4024'; g.fillRect(x0 + 1, gy - 34, 2, 34); g.fillRect(x0 + 41, gy - 34, 2, 34);
+    g.fillStyle = '#7a5630'; g.fillRect(x0, gy - 16, 44, 4); g.fillStyle = '#5e4024'; g.fillRect(x0 + 2, gy - 12, 40, 12); g.fillStyle = '#4a3219'; g.fillRect(x0 + 2, gy - 12, 40, 1);
+    for (i = 0; i < 44; i += 4) { g.fillStyle = (i / 4) % 2 ? '#e8dcc0' : '#b8352a'; g.fillRect(x0 + i, gy - 42, 4, 8); g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(x0 + i, gy - 34, 4, 1); }
+    g.fillStyle = '#8a2a20'; g.fillRect(x0, gy - 43, 44, 1);
+    for (i = 0; i < 7; i++) { g.fillStyle = cols[i % 3]; g.fillRect(x0 + 4 + i * 5, gy - 20 - (i % 2), 4, 4); g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(x0 + 5 + i * 5, gy - 20 - (i % 2), 1, 1); }
+  }
+  var npcTmp = null;
+  // a pickpocket target without a picture of its own: a tinted copy of the standing villager
+  function drawPlainNpc(g, x, y) {
+    var cl = F.sk.clips.stand; if (!cl) return; var fr = dec(cl.f)[0]; if (!fr) return;
+    if (!npcTmp) { npcTmp = document.createElement('canvas'); npcTmp.width = W; npcTmp.height = H; }
+    var t = npcTmp.getContext('2d'); t.clearRect(0, 0, W, H); t.imageSmoothingEnabled = false;
+    blit(t, fr, x, y); t.globalCompositeOperation = 'source-atop'; t.fillStyle = 'rgba(110,60,150,.5)'; t.fillRect(0, 0, W, H); t.globalCompositeOperation = 'source-over';
+    g.drawImage(npcTmp, 0, 0);
+  }
   var SPX = 70, SOX = 140;
   function drawSkill(now) {
     var S = IG.ui.S, act = S.action && IG.ACT[S.action.id]; if (!act) return;
@@ -6470,8 +6526,10 @@ IG.Scene = (function () {
     // objects stand right in front of the player (a tree's crown may reach over him; he is drawn after it)
     var ox = SOX;
     if (sc.obj === 'furnace') { ox = SPX + 40; drawFurnace(g, ox, now); }
+    else if (sc.obj === 'stall') { ox = SPX + 34; drawStall(g, ox, now, act.name); }
     else if (ob) { var r = dec(ob.f)[0]; if (r) { ox = SPX + 14 + Math.min(r.w / 2, 18); g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(Math.round(ox - r.w / 3), GROUND - 1, Math.round(r.w / 1.5), 3); blit(g, r, ox, GROUND); } }
     if (sc.npc != null) { var sh = shapeOf(sc.npc); ox = SPX + 24; if (sh) blit(g, monFrames(sh)[0], ox, GROUND - (Math.floor(now / 760) % 2)); }
+    if (sc.clip === 'pickpocket' && sc.npc == null) { ox = SPX + 26; drawPlainNpc(g, ox, GROUND); }
     if (sc.walk) { g.fillStyle = '#5e4024'; g.fillRect(20, GROUND - 7, 120, 4); g.fillStyle = '#7a5630'; g.fillRect(20, GROUND - 7, 120, 1); g.fillStyle = '#3e2a16'; g.fillRect(28, GROUND - 3, 3, 4); g.fillRect(130, GROUND - 3, 3, 4); }
     if (sc.spot) { var ph = (now / 600) % 1; g.strokeStyle = 'rgba(230,245,255,' + (1 - ph).toFixed(2) + ')'; g.lineWidth = 1; g.beginPath(); g.ellipse(SOX + 6, GROUND - 2, 4 + ph * 10, 1 + ph * 3, 0, 0, Math.PI * 2); g.stroke();
       g.fillStyle = '#e8f4ff'; if (Math.floor(now / 300) % 3 === 0) g.fillRect(SOX + 2 + (Math.floor(now / 300) % 5), GROUND - 4, 2, 1); }
