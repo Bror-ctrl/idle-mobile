@@ -3382,23 +3382,34 @@ IG.questMissing = function (s, q) {
   IG.questHand(q).forEach(function (h) { if (IG.have(s, h[0]) < h[1]) miss.push(h[1] + ' × ' + IG.itemName(h[0])); });
   return miss;
 };
-// the items a quest hands in that are missing from the bank: [[id, short by, price each]], cost of those the Exchange sells
+// the items a quest hands in that are missing from the bank: rows [id, short by, price each, 'shop'|'ge'|''],
+// cost = what the buyable ones cost. A shop that sells the item comes first (unlimited stock); otherwise the Exchange (not for Ironmen)
 IG.questShort = function (s, q) {
   var out = [], cost = 0, nt = 0;
   IG.questHand(q).forEach(function (h) {
     var d = h[1] - IG.have(s, h[0]); if (d <= 0) return;
-    var p = IG.gePrice(h[0]); out.push([h[0], d, p]); if (p) cost += p * d; else nt++;
+    var sp = IG.buyPrice(h[0]), gp = s.mode === 'ironman' ? 0 : IG.gePrice(h[0]), p = sp || gp, src = sp ? 'shop' : gp ? 'ge' : '';
+    out.push([h[0], d, p, src]); if (p) cost += p * d; else nt++;
   });
   return { rows: out, cost: cost, untradable: nt };
 };
-// buy what the quest still needs from the Exchange (the buy limit and the gp apply); returns a message
+// buys what the quest still needs (shop first, then the Exchange); returns a message
 IG.questBuy = function (s, q) {
   var sh = IG.questShort(s, q), got = 0, spent = 0, bad = [];
   sh.rows.forEach(function (r) {
-    if (!r[2]) { bad.push(IG.itemName(r[0])); return; }
-    var b = IG.geBuy(s, r[0], r[1]);
-    got += b.n; spent += b.cost;
-    if (b.n < r[1]) bad.push(IG.itemName(r[0]) + (b.msg ? ' (' + b.msg + ')' : ''));
+    var id = r[0], n = r[1];
+    if (r[3] === 'shop') {
+      var pr = r[2] * n;
+      if (s.gp < pr) { var k = Math.floor(s.gp / r[2]); if (k < 1) { bad.push(IG.itemName(id) + ' (not enough gp)'); return; } n = k; pr = r[2] * n; bad.push(IG.itemName(id) + ' (only ' + n + ' of ' + r[1] + ' bought, not enough gp)'); }
+      if (!s.bank[id] && IG.bankUsed(s) >= IG.bankSlots(s)) { bad.push(IG.itemName(id) + ' (the bank is full)'); return; }
+      s.gp -= pr; IG.addItem(s, id, n); got += n; spent += pr; return;
+    }
+    if (r[3] === 'ge') {
+      var b = IG.geBuy(s, id, n); got += b.n; spent += b.cost;
+      if (b.n < n) bad.push(IG.itemName(id) + (b.msg ? ' (' + b.msg + ')' : ''));
+      return;
+    }
+    bad.push(IG.itemName(id) + (s.mode === 'ironman' ? ' (not sold in shops)' : ' (cannot be bought)'));
   });
   return (got ? 'Bought items for ' + IG.fmt(spent) + ' gp. ' : '') + (bad.length ? 'Could not buy: ' + bad.join(', ') + '.' : 'You have everything.');
 };
@@ -6088,7 +6099,7 @@ IG.suggest = function (s) {
       var io = IG.questItemsOnly(r), ish = io ? IG.questShort(S, r.q) : null;
       h += '<div class="it qst q-' + r.st + '" data-quest="' + esc(r.q.id) + '"><div class="grow"><div class="qn">' + esc(r.q.name) + (done ? ' ✓' : '') + ' <span class="dim small">' + r.diff + ' · ' + (r.q.mem ? 'Members' : 'Free') + '</span></div>' +
         '<div class="dim small">' + (done ? 'complete' : run ? 'in progress' : io ? 'levels ok · missing items' : r.miss.length ? 'not started' : 'ready · ' + IG.fmtTime(r.min * 60000)) + ' · ' + rewardText(r.q) + '</div>' +
-        (reqs ? '<div class="small qreq">' + reqs + '</div>' : '') + (io ? '<div class="small red">' + esc(r.miss.slice(0, 3).join(', ')) + '</div>' : need) + '</div>' + (can ? '<button class="btn small go" data-doquest="' + esc(r.q.id) + '">Start</button>' : io && ish.cost && !IG.isIron(S) ? '<button class="btn small go" data-a="qbuy" data-fn="' + esc(r.q.id) + '">Buy ' + IG.fmt(ish.cost) + ' gp</button>' : '') + '</div>';
+        (reqs ? '<div class="small qreq">' + reqs + '</div>' : '') + (io ? '<div class="small red">' + esc(r.miss.slice(0, 3).join(', ')) + '</div>' : need) + '</div>' + (can ? '<button class="btn small go" data-doquest="' + esc(r.q.id) + '">Start</button>' : io && ish.cost ? '<button class="btn small go" data-a="qbuy" data-fn="' + esc(r.q.id) + '">Buy ' + IG.fmt(ish.cost) + ' gp</button>' : '') + '</div>';
     });
     return h + '</div>';
   }
@@ -6123,8 +6134,8 @@ IG.suggest = function (s) {
     }
     var run = S.questRun && S.questRun.id === id, busy = S.questRun && !run;
     h += '<div class="dim small">Takes ' + IG.fmtTime(IG.questMinutes(q) * 60000) + ' of play. A quest runs beside your skill or fight, so you can keep training while it runs. Items are handed in at the start.</div>';
-    var qsh = !done && !run && hand.length && !IG.isIron(S) ? IG.questShort(S, q) : null;
-    if (qsh && qsh.rows.length) h += '<div class="btns"><button class="btn go" data-a="qbuy" data-fn="' + esc(id) + '">Buy missing from the Exchange' + (qsh.cost ? ' (' + IG.fmt(qsh.cost) + ' gp)' : '') + '</button></div>' + (qsh.untradable ? '<div class="dim small">' + qsh.untradable + ' item(s) cannot be bought.</div>' : '');
+    var qsh = !done && !run && hand.length ? IG.questShort(S, q) : null;
+    if (qsh && qsh.rows.length) h += '<div class="btns"><button class="btn go" data-a="qbuy" data-fn="' + esc(id) + '">Buy missing from shops / the Exchange' + (qsh.cost ? ' (' + IG.fmt(qsh.cost) + ' gp)' : '') + '</button></div>' + (qsh.untradable ? '<div class="dim small">' + qsh.untradable + ' item(s) are not sold anywhere' + (IG.isIron(S) ? ' you can use (Ironman: no Exchange)' : '') + '.</div>' : '');
     h += '<div class="btns">' + (done ? '<span class="green">Complete</span>' : run ? (IG.questActive(S) ? '<span class="gold">Running – ' + IG.fmtTime(S.questRun.left * IG.TICK_MS) + ' left</span>' : '<button class="btn go" data-a="resumequest">Resume (' + IG.fmtTime(S.questRun.left * IG.TICK_MS) + ' left)</button>') + (run ? '<button class="btn go" data-a="qskip">Speed up −5 s</button>' : '') :
       '<button class="btn go" data-doquest="' + esc(id) + '"' + (miss.length || busy ? ' disabled' : '') + '>' + (busy ? 'Another quest is running' : 'Start the quest') + '</button>') +
       '<button class="btn small" data-close="1">Close</button></div>';
