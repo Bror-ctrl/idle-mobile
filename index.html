@@ -283,6 +283,12 @@ h2 .btn.now{font:bold 12px system-ui,sans-serif}
 #live .liveside{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:4px}
 #live .liveside .sess{flex:1 1 auto}
 #livebest .chip{width:100%;min-height:34px;font-size:12px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#live .idlebox{display:flex;flex-direction:column;gap:2px;padding:6px 8px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
+#live .idlebox b{font:bold 16px ui-monospace,monospace;color:#ffd640;letter-spacing:2px}
+body.livebig #view{display:none}
+#live.big{flex:1 1 auto;flex-direction:column;overflow:auto;align-content:flex-start}
+#live.big .livewin{flex:0 0 auto;max-width:none;width:100%}
+#live.big .liveside{flex:0 0 auto}
 
 </style>
 </head>
@@ -4434,20 +4440,21 @@ IG.suggest = function (s) {
   function liveKey() {
     if (S.combat) return 'fight';
     var a = S.action && IG.ACT[S.action.id];
-    return a && SCENE_KINDS[a.kind] ? 'skill' : '';
+    return a && SCENE_KINDS[a.kind] ? 'skill' : (!S.action ? 'idle' : '');
   }
   function liveRender() {
     var el = $('live'), k = liveKey(), was = el.getAttribute('data-k') || '';
     if (!k || S.settings.liveOff) { if (was) { el.innerHTML = ''; el.setAttribute('data-k', ''); } el.classList.add('hidden'); return; }
     el.classList.remove('hidden');
     if (was !== k) {
-      el.innerHTML = '<div class="livewin" data-a="goto"><div id="scene" class="scene" data-mode="' + (k === 'fight' ? 'fight' : 'skill') + '"></div></div>' + (k === 'skill' ? '<div class="liveside"><div id="sess" class="sess"></div><div id="livebest"></div></div>' : '<div id="livefx" class="sess"></div>');
+      el.innerHTML = '<div class="livewin" data-a="goto"><div id="scene" class="scene" data-mode="' + (k === 'fight' ? 'fight' : k === 'idle' ? 'idle' : 'skill') + '"></div></div>' + (k === 'idle' ? '<div class="liveside"><div class="idlebox"><b>Idle</b><span class="dim small">Doing nothing. Tap a skill to start.</span></div><div id="idleredo"></div></div>' : k === 'skill' ? '<div class="liveside"><div id="sess" class="sess"></div><div id="livebest"></div></div>' : '<div id="livefx" class="sess"></div>');
       el.setAttribute('data-k', k);
     }
     if (k === 'skill') {
       var cur = IG.ACT[S.action.id], bo = $('livebest'), b = bestOfSkill(cur), bh = b ? '<button class="chip" data-start="' + esc(b.a.id) + '">Best: ' + esc(b.a.name) + ' · ' + IG.fmt(Math.round(b.x)) + ' XP/h</button>' : '';
       if (bo && bo.getAttribute('data-h') !== bh) { bo.innerHTML = bh; bo.setAttribute('data-h', bh); }
     }
+    if (k === 'idle') { var ir = $('idleredo'), li = IG.lastInfo && IG.lastInfo(S), rh = li ? '<button class="chip" data-a="repeat">Do again: ' + esc(li.name) + '</button>' : ''; if (ir && ir.getAttribute('data-h') !== rh) { ir.innerHTML = rh; ir.setAttribute('data-h', rh); } }
     if (k === 'fight') { var fx = $('livefx'), mm = IG.MON[S.combat.mon], h = '<div><b>' + esc(mm.name) + '</b> <span class="dim">' + (S.combat.resp > 0 ? 'next one soon' : 'HP ' + S.combat.mhp + '/' + mm.hp) + '</span></div>' + fightXpHtml(); if (fx && fx.getAttribute('data-h') !== h) { fx.innerHTML = h; fx.setAttribute('data-h', h); } }
   }
   function bar(p, cls) { return '<div class="bar ' + (cls || '') + '"><i style="width:' + Math.max(0, Math.min(100, p * 100)).toFixed(1) + '%"></i></div>'; }
@@ -5846,6 +5853,7 @@ IG.suggest = function (s) {
     if (S.qdone && S.qdone.length && $('sheet').classList.contains('hidden')) { var qr = IG.popQuestReward(S); if (qr) { VIEW.dsheet = undefined; questRewardSheet(qr); } }
     $('top').innerHTML = topHtml();
     liveRender();
+    var big = !!VIEW.big && !$('live').classList.contains('hidden'); $('live').classList.toggle('big', big); document.body.classList.toggle('livebig', big);
     $('tabs').innerHTML = tabsHtml();
     applyDisplay();
     if (!S.settings.noMotion) IG.Scene.attach();
@@ -5887,7 +5895,7 @@ IG.suggest = function (s) {
       if (g.caclaim) msg = IG.claimCa(S, g.caclaim) || 'Reward claimed!';
       if (g.start && IG.ACT[g.start]) { msg = IG.startAction(S, g.start) || 'Started: ' + IG.ACT[g.start].name; VIEW.toCur = 1; }
     }
-    else if (d.tab !== undefined) { VIEW.tab = d.tab; VIEW.skill = null; VIEW.q = ''; closeSheet(); if (d.qs) VIEW.qs = d.qs; if (d.tab === 'bank') VIEW.bsub = 'bank'; }
+    else if (d.tab !== undefined) { if (t.closest('#tabs') && d.tab === VIEW.tab) { VIEW.big = !VIEW.big; closeSheet(); render(); return; } VIEW.big = false; VIEW.tab = d.tab; VIEW.skill = null; VIEW.q = ''; closeSheet(); if (d.qs) VIEW.qs = d.qs; if (d.tab === 'bank') VIEW.bsub = 'bank'; }
     else if (d.skill) { VIEW.skill = d.skill; VIEW.q = ''; }
     else if (d.act) { actSheet(d.act); return; }
     else if (d.start) { var was = IG.activityName(S); msg = IG.startAction(S, d.start, d.until ? +d.until : 0); closeSheet(); if (!msg) msg = 'Started: ' + IG.ACT[d.start].name + (was && was !== IG.ACT[d.start].name ? ' (stopped: ' + was + ')' : ''); }
@@ -5997,7 +6005,7 @@ IG.suggest = function (s) {
       else if (d.a === 'autopot') { S.settings.autoPot = S.settings.autoPot ? 0 : 1; msg = S.settings.autoPot ? 'Auto-drink on' : 'Auto-drink off'; }
       else if (d.a === 'blocktask') msg = IG.blockTask(S) || 'Task blocked';
       else if (d.a === 'autopray') S.settings.autoPray = S.settings.autoPray ? 0 : 1;
-      else if (d.a === 'goto') { if (S.combat) { VIEW.tab = 'combat'; VIEW.cs = 'mon'; } else if (S.action) { VIEW.tab = 'skills'; VIEW.skill = IG.ACT[S.action.id].skill; VIEW.q = ''; VIEW.toCur = 1; } else { VIEW.tab = 'skills'; VIEW.skill = null; } closeSheet(); }
+      else if (d.a === 'goto') { VIEW.big = false; if (S.combat) { VIEW.tab = 'combat'; VIEW.cs = 'mon'; } else if (S.action) { VIEW.tab = 'skills'; VIEW.skill = IG.ACT[S.action.id].skill; VIEW.q = ''; VIEW.toCur = 1; } else { VIEW.tab = 'skills'; VIEW.skill = null; } closeSheet(); }
       else if (d.a === 'trainfight') { var ti = trainStyleFor(d.fn); if (ti >= 0) { S.style = ti; S.spell = null; } msg = IG.startFight(S, +d.fv) ? 'Training ' + skName(d.fn) : 'Cannot fight (Slayer level?)'; VIEW.tab = 'combat'; VIEW.cs = 'mon'; }
       else if (d.a === 'plantgt') { VIEW.plan = +d.fv; actSheet(d.fn); return; }
       else if (d.a === 'lmiss') { VIEW.lmiss = !VIEW.lmiss; VIEW.lp = 0; }
@@ -6300,7 +6308,7 @@ IG.Scene = (function () {
 
   // ---------------------------------------------------------------- pixel numbers (own 3x5 font)
   var GL = { '0': '111101101101111', '1': '010110010010111', '2': '111001111100111', '3': '111001111001111', '4': '101101111001001', '5': '111100111001111', '6': '111100111101111',
-    '7': '111001001001001', '8': '111101111101111', '9': '111101111001111', '+': '000010111010000', 'x': '000101010101000', 'p': '000111101111100', ' ': '000000000000000' };
+    '7': '111001001001001', '8': '111101111101111', '9': '111101111001111', '+': '000010111010000', 'x': '000101010101000', 'p': '000111101111100', 'I': '111010010010111', 'D': '110101101101110', 'L': '100100100100111', 'E': '111100111100111', '.': '000000000000010', 'z': '000111010100111', ' ': '000000000000000' };
   function text(g, s, x, y, col) {
     var w = s.length * 4 - 1, x0 = Math.round(x - w / 2);
     for (var pass = 0; pass < 2; pass++) {
@@ -6551,13 +6559,25 @@ IG.Scene = (function () {
     });
   }
 
+  // nothing running: the character stands and waits (breathing, looks about now and then, falls asleep after a while)
+  function drawIdle(now) {
+    var S = IG.ui.S, g = cx; g.imageSmoothingEnabled = false;
+    if (st.idleT0 === undefined) st = { idleT0: now };
+    var t = now - st.idleT0;
+    g.drawImage(bg('grass'), 0, 0);
+    var bob = Math.floor(now / 900) % 2, asleep = t > 20000;
+    g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(SPX - 12, GROUND - 1, 24, 3);
+    drawPlayer(g, S, 0, SPX, GROUND - (asleep ? 0 : bob));
+    if (asleep) { var z = Math.floor(now / 700) % 3; for (var i = 0; i <= z; i++) text(g, 'z', SPX + 16 + i * 7, GROUND - 78 - i * 9, '#cfe6ff'); }
+    else { var d = '.'.repeat(1 + Math.floor(now / 500) % 3); text(g, 'IDLE' + d, SPX + 18, GROUND - 76, '#ffd640'); }
+  }
   // ---------------------------------------------------------------- the loop and the canvas
   function frame(t) {
     raf = 0;
     if (document.hidden || !cv || !cv.isConnected || !ready) { IG.fx = null; return; }
     if (t - last >= 50) {   // 20 pictures a second is plenty for pixel art
       last = t;
-      try { if (mode === 'fight') drawFight(Date.now()); else if (mode === 'skill') drawSkill(Date.now()); } catch (e) { if (window.console) console.error(e); }
+      try { if (mode === 'fight') drawFight(Date.now()); else if (mode === 'skill') drawSkill(Date.now()); else if (mode === 'idle') drawIdle(Date.now()); } catch (e) { if (window.console) console.error(e); }
     }
     raf = requestAnimationFrame(frame);
   }
